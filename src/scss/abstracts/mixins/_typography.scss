@@ -6,9 +6,9 @@
 $typography-variants: (
   /* Headings */
   h-md: (
-      size: var(--fs-lg),
-      line: var(--lh-normal),
-    ),
+    size: var(--fs-lg),
+    line: var(--lh-normal),
+  ),
   h-lg: (
     size: var(--fs-2xl),
     line: var(--lh-normal),
@@ -27,9 +27,9 @@ $typography-variants: (
   ),
   /* Body text */
   body-md: (
-      size: var(--fs-md),
-      line: var(--lh-body),
-    ),
+    size: var(--fs-md),
+    line: var(--lh-body),
+  ),
   body-sm: (
     size: var(--fs-label),
     line: var(--lh-body),
@@ -37,9 +37,9 @@ $typography-variants: (
 
   /* UI text */
   ui-md: (
-      size: var(--fs-md),
-      line: var(--lh-normal),
-    ),
+    size: var(--fs-md),
+    line: var(--lh-normal),
+  ),
   ui-sm: (
     size: var(--fs-label),
     line: var(--lh-normal),
@@ -47,7 +47,7 @@ $typography-variants: (
   ui-xs: (
     size: var(--fs-sm),
     line: var(--lh-normal),
-  )
+  ),
 );
 
 // Internal mixins (private API)
