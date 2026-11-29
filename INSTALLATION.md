@@ -131,6 +131,8 @@ These are specific to the StyleBase reference repository:
 
 ### 1. Install Dependencies
 
+Requires Node.js ^22.22.2, ^24.15.0, or >=26 (needed by Stylelint 18).
+
 ```bash
 yarn add -D sass prettier stylelint stylelint-config-standard-scss husky lint-staged
 ```

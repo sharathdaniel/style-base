@@ -296,7 +296,7 @@ If your working tree has mixed line endings:
 
 ```bash
 git add --renormalize .
-npx prettier --write .
+yarn prettier --write .
 ```
 
 ---
