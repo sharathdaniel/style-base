@@ -75,7 +75,7 @@ Unless stated otherwise, paths in this document are relative to the directory co
     EXCEPT:
     - u-sr-only
     - u-d-none
-    - u-hidden-*
+    - *:u-hidden (responsive visibility)
     - u-pointer-none
     - [hidden] attribute reset
 
@@ -124,9 +124,9 @@ Use these - do not write raw equivalents.
 **Flex Layout** (`utilities/_flex-layout.scss`):
 - Container: `u-flex-row` (flex wrap with default gap `--space-4`)
 - Columns: `u-col-{1-12}`, `u-col-auto`, `u-col-fill`
-- Responsive: `u-col-sm-{1-12}`, `u-col-md-{1-12}`, `u-col-lg-{1-12}`, `u-col-xl-{1-12}`, `u-col-2xl-{1-12}` (applies to `auto`/`fill` too, e.g. `u-col-lg-fill`)
+- Responsive: Tailwind-style breakpoint prefix in front of the class - `sm:u-col-{1-12}`, `md:u-col-{1-12}`, `lg:u-col-{1-12}`, `xl:u-col-{1-12}`, `2xl:u-col-{1-12}` (applies to `auto`/`fill` too, e.g. `lg:u-col-fill`)
 - Gaps: `u-gap-{key}`, `u-col-gap-{key}`, `u-row-gap-{key}`
-- Always set the base tier: `u-col-md-6` alone matches no rule below `md` (unlike grid, which falls back to full width). Write `u-col-12 u-col-md-6`.
+- Always set the base tier: `md:u-col-6` alone matches no rule below `md` (unlike grid, which falls back to full width). Write `u-col-12 md:u-col-6`.
 - Never put `u-flex-row` and `u-col-*` on the same element - the nested row rebinds `--flex-column-gap` and its children compute the wrong width. Wrap instead: `<div class="u-col-6"><div class="u-flex-row">`
 - No `u-col-full` in flex - that is grid-only; `u-col-12` is the flex equivalent
 
@@ -134,7 +134,8 @@ Use these - do not write raw equivalents.
 - Container: `u-grid-row` (12-column CSS grid with default gap `--space-4`)
 - Column spans: `u-col-{1-12}`, `u-col-full` (responsive variants same as flex)
 - Column positioning: `u-col-start-{1-12}`, `u-col-{n}-center` (even n only: 2, 4, 6, 8, 10, 12), `u-col-end-last` (pairs with `u-col-start-{n}`, not a span - `u-col-6 u-col-end-last` leaves the start at `auto`, collapsing to one column)
-- Responsive infix sits immediately before the value: `u-col-lg-6`, `u-col-lg-6-center`, `u-col-start-lg-4` (not `u-col-lg-start-4`), `u-col-end-lg-last` (not `u-col-end-last-lg`), `u-grid-rows-lg-3`
+- Responsive variants prefix the unchanged base class: `lg:u-col-6`, `lg:u-col-6-center`, `lg:u-col-start-4`, `lg:u-col-end-last`, `lg:u-row-2`, `lg:u-row-start-2`, `lg:u-grid-rows-3`
+- The colon is plain in markup (`class="md:u-col-6"`) but must be escaped in CSS selectors (`.md\:u-col-6`) and in JS (`querySelector('.' + CSS.escape('md:u-col-6'))`). In SCSS, build responsive selectors with `breakpoint-prefix($bp)` from `abstracts/mixins/_breakpoint.scss` - it also escapes the leading digit of `2xl`
 - Row tracks (container): `u-grid-rows-{1-6}` declares n equal rows (`repeat(n, minmax(0, 1fr))`; responsive variants same as columns); `u-auto-rows-{auto|min|max|fr}` sizes implicit rows (base only)
 - Row spans: `u-row-{1-6}` (responsive variants same as columns)
 - Row positioning: `u-row-start-{1-6}` - pair with `u-grid-rows-{n}` when the item must land on a known row
@@ -142,15 +143,14 @@ Use these - do not write raw equivalents.
 - Placement utilities (`u-col-*`, `u-row-*`, `u-col-start-*`, etc.) require `.u-grid-row` on the parent; container-level track utilities (`u-grid-rows-*`, `u-auto-rows-*`, `u-grid-auto-fit`, `u-grid-auto-fill`) are unscoped and work on any grid
 - Auto helpers: `u-grid-auto-fit`, `u-grid-auto-fill`
 
-Both layout systems are 12-column, mobile-first. Base is the default (no breakpoint suffix).
+Both layout systems are 12-column, mobile-first. Base is the default (no breakpoint prefix).
 Prefer flex layout for most layouts (single-axis alignment, spacing, distribution). Use grid layout only when you need two-dimensional control across both rows and columns.
 
 **Visibility** (`utilities/_visibility.scss`):
-- `u-hidden-{bp}` hides in that band only | `u-hidden-{bp}-up` hides at that breakpoint and larger | `u-hidden-{bp}-down` hides at that breakpoint and smaller
-- Generated from `$breakpoints`, minus the combinations noted below
-- Combine one `-up` and one `-down` for any range: `u-hidden-sm-down u-hidden-xl-up` shows md and lg only. There is no `u-visible-*` counterpart by design.
-- No `base-up` or `2xl-down` - those mean "hidden always"; use `u-d-none`. No `base-down` either - it is the same range as `u-hidden-base`
-- `u-hidden-2xl` and `u-hidden-2xl-up` are the same query; both are emitted so neither is a silent no-op
+- Tailwind-style prefixes, same as layout: `md:u-hidden` hides at md and larger | `max-md:u-hidden` hides below md (md stays visible) | `md:max-xl:u-hidden` hides from md up to, not including, xl (md and lg)
+- Breakpoints: `sm`, `md`, `lg`, `xl`, `2xl`, generated from `$breakpoints`. A `max-` bound is exclusive: to hide the base band only, write `max-sm:u-hidden`; for the 2xl band only, `2xl:u-hidden`
+- Show only a range by combining a `max-` and a min class: `max-md:u-hidden xl:u-hidden` shows md and lg only. There is no `u-visible-*` counterpart by design.
+- No unprefixed `u-hidden` - hiding at every size is `u-d-none`
 - Never duplicate markup and hide one copy per breakpoint - reflow with `u-col-*` instead. Duplicated form controls break `id`/`label` pairing and bind twice.
 
 **Button sizing** (`abstracts/mixins/_button-size.scss`):
@@ -191,7 +191,7 @@ Prefer flex layout for most layouts (single-axis alignment, spacing, distributio
 ### New breakpoint
 1. Add to `$breakpoints` map in `abstracts/mixins/_breakpoint.scss`
 2. Keep the map ordered smallest to largest - flex, grid, and visibility utilities are generated from it in map order
-3. Nothing to do in `_flex-layout.scss`, `_grid-layout.scss`, or `utilities/_visibility.scss` - `u-col-*`, `u-row-*`, `u-grid-rows-*`, and `u-hidden-*` are generated from `$breakpoints`
+3. Nothing to do in `_flex-layout.scss`, `_grid-layout.scss`, or `utilities/_visibility.scss` - the responsive `*:u-col-*`, `*:u-row-*`, `*:u-grid-rows-*`, and `*:u-hidden` variants are generated from `$breakpoints`
 4. Update breakpoint lists in `STYLEBASE.md` and the project `README.md`
 
 ---

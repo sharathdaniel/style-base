@@ -1,8 +1,8 @@
 /*
  * Usage example:
  * <div class="u-flex-row">
- *   <div class="u-col-12 u-col-lg-6">Item 1</div>
- *   <div class="u-col-12 u-col-lg-6">Item 2</div>
+ *   <div class="u-col-12 lg:u-col-6">Item 1</div>
+ *   <div class="u-col-12 lg:u-col-6">Item 2</div>
  * </div>
  *
  * Nesting is supported, but never combine u-flex-row and u-col-* on
@@ -66,19 +66,15 @@ $flex-gap: var(--space-4) !default;
 
   /* Flex column widths */
 
-  @mixin make-flex-columns($infix: null) {
-    $prefix: '';
-
-    @if $infix {
-      $prefix: '-#{$infix}';
-    }
+  @mixin make-flex-columns($bp: null) {
+    $prefix: breakpoint-prefix($bp);
 
     @for $i from 1 through $flex-columns {
-      > .u-col#{$prefix}-#{$i} {
+      > .#{$prefix}u-col-#{$i} {
         $multiplier: math.div($i, $flex-columns);
 
         // flex-basis and max-width are deliberately both set. For a plain u-col-4
-        // max-width is inert, but u-col-fill u-col-lg-4 leaves flex-grow: 1 behind
+        // max-width is inert, but u-col-fill lg:u-col-4 leaves flex-grow: 1 behind
         // from u-col-fill's shorthand - the lg rule overrides basis but not grow,
         // so max-width is what clamps the item to its 4-column width.
         flex-basis: calc((100% * #{$multiplier}) - (var(--flex-column-gap) * (1 - #{$multiplier})));
@@ -86,12 +82,12 @@ $flex-gap: var(--space-4) !default;
       }
     }
 
-    > .u-col#{$prefix}-auto {
+    > .#{$prefix}u-col-auto {
       flex: 0 0 auto;
       max-width: 100%;
     }
 
-    > .u-col#{$prefix}-fill {
+    > .#{$prefix}u-col-fill {
       flex: 1 1 0%;
       max-width: 100%;
     }

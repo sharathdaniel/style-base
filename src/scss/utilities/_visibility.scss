@@ -1,16 +1,15 @@
 /*
  * Responsive visibility, generated from the $breakpoints map.
+ * Tailwind-style variant prefixes, matching the layout utilities:
  *
- *   u-hidden-{bp}        that band only
- *   u-hidden-{bp}-up     that breakpoint and larger
- *   u-hidden-{bp}-down   that breakpoint and smaller
+ *   md:u-hidden          md and larger
+ *   max-md:u-hidden      below md (md itself stays visible)
+ *   md:max-xl:u-hidden   md up to, but not including, xl (md and lg)
  *
- * Combine one -up and one -down for any range: u-hidden-sm-down
- * u-hidden-xl-up shows md and lg only. No u-visible-* by design.
+ * Combine a max- and a min- class to show only a range:
+ * max-md:u-hidden xl:u-hidden shows md and lg only. No u-visible-* by design.
  *
- * Skipped: base-up and 2xl-down mean "always" (use u-d-none); base-down
- * is the same range as u-hidden-base. u-hidden-2xl and u-hidden-2xl-up
- * are the same query - both emitted so neither is a silent no-op.
+ * No unprefixed u-hidden: hiding at every size is u-d-none.
  *
  * '!important' is used on purpose so hiding always works, even if a
  * component sets its own display value.
@@ -20,37 +19,41 @@
 @use 'sass:map';
 @use '../abstracts/mixins/breakpoint' as *;
 
-$breakpoint-keys: map.keys($breakpoints);
-$breakpoint-count: list.length($breakpoint-keys);
+/* Every breakpoint above base - base has no prefix */
+$breakpoint-keys: ();
 
-/* Single band */
+@each $key in map.keys($breakpoints) {
+  @if $key != base {
+    $breakpoint-keys: list.append($breakpoint-keys, $key);
+  }
+}
+
+/* Breakpoint and up: {bp}:u-hidden */
 @each $key in $breakpoint-keys {
-  .u-hidden-#{$key} {
-    @include breakpoint-only($key) {
+  .#{breakpoint-prefix($key)}u-hidden {
+    @media (width >= map.get($breakpoints, $key)) {
       display: none !important;
     }
   }
 }
 
-/* Breakpoint and up */
+/* Below breakpoint: max-{bp}:u-hidden */
 @each $key in $breakpoint-keys {
-  @if list.index($breakpoint-keys, $key) > 1 {
-    .u-hidden-#{$key}-up {
-      @include breakpoint-up($key) {
-        display: none !important;
-      }
+  .#{breakpoint-max-prefix($key)}u-hidden {
+    @media (width < map.get($breakpoints, $key)) {
+      display: none !important;
     }
   }
 }
 
-/* Breakpoint and down */
-@each $key in $breakpoint-keys {
-  $index: list.index($breakpoint-keys, $key);
-
-  @if $index > 1 and $index < $breakpoint-count {
-    .u-hidden-#{$key}-down {
-      @include breakpoint-down($key) {
-        display: none !important;
+/* Range: {lower}:max-{upper}:u-hidden, lower inclusive, upper exclusive */
+@each $lower in $breakpoint-keys {
+  @each $upper in $breakpoint-keys {
+    @if list.index($breakpoint-keys, $upper) > list.index($breakpoint-keys, $lower) {
+      .#{breakpoint-prefix($lower)}#{breakpoint-max-prefix($upper)}u-hidden {
+        @media (width >= map.get($breakpoints, $lower)) and (width < map.get($breakpoints, $upper)) {
+          display: none !important;
+        }
       }
     }
   }

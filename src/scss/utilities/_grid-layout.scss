@@ -1,8 +1,8 @@
 /*
  * Usage example:
  * <div class="u-grid-row">
- *   <div class="u-col-12 u-col-lg-6">Item 1</div>
- *   <div class="u-col-12 u-col-lg-6">Item 2</div>
+ *   <div class="u-col-12 lg:u-col-6">Item 1</div>
+ *   <div class="u-col-12 lg:u-col-6">Item 2</div>
  * </div>
  * Creates a 12-column grid with token-based gaps.
  *
@@ -75,28 +75,24 @@ $grid-gap: var(--space-4) !default;
    */
   /* stylelint-disable declaration-block-no-redundant-longhand-properties */
 
-  @mixin make-grid-utilities($infix: null) {
-    $prefix: '';
-
-    @if $infix {
-      $prefix: '-#{$infix}';
-    }
+  @mixin make-grid-utilities($bp: null) {
+    $prefix: breakpoint-prefix($bp);
 
     /* Column placement: span / start / end */
 
-    > .u-col#{$prefix}-full {
+    > .#{$prefix}u-col-full {
       grid-column-start: 1;
       grid-column-end: -1;
     }
 
     @for $i from 1 through $grid-columns {
-      > .u-col#{$prefix}-#{$i} {
+      > .#{$prefix}u-col-#{$i} {
         grid-column-start: auto;
         grid-column-end: span #{$i};
       }
 
       @if ($grid-columns - $i) % 2 == 0 {
-        > .u-col#{$prefix}-#{$i}-center {
+        > .#{$prefix}u-col-#{$i}-center {
           grid-column-end: span #{$i};
           grid-column-start: #{math.div($grid-columns - $i, 2) + 1};
         }
@@ -104,26 +100,26 @@ $grid-gap: var(--space-4) !default;
     }
 
     @for $i from 1 through $grid-columns {
-      > .u-col-start#{$prefix}-#{$i} {
+      > .#{$prefix}u-col-start-#{$i} {
         grid-column-start: #{$i};
       }
     }
 
-    > .u-col-end#{$prefix}-last {
+    > .#{$prefix}u-col-end-last {
       grid-column-end: -1;
     }
 
     /* Row placement: span / start / end */
 
     @for $i from 1 through $grid-rows {
-      > .u-row#{$prefix}-#{$i} {
+      > .#{$prefix}u-row-#{$i} {
         grid-row-start: auto;
         grid-row-end: span #{$i};
       }
     }
 
     @for $i from 1 through $grid-rows {
-      > .u-row-start#{$prefix}-#{$i} {
+      > .#{$prefix}u-row-start-#{$i} {
         grid-row-start: #{$i};
       }
     }
@@ -176,15 +172,11 @@ $grid-auto-min: rem(256) !default;
  * </div>
  */
 
-@mixin make-row-track-utilities($infix: null) {
-  $prefix: '';
-
-  @if $infix {
-    $prefix: '-#{$infix}';
-  }
+@mixin make-row-track-utilities($bp: null) {
+  $prefix: breakpoint-prefix($bp);
 
   @for $i from 1 through $grid-rows {
-    .u-grid-rows#{$prefix}-#{$i} {
+    .#{$prefix}u-grid-rows-#{$i} {
       grid-template-rows: repeat(#{$i}, minmax(0, 1fr));
     }
   }

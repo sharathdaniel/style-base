@@ -7,6 +7,7 @@
 
 @use 'sass:map';
 @use 'sass:list';
+@use 'sass:string';
 
 $breakpoints: (
   base: 0px,
@@ -16,6 +17,42 @@ $breakpoints: (
   xl: 1280px,
   2xl: 1536px,
 );
+
+// Responsive class prefix.
+// Returns the escaped selector prefix for a breakpoint, Tailwind-style:
+// breakpoint-prefix(md) -> 'md\:' so `.#{breakpoint-prefix(md)}u-col-6`
+// matches class="md:u-col-6". Returns '' for base (no prefix).
+// A CSS identifier cannot start with a digit, so a leading digit is escaped
+// as its hex code point: 2xl -> '\32 xl\:' (class="2xl:u-col-6").
+@function breakpoint-prefix($size) {
+  @if not $size or $size == base {
+    @return '';
+  }
+
+  @if not map.has-key($breakpoints, $size) {
+    @error "Breakpoint #{$size} not found. Available: #{map.keys($breakpoints)}";
+  }
+
+  $name: '#{$size}';
+  $first: string.slice($name, 1, 1);
+
+  @if string.index('0123456789', $first) {
+    $name: '\\3#{$first} ' + string.slice($name, 2);
+  }
+
+  @return '#{$name}\\:';
+}
+
+// Upper-bound variant prefix, Tailwind-style: breakpoint-max-prefix(md) ->
+// 'max-md\:' (class="max-md:u-hidden"), meaning "below md". Starts with a
+// letter, so 2xl needs no digit escape here.
+@function breakpoint-max-prefix($size) {
+  @if not map.has-key($breakpoints, $size) or $size == base {
+    @error "breakpoint-max-prefix(#{$size}) needs a breakpoint above base. Available: #{map.keys($breakpoints)}";
+  }
+
+  @return 'max-#{$size}\\:';
+}
 
 // Core logic mixins
 

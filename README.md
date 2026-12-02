@@ -219,7 +219,7 @@ Both layout systems use the same responsive tier names:
 - `xl`
 - `2xl`
 
-Base is the default (no breakpoint suffix). Responsive class variants start at `sm` and up.
+Base is the default (no breakpoint prefix). Responsive class variants start at `sm` and up and use a Tailwind-style prefix, matching Bootstrap 6: `u-col-12 md:u-col-6 lg:u-col-4`.
 
 Start with flex layout for most common UI composition needs (row/column alignment, spacing, and distribution in a single axis).
 Choose grid layout when you need two-dimensional control across both rows and columns.
