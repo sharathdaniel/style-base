@@ -1,18 +1,18 @@
 /*
  * Usage example:
  * <div class="u-grid-row">
- *   <div class="u-col-12 lg:u-col-6">Item 1</div>
- *   <div class="u-col-12 lg:u-col-6">Item 2</div>
+ *   <div class="u-col-span-12 lg:u-col-span-6">Item 1</div>
+ *   <div class="u-col-span-12 lg:u-col-span-6">Item 2</div>
  * </div>
  * Creates a 12-column grid with token-based gaps.
  *
  * Nesting is supported; gaps never leak into nested rows. Prefer
  * starting the inner row inside a u-col-* wrapper:
- * <div class="u-col-6"><div class="u-grid-row">...</div></div>
+ * <div class="u-col-span-6"><div class="u-grid-row">...</div></div>
  *
  * Row placement (u-row-*, u-row-start-*) mirrors the column utilities on
  * the row axis, for two-dimensional placement:
- * <div class="u-col-4 u-row-2">Spans 4 columns, 2 rows</div>
+ * <div class="u-col-span-4 u-row-span-2">Spans 4 columns, 2 rows</div>
  *
  * Rows are implicit by default. Add u-grid-rows-{n} to the container to
  * declare explicit row tracks, or u-auto-rows-{key} to size the implicit
@@ -20,11 +20,11 @@
  * <div class="u-grid-row u-grid-rows-3">...</div>
  *
  * u-col-end-last anchors the item's end edge to the last line. Pair it
- * with u-col-start-{n}, not with a span: u-col-6 u-col-end-last leaves
+ * with u-col-start-{n}, not with a span: u-col-span-6 u-col-end-last leaves
  * the start at auto, which resolves to a single column. Use
  * u-col-start-7 u-col-end-last for a 6-wide item flush to the end.
  *
- * Note: there is no row equivalent of u-col-end-last or u-col-{n}-center.
+ * Note: there is no row equivalent of u-col-end-last or u-col-span-{n}-center.
  * Columns can offer them because the container always declares 12 tracks;
  * the row count is not fixed. Grid line numbers must be literal integers
  * (calc() is not allowed), so a row midpoint cannot be computed to follow
@@ -57,7 +57,7 @@ $grid-gap: var(--space-4) !default;
   /*
    * Default span for any column child. The gap utilities share the `u-col-`
    * prefix, so they are excluded - `:where()` keeps this at the same
-   * specificity as the explicit `.u-col-{n}` rules below, which must win.
+   * specificity as the explicit `.u-col-span-{n}` rules below, which must win.
    */
   > [class*='u-col-']:where(:not([class*='u-col-gap-'])) {
     grid-column: span #{$grid-columns};
@@ -71,7 +71,7 @@ $grid-gap: var(--space-4) !default;
    * later `u-col-start-4` would overwrite the start and leave the end at
    * `auto`, collapsing the item to a single column. Writing
    * `grid-column-start: auto; grid-column-end: span 6` keeps
-   * `u-col-6 u-col-start-4` working (columns 4-9).
+   * `u-col-span-6 u-col-start-4` working (columns 4-9).
    */
   /* stylelint-disable declaration-block-no-redundant-longhand-properties */
 
@@ -80,19 +80,19 @@ $grid-gap: var(--space-4) !default;
 
     /* Column placement: span / start / end */
 
-    > .#{$prefix}u-col-full {
+    > .#{$prefix}u-col-span-full {
       grid-column-start: 1;
       grid-column-end: -1;
     }
 
     @for $i from 1 through $grid-columns {
-      > .#{$prefix}u-col-#{$i} {
+      > .#{$prefix}u-col-span-#{$i} {
         grid-column-start: auto;
         grid-column-end: span #{$i};
       }
 
       @if ($grid-columns - $i) % 2 == 0 {
-        > .#{$prefix}u-col-#{$i}-center {
+        > .#{$prefix}u-col-span-#{$i}-center {
           grid-column-end: span #{$i};
           grid-column-start: #{math.div($grid-columns - $i, 2) + 1};
         }
@@ -112,7 +112,7 @@ $grid-gap: var(--space-4) !default;
     /* Row placement: span / start / end */
 
     @for $i from 1 through $grid-rows {
-      > .#{$prefix}u-row-#{$i} {
+      > .#{$prefix}u-row-span-#{$i} {
         grid-row-start: auto;
         grid-row-end: span #{$i};
       }
@@ -168,7 +168,7 @@ $grid-auto-min: rem(256) !default;
  *
  * Pair with u-row-start-{n} when an item must land on a known row:
  * <div class="u-grid-row u-grid-rows-3">
- *   <div class="u-col-4 u-row-start-2">Second row</div>
+ *   <div class="u-col-span-4 u-row-start-2">Second row</div>
  * </div>
  */
 

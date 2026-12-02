@@ -1,13 +1,13 @@
 /*
  * Usage example:
  * <div class="u-flex-row">
- *   <div class="u-col-12 lg:u-col-6">Item 1</div>
- *   <div class="u-col-12 lg:u-col-6">Item 2</div>
+ *   <div class="u-col-span-12 lg:u-col-span-6">Item 1</div>
+ *   <div class="u-col-span-12 lg:u-col-span-6">Item 2</div>
  * </div>
  *
  * Nesting is supported, but never combine u-flex-row and u-col-* on
  * the same element - start the inner row inside a u-col-* wrapper:
- * <div class="u-col-6"><div class="u-flex-row">...</div></div>
+ * <div class="u-col-span-6"><div class="u-flex-row">...</div></div>
  *
  * Such an element rebinds --flex-column-gap on itself, so its own width
  * calc reads its own default gap instead of the parent row's. At the
@@ -70,11 +70,11 @@ $flex-gap: var(--space-4) !default;
     $prefix: breakpoint-prefix($bp);
 
     @for $i from 1 through $flex-columns {
-      > .#{$prefix}u-col-#{$i} {
+      > .#{$prefix}u-col-span-#{$i} {
         $multiplier: math.div($i, $flex-columns);
 
-        // flex-basis and max-width are deliberately both set. For a plain u-col-4
-        // max-width is inert, but u-col-fill lg:u-col-4 leaves flex-grow: 1 behind
+        // flex-basis and max-width are deliberately both set. For a plain u-col-span-4
+        // max-width is inert, but u-col-fill lg:u-col-span-4 leaves flex-grow: 1 behind
         // from u-col-fill's shorthand - the lg rule overrides basis but not grow,
         // so max-width is what clamps the item to its 4-column width.
         flex-basis: calc((100% * #{$multiplier}) - (var(--flex-column-gap) * (1 - #{$multiplier})));

@@ -15,31 +15,35 @@
     <!-- Basic -->
     <h3 class="u-mb-3">Standard Columns</h3>
     <div class="u-flex-row u-mb-4">
-      <div class="u-col-4 app-c-demo-box">Col 4</div>
-      <div class="u-col-4 app-c-demo-box alt">Col 4</div>
-      <div class="u-col-4 app-c-demo-box">Col 4</div>
+      <div class="u-col-span-4 app-c-demo-box">Col 4</div>
+      <div class="u-col-span-4 app-c-demo-box alt">Col 4</div>
+      <div class="u-col-span-4 app-c-demo-box">Col 4</div>
     </div>
 
     <div class="u-flex-row u-mb-4">
-      <div class="u-col-4 app-c-demo-box">
+      <div class="u-col-span-4 app-c-demo-box">
         <div class="u-flex-row u-gap-0">
-          <div class="u-col-6 app-c-demo-box">1</div>
-          <div class="u-col-6 app-c-demo-box alt">2</div>
+          <div class="u-col-span-6 app-c-demo-box">1</div>
+          <div class="u-col-span-6 app-c-demo-box alt">2</div>
         </div>
       </div>
-      <div class="u-col-4 app-c-demo-box alt">Col 4</div>
-      <div class="u-col-4 app-c-demo-box">Col 4</div>
+      <div class="u-col-span-4 app-c-demo-box alt">Col 4</div>
+      <div class="u-col-span-4 app-c-demo-box">Col 4</div>
     </div>
 
     <!-- Responsive -->
     <h3 class="u-mb-3">Responsive Wrap</h3>
     <div class="u-flex-row u-mb-4">
-      <div class="u-col-12 sm:u-col-6 md:u-col-4 lg:u-col-3 app-c-demo-box">12 -> 6 -> 4 -> 3</div>
-      <div class="u-col-12 sm:u-col-6 md:u-col-4 lg:u-col-3 app-c-demo-box alt">
+      <div class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box">
         12 -> 6 -> 4 -> 3
       </div>
-      <div class="u-col-12 sm:u-col-6 md:u-col-4 lg:u-col-3 app-c-demo-box">12 -> 6 -> 4 -> 3</div>
-      <div class="u-col-12 sm:u-col-6 md:u-col-4 lg:u-col-3 app-c-demo-box alt">
+      <div class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box alt">
+        12 -> 6 -> 4 -> 3
+      </div>
+      <div class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box">
+        12 -> 6 -> 4 -> 3
+      </div>
+      <div class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box alt">
         12 -> 6 -> 4 -> 3
       </div>
     </div>
@@ -48,9 +52,9 @@
     <h3 class="u-mb-3">Vertical Alignment (Items)</h3>
     <p class="u-mb-2">Flex items support <code>align-self</code> via <code>.u-self-*</code>.</p>
     <div class="u-flex-row app-c-individual-align">
-      <div class="u-col-4 u-self-start app-c-demo-box alt">Top</div>
-      <div class="u-col-4 u-self-center app-c-demo-box">Middle</div>
-      <div class="u-col-4 u-self-end app-c-demo-box alt">Bottom</div>
+      <div class="u-col-span-4 u-self-start app-c-demo-box alt">Top</div>
+      <div class="u-col-span-4 u-self-center app-c-demo-box">Middle</div>
+      <div class="u-col-span-4 u-self-end app-c-demo-box alt">Bottom</div>
     </div>
   </section>
 
@@ -70,7 +74,7 @@
     <!-- Explicit Placement -->
     <h3 class="u-mb-3">Automated Centering</h3>
     <div class="u-grid-row u-mb-4">
-      <div class="u-col-6-center app-c-demo-box blue">Centered 6-col</div>
+      <div class="u-col-span-6-center app-c-demo-box blue">Centered 6-col</div>
     </div>
 
     <!-- Edge Helpers -->
@@ -94,14 +98,14 @@
     <!-- Row Placement -->
     <h3 class="u-mb-3">Two-Dimensional Placement (Rows + Columns)</h3>
     <p class="u-mb-2">
-      Row utilities (<code>u-row-*</code>, <code>u-row-start-*</code>) mirror the column utilities
-      on the row axis.
+      Row utilities (<code>u-row-span-*</code>, <code>u-row-start-*</code>) mirror the column
+      utilities on the row axis.
     </p>
     <div class="u-grid-row u-mb-4">
-      <div class="u-col-4 u-row-2 app-c-demo-box blue">u-col-4 + u-row-2</div>
-      <div class="u-col-4 app-c-demo-box alt">Col 4</div>
-      <div class="u-col-4 app-c-demo-box">Col 4</div>
-      <div class="u-col-4 app-c-demo-box alt">Col 4</div>
+      <div class="u-col-span-4 u-row-span-2 app-c-demo-box blue">u-col-span-4 + u-row-span-2</div>
+      <div class="u-col-span-4 app-c-demo-box alt">Col 4</div>
+      <div class="u-col-span-4 app-c-demo-box">Col 4</div>
+      <div class="u-col-span-4 app-c-demo-box alt">Col 4</div>
     </div>
 
     <!-- Row Start -->
@@ -109,12 +113,14 @@
     <p class="u-mb-2">
       <code>u-row-start-*</code> pins an item to a specific row, leaving any skipped rows empty.
       There is no row equivalent of <code>u-col-end-last</code>: rows are implicit, so a negative
-      row line has nothing to count back from. Use <code>u-row-*</code> to span downwards.
+      row line has nothing to count back from. Use <code>u-row-span-*</code> to span downwards.
     </p>
     <div class="u-grid-row u-mb-4">
-      <div class="u-col-6 app-c-demo-box">Auto placed</div>
-      <div class="u-col-6 app-c-demo-box alt">Auto placed</div>
-      <div class="u-col-4 u-row-start-3 app-c-demo-box blue">u-row-start-3 (row 2 stays empty)</div>
+      <div class="u-col-span-6 app-c-demo-box">Auto placed</div>
+      <div class="u-col-span-6 app-c-demo-box alt">Auto placed</div>
+      <div class="u-col-span-4 u-row-start-3 app-c-demo-box blue">
+        u-row-start-3 (row 2 stays empty)
+      </div>
     </div>
 
     <!-- Explicit Row Tracks -->
@@ -126,9 +132,9 @@
       (<code>lg:u-grid-rows-3</code>) work like the column ones.
     </p>
     <div class="u-grid-row u-grid-rows-3 app-c-demo-rows u-mb-4">
-      <div class="u-col-4 app-c-demo-box">Auto placed (row 1)</div>
-      <div class="u-col-4 u-row-start-2 app-c-demo-box blue">u-row-start-2</div>
-      <div class="u-col-4 u-row-start-3 app-c-demo-box alt">u-row-start-3</div>
+      <div class="u-col-span-4 app-c-demo-box">Auto placed (row 1)</div>
+      <div class="u-col-span-4 u-row-start-2 app-c-demo-box blue">u-row-start-2</div>
+      <div class="u-col-span-4 u-row-start-3 app-c-demo-box alt">u-row-start-3</div>
     </div>
 
     <!-- Implicit Row Sizing -->
@@ -139,12 +145,12 @@
       declaring any row template.
     </p>
     <div class="u-grid-row u-auto-rows-fr app-c-demo-rows u-mb-4">
-      <div class="u-col-6 app-c-demo-box">Short</div>
-      <div class="u-col-6 app-c-demo-box alt">
+      <div class="u-col-span-6 app-c-demo-box">Short</div>
+      <div class="u-col-span-6 app-c-demo-box alt">
         Taller content that wraps across several lines, yet both rows keep the same height
       </div>
-      <div class="u-col-6 app-c-demo-box alt">Row 2</div>
-      <div class="u-col-6 app-c-demo-box">Row 2</div>
+      <div class="u-col-span-6 app-c-demo-box alt">Row 2</div>
+      <div class="u-col-span-6 app-c-demo-box">Row 2</div>
     </div>
   </section>
 </div>

@@ -20,10 +20,10 @@ $breakpoints: (
 
 // Responsive class prefix.
 // Returns the escaped selector prefix for a breakpoint, Tailwind-style:
-// breakpoint-prefix(md) -> 'md\:' so `.#{breakpoint-prefix(md)}u-col-6`
-// matches class="md:u-col-6". Returns '' for base (no prefix).
+// breakpoint-prefix(md) -> 'md\:' so `.#{breakpoint-prefix(md)}u-col-span-6`
+// matches class="md:u-col-span-6". Returns '' for base (no prefix).
 // A CSS identifier cannot start with a digit, so a leading digit is escaped
-// as its hex code point: 2xl -> '\32 xl\:' (class="2xl:u-col-6").
+// as its hex code point: 2xl -> '\32 xl\:' (class="2xl:u-col-span-6").
 @function breakpoint-prefix($size) {
   @if not $size or $size == base {
     @return '';

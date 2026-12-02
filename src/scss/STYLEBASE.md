@@ -121,26 +121,28 @@ Use these - do not write raw equivalents.
 
 **Utility naming:** a utility that maps 1:1 to a token is named after that token's prefix - `--fs-*` -> `u-fs-*`, `--fw-*` -> `u-fw-*`, `--lh-*` -> `u-lh-*`, `--icon-*` -> `u-icon-*`, `--text-*` -> `u-text-*` (colour). Do NOT use `u-text-*` for font size, despite the Tailwind convention: here `--text-*` is the text *colour* namespace.
 
+**Layout naming:** layout utilities are named after the CSS property or keyword they set, not after a framework - `grid-column: span 4` -> `u-col-span-4`, `grid-row: span 2` -> `u-row-span-2`, `grid-column-start` -> `u-col-start-*`, `grid-template-rows` -> `u-grid-rows-*`, `column-gap` / `row-gap` -> `u-col-gap-*` / `u-row-gap-*`. The number after `span` is always a track count; the number after `start` is always a grid line. Breakpoint values and the `md:` prefix syntax follow Tailwind so projects that also use Tailwind see no surprises.
+
 **Flex Layout** (`utilities/_flex-layout.scss`):
 - Container: `u-flex-row` (flex wrap with default gap `--space-4`)
-- Columns: `u-col-{1-12}`, `u-col-auto`, `u-col-fill`
-- Responsive: Tailwind-style breakpoint prefix in front of the class - `sm:u-col-{1-12}`, `md:u-col-{1-12}`, `lg:u-col-{1-12}`, `xl:u-col-{1-12}`, `2xl:u-col-{1-12}` (applies to `auto`/`fill` too, e.g. `lg:u-col-fill`)
+- Columns: `u-col-span-{1-12}`, `u-col-auto`, `u-col-fill`
+- Responsive: Tailwind-style breakpoint prefix in front of the class - `sm:u-col-span-{1-12}`, `md:u-col-span-{1-12}`, `lg:u-col-span-{1-12}`, `xl:u-col-span-{1-12}`, `2xl:u-col-span-{1-12}` (applies to `auto`/`fill` too, e.g. `lg:u-col-fill`)
 - Gaps: `u-gap-{key}`, `u-col-gap-{key}`, `u-row-gap-{key}`
-- Always set the base tier: `md:u-col-6` alone matches no rule below `md` (unlike grid, which falls back to full width). Write `u-col-12 md:u-col-6`.
-- Never put `u-flex-row` and `u-col-*` on the same element - the nested row rebinds `--flex-column-gap` and its children compute the wrong width. Wrap instead: `<div class="u-col-6"><div class="u-flex-row">`
-- No `u-col-full` in flex - that is grid-only; `u-col-12` is the flex equivalent
+- Always set the base tier: `md:u-col-span-6` alone matches no rule below `md` (unlike grid, which falls back to full width). Write `u-col-span-12 md:u-col-span-6`.
+- Never put `u-flex-row` and `u-col-*` on the same element - the nested row rebinds `--flex-column-gap` and its children compute the wrong width. Wrap instead: `<div class="u-col-span-6"><div class="u-flex-row">`
+- No `u-col-span-full` in flex - that is grid-only; `u-col-span-12` is the flex equivalent
 
 **Grid Layout** (`utilities/_grid-layout.scss`):
 - Container: `u-grid-row` (12-column CSS grid with default gap `--space-4`)
-- Column spans: `u-col-{1-12}`, `u-col-full` (responsive variants same as flex)
-- Column positioning: `u-col-start-{1-12}`, `u-col-{n}-center` (even n only: 2, 4, 6, 8, 10, 12), `u-col-end-last` (pairs with `u-col-start-{n}`, not a span - `u-col-6 u-col-end-last` leaves the start at `auto`, collapsing to one column)
-- Responsive variants prefix the unchanged base class: `lg:u-col-6`, `lg:u-col-6-center`, `lg:u-col-start-4`, `lg:u-col-end-last`, `lg:u-row-2`, `lg:u-row-start-2`, `lg:u-grid-rows-3`
-- The colon is plain in markup (`class="md:u-col-6"`) but must be escaped in CSS selectors (`.md\:u-col-6`) and in JS (`querySelector('.' + CSS.escape('md:u-col-6'))`). In SCSS, build responsive selectors with `breakpoint-prefix($bp)` from `abstracts/mixins/_breakpoint.scss` - it also escapes the leading digit of `2xl`
+- Column spans: `u-col-span-{1-12}`, `u-col-span-full` (responsive variants same as flex)
+- Column positioning: `u-col-start-{1-12}`, `u-col-span-{n}-center` (even n only: 2, 4, 6, 8, 10, 12), `u-col-end-last` (pairs with `u-col-start-{n}`, not a span - `u-col-span-6 u-col-end-last` leaves the start at `auto`, collapsing to one column)
+- Responsive variants prefix the unchanged base class: `lg:u-col-span-6`, `lg:u-col-span-6-center`, `lg:u-col-start-4`, `lg:u-col-end-last`, `lg:u-row-span-2`, `lg:u-row-start-2`, `lg:u-grid-rows-3`
+- The colon is plain in markup (`class="md:u-col-span-6"`) but must be escaped in CSS selectors (`.md\:u-col-span-6`) and in JS (`querySelector('.' + CSS.escape('md:u-col-span-6'))`). In SCSS, build responsive selectors with `breakpoint-prefix($bp)` from `abstracts/mixins/_breakpoint.scss` - it also escapes the leading digit of `2xl`
 - Row tracks (container): `u-grid-rows-{1-6}` declares n equal rows (`repeat(n, minmax(0, 1fr))`; responsive variants same as columns); `u-auto-rows-{auto|min|max|fr}` sizes implicit rows (base only)
-- Row spans: `u-row-{1-6}` (responsive variants same as columns)
+- Row spans: `u-row-span-{1-6}` (responsive variants same as columns)
 - Row positioning: `u-row-start-{1-6}` - pair with `u-grid-rows-{n}` when the item must land on a known row
-- No row equivalent of `u-col-end-last` or `u-col-{n}-center`: columns can offer them because the container always declares 12 tracks, the row count is not fixed, and grid line numbers must be literal integers (no `calc()`). Use `u-self-center` to centre within a row.
-- Placement utilities (`u-col-*`, `u-row-*`, `u-col-start-*`, etc.) require `.u-grid-row` on the parent; container-level track utilities (`u-grid-rows-*`, `u-auto-rows-*`, `u-grid-auto-fit`, `u-grid-auto-fill`) are unscoped and work on any grid
+- No row equivalent of `u-col-end-last` or `u-col-span-{n}-center`: columns can offer them because the container always declares 12 tracks, the row count is not fixed, and grid line numbers must be literal integers (no `calc()`). Use `u-self-center` to centre within a row.
+- Placement utilities (`u-col-span-*`, `u-row-span-*`, `u-col-start-*`, etc.) require `.u-grid-row` on the parent; container-level track utilities (`u-grid-rows-*`, `u-auto-rows-*`, `u-grid-auto-fit`, `u-grid-auto-fill`) are unscoped and work on any grid
 - Auto helpers: `u-grid-auto-fit`, `u-grid-auto-fill`
 
 Both layout systems are 12-column, mobile-first. Base is the default (no breakpoint prefix).
