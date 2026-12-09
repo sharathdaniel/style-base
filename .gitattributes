@@ -1,2 +1,5 @@
 # Enforce LF line endings for all text files
 * text=auto eol=lf
+
+# Committed Yarn release: treat as generated, keep out of diffs and language stats
+/.yarn/releases/** binary linguist-vendored
