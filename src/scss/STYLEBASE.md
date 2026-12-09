@@ -115,12 +115,13 @@ Use these - do not write raw equivalents.
 - Named points: base (0px), sm (640px), md (768px), lg (1024px), xl (1280px), 2xl (1536px)
 
 **Typography** (`abstracts/mixins/_typography.scss`):
-- `text-style(body-md)` - sets font-size + line-height
+- `text-style(body-md)` - sets font-size, line-height and letter-spacing
 - `text-weight(medium)` - sets font-weight
 - Variants: h-md, h-lg, h-xl, h-2xl, h-3xl, body-md, body-sm, ui-md, ui-sm, ui-xs
 - Title roles (`components/_typography.scss`): `app-c-page-title` (h-2xl, bold), `app-c-section-title` (h-lg, medium), `app-c-subsection-title` (h-md, medium) - use them for headings instead of `u-fs-*` + `u-fw-*` chains. Titles use `text-wrap: balance`; `app-c-body-text` and `app-c-helper-text` use `text-wrap: pretty`
 - Body text: the page default is the browser's 16px at `--lh-body` (respects user font settings; prose without a class uses it). `app-c-body-text` (body-md, 14px) is for UI copy beside the components, matching md controls. A dense app can lower the page default by setting `font-size` on `body` in its own base layer
 - Line height: `body` sets `--lh-body`; every component that renders text sets its own (text fields `--lh-tight`, textareas `--lh-body`, buttons `--lh-none`), so none depends on inheritance
+- Tracking: `--ls-normal` (0), `--ls-tight` (-0.01em), `--ls-tighter` (-0.02em). Headings 20-24px use tight, 28px and up tighter; body and UI text stay normal. Set through `text-style()`; the values suit Inter, so re-check them when you change the font. Utilities: `u-ls-normal`, `u-ls-tight`, `u-ls-tighter`
 - Monospace: `--font-mono` (`tokens/_font.scss`) applies to `code`, `kbd`, `samp`, `pre` in `base/_global.scss`, at the parent's size (`1em`)
 - Figures: `.app-c-badge` uses tabular figures; add `u-tabular-nums` to numbers that change in place (counters, table columns, timers)
 
@@ -131,7 +132,7 @@ Use these - do not write raw equivalents.
 - Keep line heights explicit (unitless `--lh-*`, as above) so fallback and web font produce the same line boxes
 - When you change fonts, recompute or delete the face and its `--font-body` entry - stale metrics are worse than none
 
-**Utility naming:** a utility that maps 1:1 to a token is named after that token's prefix - `--fs-*` -> `u-fs-*`, `--fw-*` -> `u-fw-*`, `--lh-*` -> `u-lh-*`, `--icon-*` -> `u-icon-*`, `--text-*` -> `u-text-*` (colour). Do NOT use `u-text-*` for font size, despite the Tailwind convention: here `--text-*` is the text *colour* namespace.
+**Utility naming:** a utility that maps 1:1 to a token is named after that token's prefix - `--fs-*` -> `u-fs-*`, `--fw-*` -> `u-fw-*`, `--lh-*` -> `u-lh-*`, `--ls-*` -> `u-ls-*`, `--icon-*` -> `u-icon-*`, `--text-*` -> `u-text-*` (colour). Do NOT use `u-text-*` for font size, despite the Tailwind convention: here `--text-*` is the text *colour* namespace.
 
 **Layout naming:** layout utilities are named after the CSS property or keyword they set, not after a framework - `grid-column: span 4` -> `u-col-span-4`, `grid-row: span 2` -> `u-row-span-2`, `grid-column-start` -> `u-col-start-*`, `grid-template-rows` -> `u-grid-rows-*`, `column-gap` / `row-gap` -> `u-col-gap-*` / `u-row-gap-*`. The number after `span` is always a track count; the number after `start` is always a grid line. Breakpoint values and the `md:` prefix syntax follow Tailwind so projects that also use Tailwind see no surprises.
 

@@ -44,6 +44,18 @@
   line-height: var(--lh-relaxed);
 }
 
+.u-ls-normal {
+  letter-spacing: var(--ls-normal);
+}
+
+.u-ls-tight {
+  letter-spacing: var(--ls-tight);
+}
+
+.u-ls-tighter {
+  letter-spacing: var(--ls-tighter);
+}
+
 .u-truncate {
   @include truncate;
 }
