@@ -23,4 +23,12 @@
 .app-c-helper-text {
   @include text-style(ui-xs);
   @include text-weight(normal);
+
+  color: var(--text-secondary);
+}
+
+// Error message for a field. Link it from the control with aria-describedby
+// and set aria-invalid="true" on the control.
+.app-c-helper-text-error {
+  color: var(--status-error);
 }

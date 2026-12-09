@@ -4,7 +4,7 @@ import { Component, input } from '@angular/core';
   selector: 'app-icon',
   template: `
     <svg
-      class="app-c-svg-icon"
+      class="app-c-icon-svg"
       focusable="false"
       [attr.role]="ariaLabel() ? 'img' : null"
       [attr.aria-hidden]="ariaLabel() ? null : 'true'"

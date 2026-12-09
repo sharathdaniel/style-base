@@ -1,29 +1,26 @@
 @use '../abstracts/functions/rem' as *;
-@use '../abstracts/mixins/focus-ring' as *;
+@use '../abstracts/mixins/breakpoint' as *;
+@use '../abstracts/mixins/rtl' as *;
+@use '../abstracts/mixins/selection-control' as *;
+
+// Markup: <input type="checkbox" role="switch"> inside .app-c-toggle.
+// Geometry: 36x20 track with a 1px transparent border - invisible normally,
+// it becomes the outline in forced-colors mode, where backgrounds are dropped.
+// The 16px knob sits 2px from the outer edge: rem(2) minus the 1px border,
+// because absolutely positioned children are placed from the padding box.
 
 .app-c-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: rem(8);
-  -webkit-user-select: none;
-  user-select: none;
-  cursor: pointer;
-
-  &:has(input:disabled) {
-    cursor: not-allowed;
-  }
+  @include selection-control-wrapper;
 
   input[type='checkbox'] {
-    appearance: none;
-    flex-shrink: 0;
+    @include selection-control-input(rem(20));
+
+    position: relative;
     width: rem(36);
     height: rem(20);
-    margin: 0;
-    border: none;
-    border-radius: rem(10);
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
     background-color: var(--toggle-track);
-    cursor: pointer;
-    position: relative;
     transition:
       background-color var(--transition-1),
       box-shadow var(--transition-1);
@@ -31,55 +28,96 @@
     &::before {
       content: '';
       position: absolute;
-      top: rem(2);
-      inset-inline-start: rem(2);
+      top: calc(#{rem(2)} - 1px);
+      inset-inline-start: calc(#{rem(2)} - 1px);
       width: rem(16);
       height: rem(16);
       border-radius: 50%;
       background-color: var(--toggle-knob);
-      transition: inset-inline-start var(--transition-1);
+      transition: transform var(--transition-1);
     }
 
     &:checked {
       background-color: var(--toggle-track-checked);
 
       &::before {
-        inset-inline-start: rem(18);
+        transform: translateX(rem(16));
+      }
+
+      @include rtl {
+        &::before {
+          transform: translateX(rem(-16));
+        }
       }
     }
 
-    &:not(:disabled):hover {
+    &:disabled {
+      background-color: var(--toggle-track-disabled);
+
+      &::before {
+        background-color: var(--toggle-knob-disabled);
+      }
+    }
+
+    &:disabled:checked {
+      background-color: var(--toggle-track-checked-disabled);
+    }
+
+    // Unchecked, enabled tracks get a CanvasText outline; checked and disabled
+    // states set their own border colour below.
+    @media (forced-colors: active) {
+      &:not(:checked, :disabled) {
+        border-color: CanvasText;
+      }
+
+      &::before {
+        background-color: CanvasText;
+      }
+
+      &:checked {
+        background-color: Highlight;
+        border-color: Highlight;
+
+        &::before {
+          background-color: HighlightText;
+        }
+      }
+
+      &:disabled {
+        border-color: GrayText;
+
+        &::before {
+          background-color: GrayText;
+        }
+      }
+
+      &:disabled:checked {
+        background-color: GrayText;
+
+        &::before {
+          background-color: Canvas;
+        }
+      }
+    }
+
+    @include selection-control-states(var(--toggle-focus-ring));
+  }
+}
+
+.app-c-toggle-text {
+  @include selection-control-text(toggle);
+}
+
+// Hover on the whole label. Skipped in forced-colors mode, where a track tint
+// would replace the Highlight fill with Canvas and hide the knob.
+@media (forced-colors: none) {
+  @include has-hover {
+    .app-c-toggle:hover input[type='checkbox']:not(:disabled) {
       background-color: var(--toggle-track-hover);
 
       &:checked {
         background-color: var(--toggle-track-checked-hover);
       }
     }
-
-    &:focus {
-      outline: none;
-    }
-
-    &:focus-visible {
-      @include focus-ring(var(--toggle-focus-ring));
-    }
-
-    &:disabled {
-      cursor: not-allowed;
-      background-color: var(--toggle-track-disabled);
-
-      &:checked {
-        background-color: var(--toggle-track-checked-disabled);
-      }
-    }
-  }
-}
-
-.app-c-toggle-text {
-  font-size: var(--fs-md);
-  color: var(--text-primary);
-
-  .app-c-toggle:has(input:disabled) & {
-    color: var(--text-disabled);
   }
 }
