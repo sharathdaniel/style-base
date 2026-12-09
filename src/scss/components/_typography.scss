@@ -29,8 +29,10 @@
   @include text-weight(medium);
 }
 
-// Running text: `pretty` avoids a lone word on the last line.
-.app-c-input-text {
+// Body copy beside the components: 14px (body-md), matching md controls.
+// Prose without a class inherits the page default (16px, --lh-body).
+// `pretty` avoids a lone word on the last line.
+.app-c-body-text {
   @include text-style(body-md);
   @include text-weight(normal);
 
