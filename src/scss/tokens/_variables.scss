@@ -26,6 +26,10 @@
   /* Badge height, border included */
   --badge-height: 1.25rem; /* 20px */
 
+  /* Selection-control row (checkbox / radio / toggle): minimum tap height */
+  --selection-row-height: 1.5rem; /* 24px, WCAG 2.5.8 */
+  --selection-row-height-touch: 2.75rem; /* 44px, touch-first devices */
+
   /* Focus ring: a gap in the surface colour, then the ring (see focus-ring mixin) */
   --focus-ring-gap: 2px;
   --focus-ring-size: 2px;
