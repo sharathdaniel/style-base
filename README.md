@@ -192,6 +192,7 @@ Customize in this order, then let components consume the updated values:
    - `src/scss/tokens/_spacing.scss`
    - `src/scss/tokens/_icon.scss`
    - `src/scss/abstracts/_scales.scss`
+   - `src/scss/abstracts/_control-sizes.scss` (button and text-field sizes: height, padding, gap, font size, icon, radius)
 4. **Responsive breakpoints**
    - `src/scss/abstracts/mixins/_breakpoint.scss`
    - Breakpoint tiers (aligned with Tailwind v4):
