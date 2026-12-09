@@ -118,7 +118,8 @@ Use these - do not write raw equivalents.
 - `text-style(body-md)` - sets font-size + line-height
 - `text-weight(medium)` - sets font-weight
 - Variants: h-md, h-lg, h-xl, h-2xl, h-3xl, body-md, body-sm, ui-md, ui-sm, ui-xs
-- Title roles (`components/_typography.scss`): `app-c-page-title` (h-2xl, bold), `app-c-section-title` (h-lg, medium), `app-c-subsection-title` (h-md, medium) - use them for headings instead of `u-fs-*` + `u-fw-*` chains. Titles use `text-wrap: balance`; `app-c-input-text` and `app-c-helper-text` use `text-wrap: pretty`
+- Title roles (`components/_typography.scss`): `app-c-page-title` (h-2xl, bold), `app-c-section-title` (h-lg, medium), `app-c-subsection-title` (h-md, medium) - use them for headings instead of `u-fs-*` + `u-fw-*` chains. Titles use `text-wrap: balance`; `app-c-body` and `app-c-helper-text` use `text-wrap: pretty`
+- Body text: the page default is the browser's 16px at `--lh-body` (respects user font settings; prose without a class uses it). `app-c-body` (body-md, 14px) is for UI copy beside the components, matching md controls. A dense app can lower the page default by setting `font-size` on `body` in its own base layer
 - Line height: `body` sets `--lh-body`; every component that renders text sets its own (text fields `--lh-tight`, textareas `--lh-body`, buttons `--lh-none`), so none depends on inheritance
 - Monospace: `--font-mono` (`tokens/_font.scss`) applies to `code`, `kbd`, `samp`, `pre` in `base/_global.scss`, at the parent's size (`1em`)
 - Figures: `.app-c-badge` uses tabular figures; add `u-tabular-nums` to numbers that change in place (counters, table columns, timers)
