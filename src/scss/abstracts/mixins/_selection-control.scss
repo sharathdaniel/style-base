@@ -12,29 +12,33 @@
 // selection-control-input emits declarations only and goes first in the input
 // rule; selection-control-states emits nested rules only and goes last, which
 // keeps `outline: none` before :focus-visible (see focus-ring mixin).
-// Layout: the wrapper is at least 24px tall (WCAG 2.5.8 target size). The
-// control and the first line of the label are each centred in that 24px band,
-// so a single-line label looks centred and a wrapping label keeps the control
-// beside its first line. The label padding assumes text-style(ui-md), whose
-// line height is --lh-normal; change both together.
+// Layout: the wrapper's minimum height is --selection-row, set from
+// --selection-row-height (24px, WCAG 2.5.8 target size) and, on touch-first
+// devices (is-touch), --selection-row-height-touch (44px), which also becomes a
+// minimum width so a control without visible text keeps a 44px target. The
+// control and the first line of the label are each centred in that band, so a
+// single-line label looks centred and a wrapping label keeps the control
+// beside its first line. Override the two tokens to change it. The label
+// padding assumes text-style(ui-md), whose line height is --lh-normal; change
+// both together.
 // Size pairing: the label text is ui-md (14px), matching md (32px) buttons
 // and text fields. Checkbox, radio and toggle have a single size for now; if a
 // form needs denser or larger controls, change the control and label together.
 // Comments are silent (`//`) so they are not copied into every consumer.
 
-@use 'sass:math';
 @use '../functions/rem' as *;
+@use './breakpoint' as *;
 @use './focus-ring' as *;
 @use './typography' as *;
 
-$selection-control-min-height: rem(24);
-
 // The <label> wrapping the input and its text.
 @mixin selection-control-wrapper {
+  --selection-row: var(--selection-row-height);
+
   display: inline-flex;
   align-items: flex-start;
   gap: rem(8);
-  min-height: $selection-control-min-height;
+  min-height: var(--selection-row);
   -webkit-user-select: none;
   user-select: none;
   cursor: pointer;
@@ -42,13 +46,19 @@ $selection-control-min-height: rem(24);
   &:has(input:disabled) {
     cursor: not-allowed;
   }
+
+  @include is-touch {
+    --selection-row: var(--selection-row-height-touch);
+
+    min-width: var(--selection-row);
+  }
 }
 
 // Native input reset. $control-height: rendered height, e.g. rem(18).
 @mixin selection-control-input($control-height) {
   appearance: none;
   flex-shrink: 0;
-  margin: math.div($selection-control-min-height - $control-height, 2) 0 0;
+  margin: calc((var(--selection-row) - #{$control-height}) / 2) 0 0;
   cursor: pointer;
 }
 
@@ -72,7 +82,7 @@ $selection-control-min-height: rem(24);
 @mixin selection-control-text($name) {
   @include text-style(ui-md);
 
-  padding-block: calc((#{$selection-control-min-height} - 1em * var(--lh-normal)) / 2);
+  padding-block: calc((var(--selection-row) - 1em * var(--lh-normal)) / 2);
   color: var(--text-primary);
 
   .app-c-#{$name}:has(input:disabled) & {
