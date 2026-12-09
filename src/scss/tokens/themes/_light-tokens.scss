@@ -11,6 +11,8 @@
 // Hover and press direction: fills that carry white text (primary button,
 // checked toggle) step one shade darker; neutral and tinted surfaces step
 // toward the text colour - darker in light, lighter in dark.
+// Exception: dark toggle hover tracks lighten by a half step (color-mix) so the
+// knob and the track boundary both keep 3:1; see _dark-tokens.scss.
 
 $bg: (
   'bg-page': '--neutral-50',

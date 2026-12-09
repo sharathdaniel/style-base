@@ -92,11 +92,16 @@ $selection: (
   'selection-mark-disabled': '--neutral-500',
   'selection-focus-ring': '--primary-300',
 );
+
+// Hover tracks are a half step (an even mix of 500 and 400): a full step either
+// way drops the white knob or the track-vs-surface boundary below 3:1
+// (neutral-400 knob 2.56:1, primary-600 track 2.84:1 on neutral-900). Both
+// lighten, toward the text colour.
 $toggle: (
   'toggle-track': '--neutral-500',
-  'toggle-track-hover': '--neutral-400',
+  'toggle-track-hover': 'color-mix(in srgb, var(--neutral-500), var(--neutral-400))',
   'toggle-track-checked': '--primary-500',
-  'toggle-track-checked-hover': '--primary-600',
+  'toggle-track-checked-hover': 'color-mix(in srgb, var(--primary-500), var(--primary-400))',
   'toggle-track-disabled': '--neutral-700',
   'toggle-track-checked-disabled': '--primary-900',
   'toggle-knob': '--common-white',
