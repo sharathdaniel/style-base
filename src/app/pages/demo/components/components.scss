@@ -18,16 +18,17 @@
   flex-wrap: wrap;
   align-items: center;
   gap: rem(16);
-  margin-bottom: rem(16);
-
-  .app-c-btn-icon-xs {
-    overflow: hidden;
-  }
+  margin-bottom: rem(8);
 }
 
 .demo-stack {
   display: flex;
   flex-direction: column;
   gap: rem(12);
-  margin-bottom: rem(16);
+  margin-bottom: rem(8);
+}
+
+// Narrow container to show no-wrap buttons, truncating badges and wrapping labels.
+.demo-narrow {
+  max-width: rem(240);
 }
