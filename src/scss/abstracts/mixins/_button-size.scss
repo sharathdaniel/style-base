@@ -15,7 +15,7 @@
   border-radius: control-size($size, 'radius');
 }
 
-// Icon-only buttons: heights xs 16, sm 24, md 30, lg 36, xl 44 (px).
+// Icon-only buttons: heights xs 16, sm 24, md 32, lg 40, xl 48 (px).
 // The glyph is intentionally one step larger than the icon in a text button of
 // the same height (btn-md carries a 16px icon beside its label; btn-icon-md a
 // 20px glyph alone): a lone glyph needs more weight to read as the content.
@@ -56,7 +56,7 @@
     --icon-size: var(--icon-xl);
 
     height: var(--form-item-height-lg);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
   } @else if $size == xl {
     --icon-size: var(--icon-2xl);
 

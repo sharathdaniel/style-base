@@ -2,7 +2,8 @@
 // Edit the values here; btn-size() (mixins/_button-size.scss) and
 // textfield-size() (components/_textfield.scss) both read this map, so a
 // button and a field of the same size always line up.
-// px reference: height sm 24 / md 30 / lg 36 / xl 44 (--form-item-height-*).
+// px reference: height sm 24 / md 32 / lg 40 / xl 48 (--form-item-height-*):
+// an even 8px step; padding-inline is half the height at every size.
 // - 'padding-block': textarea only (single-line controls centre text in a
 //   fixed height).
 // - 'gap' and 'icon': text buttons only - the space between icon and label,
@@ -41,7 +42,7 @@ $control-sizes: (
     'gap': rem(8),
     'font-size': var(--fs-lg),
     'icon': var(--icon-lg),
-    'radius': var(--radius-md),
+    'radius': var(--radius-lg),
   ),
   'xl': (
     'height': var(--form-item-height-xl),
