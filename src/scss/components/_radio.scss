@@ -1,28 +1,18 @@
 @use '../abstracts/functions/rem' as *;
-@use '../abstracts/mixins/focus-ring' as *;
+@use '../abstracts/mixins/breakpoint' as *;
+@use '../abstracts/mixins/selection-control' as *;
 
 .app-c-radio {
-  display: inline-flex;
-  align-items: center;
-  gap: rem(8);
-  -webkit-user-select: none;
-  user-select: none;
-  cursor: pointer;
-
-  &:has(input:disabled) {
-    cursor: not-allowed;
-  }
+  @include selection-control-wrapper;
 
   input[type='radio'] {
-    appearance: none;
-    flex-shrink: 0;
+    @include selection-control-input(rem(18));
+
     width: rem(18);
     height: rem(18);
-    margin: 0;
     border: 1px solid var(--selection-border);
     border-radius: 50%;
     background-color: var(--selection-bg);
-    cursor: pointer;
     transition:
       border-color var(--transition-1),
       background-color var(--transition-1),
@@ -40,18 +30,6 @@
       transition: opacity var(--transition-1);
     }
 
-    &:not(:disabled):hover {
-      border-color: var(--selection-border-hover);
-    }
-
-    &:focus {
-      outline: none;
-    }
-
-    &:focus-visible {
-      @include focus-ring(var(--selection-focus-ring));
-    }
-
     &:checked {
       background-color: var(--selection-bg-checked);
       border-color: var(--selection-border-checked);
@@ -62,23 +40,66 @@
     }
 
     &:disabled {
-      cursor: not-allowed;
       background-color: var(--selection-bg-disabled);
       border-color: var(--selection-border-disabled);
+    }
 
-      &:checked {
-        background-color: var(--selection-bg-checked-disabled);
-        border-color: var(--selection-bg-checked-disabled);
+    &:disabled:checked {
+      background-color: var(--selection-bg-checked-disabled);
+      border-color: var(--selection-border-checked-disabled);
+
+      &::before {
+        background-color: var(--selection-mark-disabled);
       }
     }
+
+    &[aria-invalid='true'] {
+      --selection-border: var(--field-border-error);
+      --selection-border-hover: var(--field-border-error);
+    }
+
+    // Forced colors turn every non-system background into Canvas, erasing the
+    // fill and the dot. System colours survive, so restate them.
+    @media (forced-colors: active) {
+      &:checked {
+        background-color: Highlight;
+        border-color: Highlight;
+
+        &::before {
+          background-color: HighlightText;
+        }
+      }
+
+      &:disabled {
+        border-color: GrayText;
+      }
+
+      &:disabled:checked {
+        background-color: GrayText;
+        border-color: GrayText;
+
+        &::before {
+          background-color: Canvas;
+        }
+      }
+    }
+
+    @include selection-control-states(var(--selection-focus-ring));
   }
 }
 
 .app-c-radio-text {
-  font-size: var(--fs-md);
-  color: var(--text-primary);
+  @include selection-control-text(radio);
+}
 
-  .app-c-radio:has(input:disabled) & {
-    color: var(--text-disabled);
+.app-c-radio-error {
+  --selection-border: var(--field-border-error);
+  --selection-border-hover: var(--field-border-error);
+}
+
+// Hover on the whole label, not just the circle. Checked radios keep their border.
+@include has-hover {
+  .app-c-radio:hover input[type='radio']:not(:disabled, :checked) {
+    border-color: var(--selection-border-hover);
   }
 }

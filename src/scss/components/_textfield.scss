@@ -1,5 +1,59 @@
+@use 'sass:map';
 @use '../abstracts/functions/rem' as *;
+@use '../abstracts/mixins/breakpoint' as *;
 @use '../abstracts/mixins/focus-ring' as *;
+
+// Size recipes, shared by the default (md) and .app-c-textfield-{size}.
+// 'padding-block' is only consumed by .app-c-textarea, through
+// --field-padding-block: single-line inputs centre text in a fixed height.
+$textfield-sizes: (
+  'sm': (
+    'height': var(--form-item-height-sm),
+    'padding-inline': rem(12),
+    'padding-block': rem(4),
+    'font-size': var(--fs-sm),
+    'radius': var(--radius-sm),
+  ),
+  'md': (
+    'height': var(--form-item-height-md),
+    'padding-inline': rem(16),
+    'padding-block': rem(8),
+    'font-size': var(--fs-md),
+    'radius': var(--radius-md),
+  ),
+  'lg': (
+    'height': var(--form-item-height-lg),
+    'padding-inline': rem(20),
+    'padding-block': rem(8),
+    'font-size': var(--fs-lg),
+    'radius': var(--radius-md),
+  ),
+  'xl': (
+    'height': var(--form-item-height-xl),
+    'padding-inline': rem(24),
+    'padding-block': rem(12),
+    'font-size': var(--fs-xl),
+    'radius': var(--radius-lg),
+  ),
+);
+
+@mixin textfield-size($size) {
+  $recipe: map.get($textfield-sizes, $size);
+
+  --field-padding-block: #{map.get($recipe, 'padding-block')};
+
+  height: map.get($recipe, 'height');
+  padding-inline: map.get($recipe, 'padding-inline');
+  font-size: map.get($recipe, 'font-size');
+  border-radius: map.get($recipe, 'radius');
+
+  // iOS Safari zooms the page when a focused field's text is under 16px.
+  @if $size == 'sm' or $size == 'md' {
+    @include is-touch {
+      font-size: var(--fs-lg);
+    }
+  }
+}
 
 .app-c-textfield {
   display: block;
@@ -12,6 +66,8 @@
     border-color var(--transition-1),
     box-shadow var(--transition-1);
 
+  @include textfield-size('md');
+
   &::placeholder {
     color: var(--field-placeholder);
   }
@@ -21,18 +77,28 @@
     background-color: var(--field-bg-disabled);
     border-color: var(--field-border-disabled);
     color: var(--field-color-disabled);
+
+    &::placeholder {
+      color: var(--field-color-disabled);
+    }
   }
 
   &:read-only:not(:disabled) {
-    background-color: var(--field-bg-disabled);
-    border-color: var(--field-border-disabled);
+    background-color: var(--field-bg-readonly);
+    border-color: var(--field-border-readonly);
     cursor: default;
   }
 
   &:not(:disabled, :read-only) {
-    &:hover {
-      border-color: var(--field-border-hover);
+    @include has-hover {
+      &:hover {
+        border-color: var(--field-border-hover);
+      }
     }
+  }
+
+  &:focus {
+    outline: none;
   }
 
   &:not(:disabled):focus-visible {
@@ -46,53 +112,33 @@
   &:not(:disabled, :read-only):focus-visible {
     border-color: var(--field-focus-ring);
   }
-
-  &:focus {
-    outline: none;
-  }
 }
 
-.app-c-textfield-error {
+/*
+ * Error: the class or aria-invalid="true". Colour alone does not convey the
+ * error - pair it with .app-c-helper-text-error linked via aria-describedby.
+ */
+.app-c-textfield-error,
+.app-c-textfield[aria-invalid='true'] {
   --field-border: var(--field-border-error);
   --field-border-hover: var(--field-border-error);
   --field-focus-ring: var(--field-focus-ring-error);
 }
 
-.app-c-textfield-sm {
-  height: var(--form-item-height-sm);
-  padding-inline: rem(12);
-  font-size: var(--fs-sm);
-  border-radius: var(--radius-sm);
-}
-
-.app-c-textfield-md {
-  height: var(--form-item-height-md);
-  padding-inline: rem(16);
-  font-size: var(--fs-md);
-  border-radius: var(--radius-md);
-}
-
-.app-c-textfield-lg {
-  height: var(--form-item-height-lg);
-  padding-inline: rem(20);
-  font-size: var(--fs-lg);
-  border-radius: var(--radius-md);
-}
-
-.app-c-textfield-xl {
-  height: var(--form-item-height-xl);
-  padding-inline: rem(24);
-  font-size: var(--fs-xl);
-  border-radius: var(--radius-lg);
+@each $size in map.keys($textfield-sizes) {
+  .app-c-textfield-#{$size} {
+    @include textfield-size($size);
+  }
 }
 
 /*
  * Compose with .app-c-textfield: <textarea class="app-c-textfield app-c-textarea">.
- * Do not stack with .app-c-textfield-{sm,md,lg,xl} — those set a fixed height
- * which breaks multi-line textareas.
+ * Defaults to the md recipe. Stack .app-c-textfield-{sm,lg,xl} to change
+ * padding, font size and radius; the fixed height those classes set is reset
+ * here so the textarea grows with `rows`. Keep this rule after the size
+ * classes - it relies on source order to win.
  */
 .app-c-textarea {
-  padding: rem(12) rem(20);
-  font-size: var(--fs-lg);
-  border-radius: var(--radius-md);
+  height: auto;
+  padding-block: var(--field-padding-block);
 }

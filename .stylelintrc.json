@@ -11,7 +11,14 @@
     "value-keyword-case": [
       "lower",
       {
-        "ignoreKeywords": ["currentColor"]
+        "ignoreKeywords": [
+          "currentColor",
+          "Canvas",
+          "CanvasText",
+          "GrayText",
+          "Highlight",
+          "HighlightText"
+        ]
       }
     ],
     "property-no-vendor-prefix": [

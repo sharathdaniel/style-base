@@ -157,12 +157,13 @@ Prefer flex layout for most layouts (single-axis alignment, spacing, distributio
 
 **Button sizing** (`abstracts/mixins/_button-size.scss`):
 - `btn-size(sm|md|lg|xl)` - text-button per-size dimensions (height, padding, font, `--icon-size`)
-- `btn-icon-size(xs|sm|md|lg)` - icon-only button shape + per-size dimensions
+- `btn-icon-size(xs|sm|md|lg|xl)` - icon-only button shape + per-size dimensions (`xs` is 16px visually with a 24px hit area)
 
-**Other mixins:** `truncate`, `line-clamp($n)`, `page-height`, `rtl { }`, `svg-mask($svg)`, `focus-ring($color)`
+**Other mixins:** `truncate`, `line-clamp($n)`, `page-height`, `rtl { }`, `svg-mask($svg)`, `focus-ring($color)`, `selection-control-wrapper` / `selection-control-input($control-height)` / `selection-control-states($focus-ring)` / `selection-control-text($name)` (`abstracts/mixins/_selection-control.scss` - shared label wrapper, input reset, focus/disabled states and label text for checkbox, radio and toggle; include `-input` first and `-states` last inside the input rule)
 
 **Focus ring** (`abstracts/mixins/_focus-ring.scss`):
-- `focus-ring(var(--btn-focus-ring))` - draws the ring and restores an outline under `forced-colors: active`
+- `focus-ring(var(--btn-focus-ring))` - draws a two-layer ring (a `--focus-ring-gap` gap in `--bg-surface`, then the ring) and restores an outline under `forced-colors: active`
+- Forced colors: any state shown only by a background (checked, selected, toggle track) needs an `@media (forced-colors: active)` block using system colours (`Highlight`, `HighlightText`, `CanvasText`, `GrayText`, `Canvas`). Do not use `forced-color-adjust: none`, except on a rule whose colours are all system colours and that shows text on a `Highlight` fill (otherwise Chromium paints a `Canvas` backplate behind the text)
 - Use it for every `:focus-visible` state; never hand-roll the `box-shadow`
 
 **rem()** (`abstracts/functions/_rem.scss`): `rem(16)` converts to `1rem`

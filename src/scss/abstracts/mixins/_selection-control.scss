@@ -1,0 +1,82 @@
+// Selection-control building blocks shared by checkbox, radio and toggle.
+// Each component file owns its selectors and includes these inside them:
+//   .app-c-checkbox {
+//     @include selection-control-wrapper;
+//     input[type='checkbox'] {
+//       @include selection-control-input(rem(18));
+//       (control visuals and checked / disabled / forced-colors states)
+//       @include selection-control-states(var(--selection-focus-ring));
+//     }
+//   }
+//   .app-c-checkbox-text { @include selection-control-text(checkbox); }
+// selection-control-input emits declarations only and goes first in the input
+// rule; selection-control-states emits nested rules only and goes last, which
+// keeps `outline: none` before :focus-visible (see focus-ring mixin).
+// Layout: the wrapper is at least 24px tall (WCAG 2.5.8 target size). The
+// control and the first line of the label are each centred in that 24px band,
+// so a single-line label looks centred and a wrapping label keeps the control
+// beside its first line. The label padding assumes text-style(ui-md), whose
+// line height is --lh-normal; change both together.
+// Comments are silent (`//`) so they are not copied into every consumer.
+
+@use 'sass:math';
+@use '../functions/rem' as *;
+@use './focus-ring' as *;
+@use './typography' as *;
+
+$selection-control-min-height: rem(24);
+
+// The <label> wrapping the input and its text.
+@mixin selection-control-wrapper {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: rem(8);
+  min-height: $selection-control-min-height;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+
+  &:has(input:disabled) {
+    cursor: not-allowed;
+  }
+}
+
+// Native input reset. $control-height: rendered height, e.g. rem(18).
+@mixin selection-control-input($control-height) {
+  appearance: none;
+  flex-shrink: 0;
+  margin: math.div($selection-control-min-height - $control-height, 2) 0 0;
+  cursor: pointer;
+}
+
+// Focus and disabled-cursor states. $focus-ring: e.g. var(--selection-focus-ring).
+@mixin selection-control-states($focus-ring) {
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring($focus-ring);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// The label text. $name: checkbox -> greys out when .app-c-checkbox holds a
+// disabled input.
+@mixin selection-control-text($name) {
+  @include text-style(ui-md);
+
+  padding-block: calc((#{$selection-control-min-height} - 1em * var(--lh-normal)) / 2);
+  color: var(--text-primary);
+
+  .app-c-#{$name}:has(input:disabled) & {
+    color: var(--text-disabled);
+
+    @media (forced-colors: active) {
+      color: GrayText;
+    }
+  }
+}

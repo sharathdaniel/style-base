@@ -1,294 +1,521 @@
 <div class="app-c-page-scroll u-scrollbar">
-  <h1 class="u-mb-2">Components</h1>
+  <h1 class="app-c-page-title u-mb-2">Components</h1>
   <p class="u-mb-4">
     A minimal set of reference primitives built on the StyleBase token system. Fork them, extend
     them, or use them as a blueprint for your own components.
   </p>
 
   <section class="demo-section">
-    <h2 class="u-mb-3">Buttons</h2>
+    <h2 class="app-c-section-title u-mb-3">Buttons</h2>
 
-    <h3 class="u-mb-2">Primary</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Primary</h3>
     <div class="demo-row">
-      <button class="app-c-btn app-c-btn-primary app-c-btn-sm">Small</button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-md">Medium</button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-lg">Large</button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-xl">Extra Large</button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-md" disabled>Disabled</button>
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-sm">Small</button>
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-md">Medium</button>
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-lg">Large</button>
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-xl">Extra Large</button>
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-md" disabled>
+        Disabled
+      </button>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>app-c-btn app-c-btn-primary</code> + <code>app-c-btn-sm</code> / <code>-md</code> /
+      <code>-lg</code> / <code>-xl</code>; <code>disabled</code>
+    </p>
 
-    <h3 class="u-mb-2">Secondary</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Secondary</h3>
     <div class="demo-row">
-      <button class="app-c-btn app-c-btn-secondary app-c-btn-sm">Small</button>
-      <button class="app-c-btn app-c-btn-secondary app-c-btn-md">Medium</button>
-      <button class="app-c-btn app-c-btn-secondary app-c-btn-lg">Large</button>
-      <button class="app-c-btn app-c-btn-secondary app-c-btn-xl">Extra Large</button>
-      <button class="app-c-btn app-c-btn-secondary app-c-btn-md" disabled>Disabled</button>
+      <button type="button" class="app-c-btn app-c-btn-secondary app-c-btn-sm">Small</button>
+      <button type="button" class="app-c-btn app-c-btn-secondary app-c-btn-md">Medium</button>
+      <button type="button" class="app-c-btn app-c-btn-secondary app-c-btn-lg">Large</button>
+      <button type="button" class="app-c-btn app-c-btn-secondary app-c-btn-xl">Extra Large</button>
+      <button type="button" class="app-c-btn app-c-btn-secondary app-c-btn-md" disabled>
+        Disabled
+      </button>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>app-c-btn app-c-btn-secondary</code> + a size class
+    </p>
 
-    <h3 class="u-mb-2">Tertiary</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Tertiary</h3>
     <div class="demo-row">
-      <button class="app-c-btn app-c-btn-tertiary app-c-btn-sm">Small</button>
-      <button class="app-c-btn app-c-btn-tertiary app-c-btn-md">Medium</button>
-      <button class="app-c-btn app-c-btn-tertiary app-c-btn-lg">Large</button>
-      <button class="app-c-btn app-c-btn-tertiary app-c-btn-xl">Extra Large</button>
-      <button class="app-c-btn app-c-btn-tertiary app-c-btn-md" disabled>Disabled</button>
+      <button type="button" class="app-c-btn app-c-btn-tertiary app-c-btn-sm">Small</button>
+      <button type="button" class="app-c-btn app-c-btn-tertiary app-c-btn-md">Medium</button>
+      <button type="button" class="app-c-btn app-c-btn-tertiary app-c-btn-lg">Large</button>
+      <button type="button" class="app-c-btn app-c-btn-tertiary app-c-btn-xl">Extra Large</button>
+      <button type="button" class="app-c-btn app-c-btn-tertiary app-c-btn-md" disabled>
+        Disabled
+      </button>
     </div>
+    <p class="app-c-helper-text u-mb-5"><code>app-c-btn app-c-btn-tertiary</code> + a size class</p>
 
-    <h3 class="u-mb-2">With Leading Icon</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">States</h3>
     <div class="demo-row">
-      <button class="app-c-btn app-c-btn-primary app-c-btn-sm">
+      <button type="button" class="app-c-btn app-c-btn-primary">Default size</button>
+      <a class="app-c-btn app-c-btn-secondary" role="link" aria-disabled="true">Disabled link</a>
+      <button type="button" class="app-c-btn app-c-btn-primary" aria-busy="true">Saving...</button>
+    </div>
+    <p class="app-c-helper-text u-mb-5">
+      No size class falls back to md. Press and hold any button to see its
+      <code>:active</code> pressed shade. Links use <code>aria-disabled="true"</code>; busy buttons
+      use <code>aria-busy="true"</code> (script must still ignore clicks).
+    </p>
+
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">With Leading Icon</h3>
+    <div class="demo-row">
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-sm">
         <app-icon name="icon-home" class="app-c-icon"></app-icon>
         Small
       </button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-md">
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-md">
         <app-icon name="icon-home" class="app-c-icon"></app-icon>
         Medium
       </button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-lg">
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-lg">
         <app-icon name="icon-home" class="app-c-icon"></app-icon>
         Large
       </button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-xl">
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-xl">
         <app-icon name="icon-home" class="app-c-icon"></app-icon>
         Extra Large
       </button>
-      <button class="app-c-btn app-c-btn-secondary app-c-btn-md">
+      <button type="button" class="app-c-btn app-c-btn-secondary app-c-btn-md">
         <app-icon name="icon-user" class="app-c-icon"></app-icon>
         Profile
       </button>
-      <button class="app-c-btn app-c-btn-tertiary app-c-btn-md">
+      <button type="button" class="app-c-btn app-c-btn-tertiary app-c-btn-md">
         <app-icon name="icon-home" class="app-c-icon"></app-icon>
         Home
       </button>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>app-icon.app-c-icon</code> inside the button; the size class sets the icon size.
+    </p>
 
-    <h3 class="u-mb-2">With Trailing Icon</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">With Trailing Icon</h3>
     <div class="demo-row">
-      <button class="app-c-btn app-c-btn-primary app-c-btn-sm">
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-sm">
         Small
         <app-icon name="icon-user" class="app-c-icon"></app-icon>
       </button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-md">
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-md">
         Medium
         <app-icon name="icon-user" class="app-c-icon"></app-icon>
       </button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-lg">
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-lg">
         Large
         <app-icon name="icon-user" class="app-c-icon"></app-icon>
       </button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-xl">
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-xl">
         Extra Large
         <app-icon name="icon-user" class="app-c-icon"></app-icon>
       </button>
     </div>
+    <p class="app-c-helper-text u-mb-5">Same classes; place the icon after the label.</p>
 
-    <h3 class="u-mb-2">Icon Buttons</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Icon Buttons</h3>
     <div class="demo-row">
-      <button class="app-c-btn app-c-btn-primary app-c-btn-icon-xs" aria-label="Extra small icon">
-        XS
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-icon-xs" aria-label="Home">
+        <app-icon name="icon-home" class="app-c-icon"></app-icon>
       </button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-icon-sm" aria-label="Small icon">
-        S
+      <button
+        type="button"
+        class="app-c-btn app-c-btn-primary app-c-btn-icon-sm"
+        aria-label="Profile"
+      >
+        <app-icon name="icon-user" class="app-c-icon"></app-icon>
       </button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-icon-md" aria-label="Medium icon">
-        M
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-icon-md" aria-label="Home">
+        <app-icon name="icon-home" class="app-c-icon"></app-icon>
       </button>
-      <button class="app-c-btn app-c-btn-primary app-c-btn-icon-lg" aria-label="Large icon">
-        L
+      <button
+        type="button"
+        class="app-c-btn app-c-btn-primary app-c-btn-icon-lg"
+        aria-label="Profile"
+      >
+        <app-icon name="icon-user" class="app-c-icon"></app-icon>
       </button>
-      <button class="app-c-btn app-c-btn-secondary app-c-btn-icon-xs" aria-label="Extra small icon">
-        XS
+      <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-icon-xl" aria-label="Home">
+        <app-icon name="icon-home" class="app-c-icon"></app-icon>
       </button>
-      <button class="app-c-btn app-c-btn-secondary app-c-btn-icon-sm" aria-label="Small icon">
-        S
+      <button
+        type="button"
+        class="app-c-btn app-c-btn-secondary app-c-btn-icon-xs"
+        aria-label="Profile"
+      >
+        <app-icon name="icon-user" class="app-c-icon"></app-icon>
       </button>
-      <button class="app-c-btn app-c-btn-secondary app-c-btn-icon-md" aria-label="Medium icon">
-        M
+      <button
+        type="button"
+        class="app-c-btn app-c-btn-secondary app-c-btn-icon-sm"
+        aria-label="Home"
+      >
+        <app-icon name="icon-home" class="app-c-icon"></app-icon>
       </button>
-      <button class="app-c-btn app-c-btn-secondary app-c-btn-icon-lg" aria-label="Large icon">
-        L
+      <button
+        type="button"
+        class="app-c-btn app-c-btn-secondary app-c-btn-icon-md"
+        aria-label="Profile"
+      >
+        <app-icon name="icon-user" class="app-c-icon"></app-icon>
+      </button>
+      <button
+        type="button"
+        class="app-c-btn app-c-btn-secondary app-c-btn-icon-lg"
+        aria-label="Home"
+      >
+        <app-icon name="icon-home" class="app-c-icon"></app-icon>
+      </button>
+      <button
+        type="button"
+        class="app-c-btn app-c-btn-secondary app-c-btn-icon-xl"
+        aria-label="Profile"
+      >
+        <app-icon name="icon-user" class="app-c-icon"></app-icon>
       </button>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>app-c-btn-icon-xs</code> / <code>-sm</code> / <code>-md</code> / <code>-lg</code> /
+      <code>-xl</code> (16 / 24 / 30 / 36 / 44px). xs keeps a 24px hit area; leave at least 8px
+      between xs buttons. Icon-only buttons need an action <code>aria-label</code>.
+    </p>
   </section>
 
   <section class="demo-section">
-    <h2 class="u-mb-3">Text Fields</h2>
+    <h2 class="app-c-section-title u-mb-3">Text Fields</h2>
 
-    <h3 class="u-mb-2">Input Sizes</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Field (Label and Helper Text)</h3>
     <div class="demo-stack">
-      <input
-        type="text"
-        class="app-c-textfield app-c-textfield-sm"
-        placeholder="Small input"
-        aria-label="Small input"
-      />
-      <input
-        type="text"
-        class="app-c-textfield app-c-textfield-md"
-        placeholder="Medium input"
-        aria-label="Medium input"
-      />
-      <input
-        type="text"
-        class="app-c-textfield app-c-textfield-lg"
-        placeholder="Large input"
-        aria-label="Large input"
-      />
-      <input
-        type="text"
-        class="app-c-textfield app-c-textfield-xl"
-        placeholder="Extra Large input"
-        aria-label="Extra Large input"
-      />
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-display-name">Display name</label>
+        <input
+          id="demo-display-name"
+          type="text"
+          class="app-c-textfield"
+          placeholder="Jane Doe"
+          aria-describedby="demo-display-name-help"
+        />
+        <p id="demo-display-name-help" class="app-c-helper-text">Shown on your public profile.</p>
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-username">Username</label>
+        <input
+          id="demo-username"
+          type="text"
+          class="app-c-textfield"
+          value="ab"
+          aria-invalid="true"
+          aria-describedby="demo-username-error"
+        />
+        <p id="demo-username-error" class="app-c-helper-text app-c-helper-text-error">
+          Username must be at least 3 characters.
+        </p>
+      </div>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>app-c-field-label</code> + <code>app-c-textfield</code> (no size class = md) +
+      <code>app-c-helper-text</code>, linked with <code>aria-describedby</code>. Errors:
+      <code>aria-invalid="true"</code> (or <code>app-c-textfield-error</code>) +
+      <code>app-c-helper-text-error</code>.
+    </p>
 
-    <h3 class="u-mb-2">States</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Input Sizes</h3>
     <div class="demo-stack">
-      <input
-        type="text"
-        class="app-c-textfield app-c-textfield-md"
-        value="Default"
-        aria-label="Default input"
-      />
-      <input
-        type="text"
-        class="app-c-textfield app-c-textfield-md app-c-textfield-error"
-        value="Error state"
-        aria-label="Error input"
-      />
-      <input
-        type="text"
-        class="app-c-textfield app-c-textfield-md"
-        readonly
-        value="Readonly"
-        aria-label="Readonly input"
-      />
-      <input
-        type="text"
-        class="app-c-textfield app-c-textfield-md"
-        disabled
-        value="Disabled"
-        aria-label="Disabled input"
-      />
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-input-sm">Small</label>
+        <input
+          id="demo-input-sm"
+          type="text"
+          class="app-c-textfield app-c-textfield-sm"
+          placeholder="Small input"
+        />
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-input-md">Medium</label>
+        <input
+          id="demo-input-md"
+          type="text"
+          class="app-c-textfield app-c-textfield-md"
+          placeholder="Medium input"
+        />
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-input-lg">Large</label>
+        <input
+          id="demo-input-lg"
+          type="text"
+          class="app-c-textfield app-c-textfield-lg"
+          placeholder="Large input"
+        />
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-input-xl">Extra large</label>
+        <input
+          id="demo-input-xl"
+          type="text"
+          class="app-c-textfield app-c-textfield-xl"
+          placeholder="Extra Large input"
+        />
+      </div>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>app-c-textfield-sm</code> / <code>-md</code> / <code>-lg</code> / <code>-xl</code>. On
+      touch devices sm and md render at 16px to prevent iOS zoom.
+    </p>
 
-    <h3 class="u-mb-2">Textarea</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">States</h3>
     <div class="demo-stack">
-      <textarea
-        class="app-c-textfield app-c-textarea"
-        rows="3"
-        placeholder="Write something..."
-        aria-label="Default textarea"
-      ></textarea>
-      <textarea
-        class="app-c-textfield app-c-textarea app-c-textfield-error"
-        rows="3"
-        placeholder="Error textarea..."
-        aria-label="Error textarea"
-      ></textarea>
-      <textarea
-        class="app-c-textfield app-c-textarea"
-        rows="3"
-        disabled
-        placeholder="Disabled textarea..."
-        aria-label="Disabled textarea"
-      ></textarea>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-state-default">Default</label>
+        <input
+          id="demo-state-default"
+          type="text"
+          class="app-c-textfield app-c-textfield-md"
+          value="Default"
+        />
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-state-error">Error</label>
+        <input
+          id="demo-state-error"
+          type="text"
+          class="app-c-textfield app-c-textfield-md app-c-textfield-error"
+          value="Error state"
+          aria-invalid="true"
+          aria-describedby="demo-state-error-help"
+        />
+        <p id="demo-state-error-help" class="app-c-helper-text app-c-helper-text-error">
+          This value is not valid.
+        </p>
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-state-readonly">Read-only</label>
+        <input
+          id="demo-state-readonly"
+          type="text"
+          class="app-c-textfield app-c-textfield-md"
+          readonly
+          value="Readonly"
+        />
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-state-disabled">Disabled</label>
+        <input
+          id="demo-state-disabled"
+          type="text"
+          class="app-c-textfield app-c-textfield-md"
+          disabled
+          value="Disabled"
+        />
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-state-disabled-empty"
+          >Disabled (placeholder)</label
+        >
+        <input
+          id="demo-state-disabled-empty"
+          type="text"
+          class="app-c-textfield app-c-textfield-md"
+          disabled
+          placeholder="Disabled placeholder"
+        />
+      </div>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>app-c-textfield-error</code> or <code>aria-invalid="true"</code>; <code>readonly</code>;
+      <code>disabled</code>
+    </p>
+
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Textarea</h3>
+    <div class="demo-stack">
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-textarea">Message</label>
+        <textarea
+          id="demo-textarea"
+          class="app-c-textfield app-c-textarea"
+          rows="3"
+          placeholder="Write something..."
+        ></textarea>
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-textarea-lg">Message (large)</label>
+        <textarea
+          id="demo-textarea-lg"
+          class="app-c-textfield app-c-textarea app-c-textfield-lg"
+          rows="3"
+          placeholder="Large textarea..."
+        ></textarea>
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-textarea-error">Feedback</label>
+        <textarea
+          id="demo-textarea-error"
+          class="app-c-textfield app-c-textarea"
+          rows="3"
+          aria-invalid="true"
+          aria-describedby="demo-textarea-error-help"
+        ></textarea>
+        <p id="demo-textarea-error-help" class="app-c-helper-text app-c-helper-text-error">
+          Feedback is required.
+        </p>
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-textarea-readonly">Terms (read-only)</label>
+        <textarea
+          id="demo-textarea-readonly"
+          class="app-c-textfield app-c-textarea"
+          rows="3"
+          readonly
+        >
+These terms are shown for reference and cannot be edited here.</textarea>
+      </div>
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-field-label" for="demo-textarea-disabled">Notes (disabled)</label>
+        <textarea
+          id="demo-textarea-disabled"
+          class="app-c-textfield app-c-textarea"
+          rows="3"
+          disabled
+          placeholder="Disabled textarea..."
+        ></textarea>
+      </div>
+    </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>app-c-textfield app-c-textarea</code> (md by default); add
+      <code>app-c-textfield-lg</code> etc. to resize padding and font - height follows
+      <code>rows</code>.
+    </p>
   </section>
 
   <section class="demo-section">
-    <h2 class="u-mb-3">Checkboxes</h2>
+    <h2 class="app-c-section-title u-mb-3">Checkboxes</h2>
 
     <div class="demo-row">
       <label class="app-c-checkbox">
-        <input type="checkbox" aria-label="Unchecked" />
+        <input type="checkbox" />
         <span class="app-c-checkbox-text">Unchecked</span>
       </label>
 
       <label class="app-c-checkbox">
-        <input type="checkbox" checked aria-label="Checked" />
+        <input type="checkbox" checked />
         <span class="app-c-checkbox-text">Checked</span>
       </label>
 
       <label class="app-c-checkbox">
-        <input type="checkbox" disabled aria-label="Disabled" />
+        <input type="checkbox" [indeterminate]="true" />
+        <span class="app-c-checkbox-text">Indeterminate</span>
+      </label>
+
+      <label class="app-c-checkbox">
+        <input type="checkbox" disabled />
         <span class="app-c-checkbox-text">Disabled</span>
       </label>
 
       <label class="app-c-checkbox">
-        <input type="checkbox" checked disabled aria-label="Checked disabled" />
+        <input type="checkbox" checked disabled />
         <span class="app-c-checkbox-text">Checked disabled</span>
       </label>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>label.app-c-checkbox</code> wrapping the input and <code>app-c-checkbox-text</code>.
+      Indeterminate is the <code>indeterminate</code> DOM property.
+    </p>
+
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Error and Multi-line Label</h3>
+    <div class="demo-row">
+      <div class="u-d-flex u-flex-dir-col u-gap-1">
+        <label class="app-c-checkbox">
+          <input type="checkbox" aria-invalid="true" aria-describedby="demo-terms-error" />
+          <span class="app-c-checkbox-text">I accept the terms</span>
+        </label>
+        <p id="demo-terms-error" class="app-c-helper-text app-c-helper-text-error">
+          Accept the terms to continue.
+        </p>
+      </div>
+    </div>
+    <div class="demo-row demo-narrow">
+      <label class="app-c-checkbox">
+        <input type="checkbox" />
+        <span class="app-c-checkbox-text"
+          >Email me about product updates, security notices and occasional surveys</span
+        >
+      </label>
+    </div>
+    <p class="app-c-helper-text u-mb-5">
+      Error: <code>aria-invalid="true"</code> on the input (or <code>app-c-checkbox-error</code> on
+      the label) + <code>app-c-helper-text-error</code>. Long labels wrap; the box stays on the
+      first line.
+    </p>
   </section>
 
   <section class="demo-section">
-    <h2 class="u-mb-3">Radio Buttons</h2>
+    <h2 class="app-c-section-title u-mb-3">Radio Buttons</h2>
 
-    <div class="demo-row">
+    <div class="demo-row" role="radiogroup" aria-label="Demo options">
       <label class="app-c-radio">
-        <input type="radio" name="demo-radio" value="a" checked aria-label="Option A" />
+        <input type="radio" name="demo-radio" value="a" checked />
         <span class="app-c-radio-text">Option A</span>
       </label>
 
       <label class="app-c-radio">
-        <input type="radio" name="demo-radio" value="b" aria-label="Option B" />
+        <input type="radio" name="demo-radio" value="b" />
         <span class="app-c-radio-text">Option B</span>
       </label>
 
       <label class="app-c-radio">
-        <input type="radio" name="demo-radio" value="c" aria-label="Option C" />
+        <input type="radio" name="demo-radio" value="c" />
         <span class="app-c-radio-text">Option C</span>
       </label>
-
+    </div>
+    <div class="demo-row">
       <label class="app-c-radio">
-        <input type="radio" name="demo-disabled" value="d" disabled aria-label="Disabled" />
+        <input type="radio" name="demo-disabled" value="d" disabled />
         <span class="app-c-radio-text">Disabled</span>
       </label>
 
       <label class="app-c-radio">
-        <input
-          type="radio"
-          name="demo-disabled-checked"
-          value="e"
-          checked
-          disabled
-          aria-label="Checked disabled"
-        />
+        <input type="radio" name="demo-disabled-checked" value="e" checked disabled />
         <span class="app-c-radio-text">Checked disabled</span>
       </label>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>label.app-c-radio</code> + <code>app-c-radio-text</code>; errors use
+      <code>aria-invalid="true"</code> or <code>app-c-radio-error</code>.
+    </p>
   </section>
 
   <section class="demo-section">
-    <h2 class="u-mb-3">Toggle Switches</h2>
+    <h2 class="app-c-section-title u-mb-3">Toggle Switches</h2>
 
     <div class="demo-row">
       <label class="app-c-toggle">
-        <input type="checkbox" aria-label="Off" />
-        <span class="app-c-toggle-text">Off</span>
+        <input type="checkbox" role="switch" />
+        <span class="app-c-toggle-text">Email updates</span>
       </label>
 
       <label class="app-c-toggle">
-        <input type="checkbox" checked aria-label="On" />
-        <span class="app-c-toggle-text">On</span>
+        <input type="checkbox" role="switch" checked />
+        <span class="app-c-toggle-text">Push notifications</span>
       </label>
 
       <label class="app-c-toggle">
-        <input type="checkbox" disabled aria-label="Disabled off" />
-        <span class="app-c-toggle-text">Disabled</span>
+        <input type="checkbox" role="switch" disabled />
+        <span class="app-c-toggle-text">Location sharing</span>
       </label>
 
       <label class="app-c-toggle">
-        <input type="checkbox" checked disabled aria-label="Disabled on" />
-        <span class="app-c-toggle-text">Disabled on</span>
+        <input type="checkbox" role="switch" checked disabled />
+        <span class="app-c-toggle-text">Two-factor authentication</span>
       </label>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      Off / on / disabled off / disabled on. <code>label.app-c-toggle</code> +
+      <code>input type="checkbox" role="switch"</code> + <code>app-c-toggle-text</code>.
+    </p>
   </section>
 
   <section class="demo-section">
-    <h2 class="u-mb-3">Badges</h2>
+    <h2 class="app-c-section-title u-mb-3">Badges</h2>
 
     <div class="demo-row">
       <span class="app-c-badge">Neutral</span>
@@ -297,28 +524,85 @@
       <span class="app-c-badge app-c-badge-warning">Warning</span>
       <span class="app-c-badge app-c-badge-info">Info</span>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>app-c-badge</code> + <code>-success</code> / <code>-error</code> /
+      <code>-warning</code> / <code>-info</code>
+    </p>
+
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Long Labels</h3>
+    <div class="demo-row demo-narrow">
+      <button type="button" class="app-c-btn app-c-btn-secondary">Save and continue editing</button>
+      <span class="app-c-badge app-c-badge-info" title="Awaiting review by the finance team"
+        >Awaiting review by the finance team</span
+      >
+    </div>
+    <p class="app-c-helper-text u-mb-5">
+      Button labels never wrap; badges truncate with an ellipsis (add a <code>title</code>).
+    </p>
   </section>
 
   <section class="demo-section">
-    <h2 class="u-mb-3">Groups</h2>
+    <h2 class="app-c-section-title u-mb-3">Groups</h2>
 
-    <h3 class="u-mb-2">Button Group</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Button Group</h3>
     <div class="demo-row">
-      <div class="app-c-btn-group">
-        <button class="app-c-btn app-c-btn-secondary app-c-btn-sm">Left</button>
-        <button class="app-c-btn app-c-btn-secondary app-c-btn-sm">Center</button>
-        <button class="app-c-btn app-c-btn-secondary app-c-btn-sm">Right</button>
+      <div class="app-c-btn-group" role="group" aria-label="Text alignment">
+        <button
+          type="button"
+          class="app-c-btn app-c-btn-secondary app-c-btn-sm"
+          aria-pressed="true"
+        >
+          Left
+        </button>
+        <button
+          type="button"
+          class="app-c-btn app-c-btn-secondary app-c-btn-sm"
+          aria-pressed="false"
+        >
+          Center
+        </button>
+        <button
+          type="button"
+          class="app-c-btn app-c-btn-secondary app-c-btn-sm"
+          aria-pressed="false"
+        >
+          Right
+        </button>
       </div>
-      <div class="app-c-btn-group">
-        <button class="app-c-btn app-c-btn-secondary app-c-btn-md">Left</button>
-        <button class="app-c-btn app-c-btn-secondary app-c-btn-md">Center</button>
-        <button class="app-c-btn app-c-btn-secondary app-c-btn-md">Right</button>
+      <div class="app-c-btn-group" role="group" aria-label="Calendar view">
+        <button
+          type="button"
+          class="app-c-btn app-c-btn-secondary app-c-btn-md"
+          aria-pressed="false"
+        >
+          Day
+        </button>
+        <button
+          type="button"
+          class="app-c-btn app-c-btn-secondary app-c-btn-md"
+          aria-pressed="true"
+        >
+          Week
+        </button>
+        <button
+          type="button"
+          class="app-c-btn app-c-btn-secondary app-c-btn-md"
+          aria-pressed="false"
+          disabled
+        >
+          Month
+        </button>
       </div>
     </div>
+    <p class="app-c-helper-text u-mb-5">
+      <code>app-c-btn-group</code> with <code>role="group"</code> and an <code>aria-label</code>.
+      Selected: <code>aria-pressed="true"</code> (static in this demo). Children must be the buttons
+      themselves.
+    </p>
 
-    <h3 class="u-mb-2">Input Group</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Input Group</h3>
     <div class="demo-stack">
-      <div class="app-c-input-group">
+      <div class="app-c-input-group" role="group" aria-label="Full name">
         <input
           type="text"
           class="app-c-textfield app-c-textfield-md"
@@ -333,18 +617,20 @@
         />
       </div>
     </div>
+    <p class="app-c-helper-text u-mb-5"><code>app-c-input-group</code> + text fields</p>
 
-    <h3 class="u-mb-2">Mixed (Input + Button)</h3>
+    <h3 class="u-fs-lg u-fw-medium u-mb-2">Mixed (Input + Button)</h3>
     <div class="demo-stack">
-      <div class="app-c-input-group">
+      <div class="app-c-input-group" role="group" aria-label="Search">
         <input
           type="text"
           class="app-c-textfield app-c-textfield-md"
           placeholder="Search..."
           aria-label="Search"
         />
-        <button class="app-c-btn app-c-btn-primary app-c-btn-md">Search</button>
+        <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-md">Search</button>
       </div>
     </div>
+    <p class="app-c-helper-text u-mb-5"><code>app-c-input-group</code> + text field + button</p>
   </section>
 </div>

@@ -1,7 +1,24 @@
-.app-c-btn-group,
+@use '../abstracts/mixins/breakpoint' as *;
+
+// Joined groups. Adjacent children overlap by 1px so their borders collapse
+// into one line, which means a child's border can be painted under its
+// neighbour. State borders are lifted with z-index (flex items honour z-index
+// without `position`): 1 error / invalid / selected, 2 hover, 3 keyboard focus.
+// Selectors are direct-child only: the children must be the controls
+// themselves (.app-c-btn, .app-c-textfield), not wrappers around them.
+
+.app-c-btn-group {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+// Input groups stretch to their container, like the fields inside them.
 .app-c-input-group {
   display: flex;
+}
 
+.app-c-btn-group,
+.app-c-input-group {
   > :not(:first-child) {
     border-start-start-radius: 0;
     border-end-start-radius: 0;
@@ -13,8 +30,19 @@
     border-end-end-radius: 0;
   }
 
-  > :focus-visible {
+  > .app-c-textfield-error,
+  > [aria-invalid='true'],
+  > [aria-pressed='true'] {
     z-index: 1;
-    position: relative;
+  }
+
+  @include has-hover {
+    > :hover {
+      z-index: 2;
+    }
+  }
+
+  > :focus-visible {
+    z-index: 3;
   }
 }

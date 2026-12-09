@@ -1,14 +1,23 @@
 @use '../abstracts/functions/rem' as *;
+@use '../abstracts/mixins/truncate' as *;
+@use '../abstracts/mixins/typography' as *;
 
+// The 1px transparent border is invisible normally and becomes the badge's
+// outline in forced-colors mode, where its background is dropped. Inline
+// padding is reduced by that 1px so the text keeps its 8px inset.
+// Inline-block (not inline-flex) so text-overflow can truncate long labels;
+// give truncated badges a title attribute with the full text.
 .app-c-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: rem(2) rem(8);
+  @include text-style(ui-xs);
+  @include text-weight(medium);
+  @include truncate;
+
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  padding: 0 calc(#{rem(8)} - 1px);
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-normal);
-  white-space: nowrap;
   background-color: var(--badge-neutral-bg);
   color: var(--badge-neutral-color);
 }

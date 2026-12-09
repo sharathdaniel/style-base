@@ -14,6 +14,7 @@
   --radius-lg: 0.5rem; /* 8px */
   --radius-xl: 0.75rem; /* 12px */
   --radius-2xl: 1rem; /* 16px */
+  --radius-full: 9999px; /* pill / circle */
 
   /* Form item heights */
   --form-item-height-xs: 1rem; /* 16px */
@@ -22,7 +23,8 @@
   --form-item-height-lg: 2.25rem; /* 36px */
   --form-item-height-xl: 2.75rem; /* 44px */
 
-  /* Focus ring */
+  /* Focus ring: a gap in the surface colour, then the ring (see focus-ring mixin) */
+  --focus-ring-gap: 2px;
   --focus-ring-size: 2px;
 
   /* Scrollbar (track and thumb colours are theme-owned) */
