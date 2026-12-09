@@ -3,51 +3,62 @@
 
 // Typography variants (system roles)
 // Every heading uses --lh-tight; body text uses --lh-body, UI text --lh-normal.
+// Tracking: h-md and all body/UI text --ls-normal; h-lg/h-xl --ls-tight; h-2xl/h-3xl --ls-tighter.
 
 $typography-variants: (
   /* Headings */
   h-md: (
     size: var(--fs-lg),
     line: var(--lh-tight),
+    tracking: var(--ls-normal),
   ),
   h-lg: (
     size: var(--fs-2xl),
     line: var(--lh-tight),
+    tracking: var(--ls-tight),
   ),
   h-xl: (
     size: var(--fs-3xl),
     line: var(--lh-tight),
+    tracking: var(--ls-tight),
   ),
   h-2xl: (
     size: var(--fs-4xl),
     line: var(--lh-tight),
+    tracking: var(--ls-tighter),
   ),
   h-3xl: (
     size: var(--fs-5xl),
     line: var(--lh-tight),
+    tracking: var(--ls-tighter),
   ),
   /* Body text */
   body-md: (
     size: var(--fs-md),
     line: var(--lh-body),
+    tracking: var(--ls-normal),
   ),
   body-sm: (
     size: var(--fs-label),
     line: var(--lh-body),
+    tracking: var(--ls-normal),
   ),
 
   /* UI text */
   ui-md: (
     size: var(--fs-md),
     line: var(--lh-normal),
+    tracking: var(--ls-normal),
   ),
   ui-sm: (
     size: var(--fs-label),
     line: var(--lh-normal),
+    tracking: var(--ls-normal),
   ),
   ui-xs: (
     size: var(--fs-sm),
     line: var(--lh-normal),
+    tracking: var(--ls-normal),
   ),
 );
 
@@ -62,6 +73,7 @@ $typography-variants: (
 
   font-size: map.get($props, size);
   line-height: map.get($props, line);
+  letter-spacing: map.get($props, tracking);
 }
 
 @mixin text-weight($weight) {
