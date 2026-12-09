@@ -110,8 +110,8 @@ After setup or any adapter change, confirm each tool reads `STYLEBASE.md`:
 Use this when several projects should follow StyleBase releases instead of each keeping its own copy. The package contains only `src/scss/` (plus README and LICENSE).
 
 ```bash
-yarn add style-base@github:sharathdaniel/style-base#v0.1.0
-# npm: npm install github:sharathdaniel/style-base#v0.1.0
+yarn add style-base@github:sharathdaniel/style-base#v0.1.1
+# npm: npm install github:sharathdaniel/style-base#v0.1.1
 ```
 
 Pin a tag, never a branch, so installs are reproducible. Yarn 4 refuses git dependencies by default; allow this repository in `.yarnrc.yml`:
