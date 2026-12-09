@@ -8,7 +8,21 @@
   body {
     font-family: var(--font-body);
     font-weight: var(--fw-normal);
+    line-height: var(--lh-body);
     background-color: var(--bg-page);
     color: var(--text-primary);
+  }
+
+  /*
+   * Code-like text uses the mono stack at the parent's size. 1em (not a
+   * smaller ratio) avoids a hardcoded font size and stops pre > code from
+   * compounding; a component that wants smaller code sets a --fs-* token.
+   */
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-size: 1em;
   }
 }

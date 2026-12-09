@@ -21,10 +21,17 @@
   margin-bottom: rem(8);
 }
 
+// Consecutive rows sit 24px apart (collapses with the 8px bottom margin above).
+.demo-row + .demo-row {
+  margin-block-start: rem(24);
+}
+
+// Form demos are capped at a realistic field width, input groups included.
 .demo-stack {
   display: flex;
   flex-direction: column;
   gap: rem(12);
+  max-width: rem(400);
   margin-bottom: rem(8);
 }
 

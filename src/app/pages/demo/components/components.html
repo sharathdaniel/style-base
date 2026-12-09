@@ -1,6 +1,6 @@
 <div class="app-c-page-scroll u-scrollbar">
   <h1 class="app-c-page-title u-mb-2">Components</h1>
-  <p class="u-mb-4">
+  <p class="u-mb-10">
     A minimal set of reference primitives built on the StyleBase token system. Fork them, extend
     them, or use them as a blueprint for your own components.
   </p>
@@ -8,7 +8,7 @@
   <section class="demo-section">
     <h2 class="app-c-section-title u-mb-3">Buttons</h2>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Primary</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Primary</h3>
     <div class="demo-row">
       <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-sm">Small</button>
       <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-md">Medium</button>
@@ -23,7 +23,7 @@
       <code>-lg</code> / <code>-xl</code>; <code>disabled</code>
     </p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Secondary</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Secondary</h3>
     <div class="demo-row">
       <button type="button" class="app-c-btn app-c-btn-secondary app-c-btn-sm">Small</button>
       <button type="button" class="app-c-btn app-c-btn-secondary app-c-btn-md">Medium</button>
@@ -37,7 +37,7 @@
       <code>app-c-btn app-c-btn-secondary</code> + a size class
     </p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Tertiary</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Tertiary</h3>
     <div class="demo-row">
       <button type="button" class="app-c-btn app-c-btn-tertiary app-c-btn-sm">Small</button>
       <button type="button" class="app-c-btn app-c-btn-tertiary app-c-btn-md">Medium</button>
@@ -49,7 +49,7 @@
     </div>
     <p class="app-c-helper-text u-mb-5"><code>app-c-btn app-c-btn-tertiary</code> + a size class</p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">States</h3>
+    <h3 class="app-c-subsection-title u-mb-2">States</h3>
     <div class="demo-row">
       <button type="button" class="app-c-btn app-c-btn-primary">Default size</button>
       <a class="app-c-btn app-c-btn-secondary" role="link" aria-disabled="true">Disabled link</a>
@@ -61,7 +61,7 @@
       use <code>aria-busy="true"</code> (script must still ignore clicks).
     </p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">With Leading Icon</h3>
+    <h3 class="app-c-subsection-title u-mb-2">With Leading Icon</h3>
     <div class="demo-row">
       <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-sm">
         <app-icon name="icon-home" class="app-c-icon"></app-icon>
@@ -89,10 +89,11 @@
       </button>
     </div>
     <p class="app-c-helper-text u-mb-5">
-      <code>app-icon.app-c-icon</code> inside the button; the size class sets the icon size.
+      <code>app-icon.app-c-icon</code> inside the button; the size class sets the icon (12 / 16 / 20
+      / 24px) and its gap to the label (4 / 8 / 8 / 12px).
     </p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">With Trailing Icon</h3>
+    <h3 class="app-c-subsection-title u-mb-2">With Trailing Icon</h3>
     <div class="demo-row">
       <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-sm">
         Small
@@ -113,7 +114,7 @@
     </div>
     <p class="app-c-helper-text u-mb-5">Same classes; place the icon after the label.</p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Icon Buttons</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Icon Buttons</h3>
     <div class="demo-row">
       <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-icon-xs" aria-label="Home">
         <app-icon name="icon-home" class="app-c-icon"></app-icon>
@@ -184,7 +185,7 @@
   <section class="demo-section">
     <h2 class="app-c-section-title u-mb-3">Text Fields</h2>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Field (Label and Helper Text)</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Field (Label and Helper Text)</h3>
     <div class="demo-stack">
       <div class="u-d-flex u-flex-dir-col u-gap-1">
         <label class="app-c-field-label" for="demo-display-name">Display name</label>
@@ -219,7 +220,7 @@
       <code>app-c-helper-text-error</code>.
     </p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Input Sizes</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Input Sizes</h3>
     <div class="demo-stack">
       <div class="u-d-flex u-flex-dir-col u-gap-1">
         <label class="app-c-field-label" for="demo-input-sm">Small</label>
@@ -263,7 +264,7 @@
       touch devices sm and md render at 16px to prevent iOS zoom.
     </p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">States</h3>
+    <h3 class="app-c-subsection-title u-mb-2">States</h3>
     <div class="demo-stack">
       <div class="u-d-flex u-flex-dir-col u-gap-1">
         <label class="app-c-field-label" for="demo-state-default">Default</label>
@@ -326,7 +327,7 @@
       <code>disabled</code>
     </p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Textarea</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Textarea</h3>
     <div class="demo-stack">
       <div class="u-d-flex u-flex-dir-col u-gap-1">
         <label class="app-c-field-label" for="demo-textarea">Message</label>
@@ -421,7 +422,7 @@ These terms are shown for reference and cannot be edited here.</textarea>
       Indeterminate is the <code>indeterminate</code> DOM property.
     </p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Error and Multi-line Label</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Error and Multi-line Label</h3>
     <div class="demo-row">
       <div class="u-d-flex u-flex-dir-col u-gap-1">
         <label class="app-c-checkbox">
@@ -529,22 +530,30 @@ These terms are shown for reference and cannot be edited here.</textarea>
       <code>-warning</code> / <code>-info</code>
     </p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Long Labels</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Long Labels</h3>
     <div class="demo-row demo-narrow">
-      <button type="button" class="app-c-btn app-c-btn-secondary">Save and continue editing</button>
+      <button
+        type="button"
+        class="app-c-btn app-c-btn-secondary"
+        title="Save and continue editing this draft"
+      >
+        <span class="app-c-btn-label">Save and continue editing this draft</span>
+      </button>
       <span class="app-c-badge app-c-badge-info" title="Awaiting review by the finance team"
         >Awaiting review by the finance team</span
       >
     </div>
     <p class="app-c-helper-text u-mb-5">
-      Button labels never wrap; badges truncate with an ellipsis (add a <code>title</code>).
+      Button labels never wrap. A button stops at its container's width; wrap the label in
+      <code>app-c-btn-label</code> to truncate it with an ellipsis. Badges truncate on their own.
+      Add a <code>title</code> with the full text to both.
     </p>
   </section>
 
   <section class="demo-section">
     <h2 class="app-c-section-title u-mb-3">Groups</h2>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Button Group</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Button Group</h3>
     <div class="demo-row">
       <div class="app-c-btn-group" role="group" aria-label="Text alignment">
         <button
@@ -600,7 +609,7 @@ These terms are shown for reference and cannot be edited here.</textarea>
       themselves.
     </p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Input Group</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Input Group</h3>
     <div class="demo-stack">
       <div class="app-c-input-group" role="group" aria-label="Full name">
         <input
@@ -619,7 +628,7 @@ These terms are shown for reference and cannot be edited here.</textarea>
     </div>
     <p class="app-c-helper-text u-mb-5"><code>app-c-input-group</code> + text fields</p>
 
-    <h3 class="u-fs-lg u-fw-medium u-mb-2">Mixed (Input + Button)</h3>
+    <h3 class="app-c-subsection-title u-mb-2">Mixed (Input + Button)</h3>
     <div class="demo-stack">
       <div class="app-c-input-group" role="group" aria-label="Search">
         <input

@@ -1,53 +1,23 @@
 @use 'sass:map';
-@use '../abstracts/functions/rem' as *;
+@use '../abstracts/control-sizes' as *;
 @use '../abstracts/mixins/breakpoint' as *;
 @use '../abstracts/mixins/focus-ring' as *;
 
-// Size recipes, shared by the default (md) and .app-c-textfield-{size}.
-// 'padding-block' is only consumed by .app-c-textarea, through
-// --field-padding-block: single-line inputs centre text in a fixed height.
-$textfield-sizes: (
-  'sm': (
-    'height': var(--form-item-height-sm),
-    'padding-inline': rem(12),
-    'padding-block': rem(4),
-    'font-size': var(--fs-sm),
-    'radius': var(--radius-sm),
-  ),
-  'md': (
-    'height': var(--form-item-height-md),
-    'padding-inline': rem(16),
-    'padding-block': rem(8),
-    'font-size': var(--fs-md),
-    'radius': var(--radius-md),
-  ),
-  'lg': (
-    'height': var(--form-item-height-lg),
-    'padding-inline': rem(20),
-    'padding-block': rem(8),
-    'font-size': var(--fs-lg),
-    'radius': var(--radius-md),
-  ),
-  'xl': (
-    'height': var(--form-item-height-xl),
-    'padding-inline': rem(24),
-    'padding-block': rem(12),
-    'font-size': var(--fs-xl),
-    'radius': var(--radius-lg),
-  ),
-);
-
+// Per-size dimensions come from $control-sizes (abstracts/_control-sizes.scss),
+// shared with text buttons - resize there. 'padding-block' is only consumed by
+// .app-c-textarea, through --field-padding-block: single-line inputs centre
+// text in a fixed height.
 @mixin textfield-size($size) {
-  $recipe: map.get($textfield-sizes, $size);
+  --field-padding-block: #{control-size($size, 'padding-block')};
 
-  --field-padding-block: #{map.get($recipe, 'padding-block')};
-
-  height: map.get($recipe, 'height');
-  padding-inline: map.get($recipe, 'padding-inline');
-  font-size: map.get($recipe, 'font-size');
-  border-radius: map.get($recipe, 'radius');
+  height: control-size($size, 'height');
+  padding-inline: control-size($size, 'padding-inline');
+  font-size: control-size($size, 'font-size');
+  border-radius: control-size($size, 'radius');
 
   // iOS Safari zooms the page when a focused field's text is under 16px.
+  // At --lh-tight the bumped text needs a 19.2px line, which still fits the
+  // sm field (24px minus borders and the UA's 1px block padding = 20px).
   @if $size == 'sm' or $size == 'md' {
     @include is-touch {
       font-size: var(--fs-lg);
@@ -62,6 +32,7 @@ $textfield-sizes: (
   background-color: var(--field-bg);
   color: var(--field-color);
   caret-color: var(--field-focus-ring);
+  line-height: var(--lh-tight);
   transition:
     border-color var(--transition-1),
     box-shadow var(--transition-1);
@@ -125,7 +96,7 @@ $textfield-sizes: (
   --field-focus-ring: var(--field-focus-ring-error);
 }
 
-@each $size in map.keys($textfield-sizes) {
+@each $size in map.keys($control-sizes) {
   .app-c-textfield-#{$size} {
     @include textfield-size($size);
   }
@@ -135,10 +106,12 @@ $textfield-sizes: (
  * Compose with .app-c-textfield: <textarea class="app-c-textfield app-c-textarea">.
  * Defaults to the md recipe. Stack .app-c-textfield-{sm,lg,xl} to change
  * padding, font size and radius; the fixed height those classes set is reset
- * here so the textarea grows with `rows`. Keep this rule after the size
+ * here so the textarea grows with `rows`. Multi-line text uses --lh-body
+ * (single-line fields use --lh-tight). Keep this rule after the size
  * classes - it relies on source order to win.
  */
 .app-c-textarea {
   height: auto;
   padding-block: var(--field-padding-block);
+  line-height: var(--lh-body);
 }
