@@ -38,6 +38,10 @@
   }
 }
 
+// Icon-only buttons: heights xs 16, sm 24, md 30, lg 36, xl 44 (px).
+// The glyph is intentionally one step larger than the icon in a text button of
+// the same height (btn-md carries a 16px icon beside its label; btn-icon-md a
+// 20px glyph alone): a lone glyph needs more weight to read as the content.
 @mixin btn-icon-size($size) {
   padding-inline: 0;
   aspect-ratio: 1;
@@ -45,8 +49,19 @@
   @if $size == xs {
     --icon-size: var(--icon-sm);
 
+    // 16px visually, 24px target (WCAG 2.5.8): ::after extends the hit area 4px
+    // on every side without affecting layout. The -1px offsets the border, as
+    // absolute boxes are placed from the padding box. Keep at least rem(8)
+    // between adjacent xs buttons and avoid overflow: hidden ancestors.
+    position: relative;
     height: var(--form-item-height-xs);
     border-radius: var(--radius-sm);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: calc(#{rem(-4)} - 1px);
+    }
   } @else if $size == sm {
     --icon-size: var(--icon-md);
 
@@ -62,7 +77,12 @@
 
     height: var(--form-item-height-lg);
     border-radius: var(--radius-md);
+  } @else if $size == xl {
+    --icon-size: var(--icon-2xl);
+
+    height: var(--form-item-height-xl);
+    border-radius: var(--radius-lg);
   } @else {
-    @error "btn-icon-size(): Unknown size `#{$size}`. Expected one of: xs, sm, md, lg.";
+    @error "btn-icon-size(): Unknown size `#{$size}`. Expected one of: xs, sm, md, lg, xl.";
   }
 }

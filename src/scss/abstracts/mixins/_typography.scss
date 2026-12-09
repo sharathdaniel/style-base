@@ -2,24 +2,25 @@
 @use 'sass:map';
 
 // Typography variants (system roles)
+// Every heading uses --lh-tight; body text uses --lh-body, UI text --lh-normal.
 
 $typography-variants: (
   /* Headings */
   h-md: (
     size: var(--fs-lg),
-    line: var(--lh-normal),
+    line: var(--lh-tight),
   ),
   h-lg: (
     size: var(--fs-2xl),
-    line: var(--lh-normal),
+    line: var(--lh-tight),
   ),
   h-xl: (
     size: var(--fs-3xl),
-    line: var(--lh-normal),
+    line: var(--lh-tight),
   ),
   h-2xl: (
     size: var(--fs-4xl),
-    line: var(--lh-normal),
+    line: var(--lh-tight),
   ),
   h-3xl: (
     size: var(--fs-5xl),
