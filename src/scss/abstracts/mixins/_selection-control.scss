@@ -17,7 +17,7 @@
 // so a single-line label looks centred and a wrapping label keeps the control
 // beside its first line. The label padding assumes text-style(ui-md), whose
 // line height is --lh-normal; change both together.
-// Size pairing: the label text is ui-md (14px), matching md (30px) buttons
+// Size pairing: the label text is ui-md (14px), matching md (32px) buttons
 // and text fields. Checkbox, radio and toggle have a single size for now; if a
 // form needs denser or larger controls, change the control and label together.
 // Comments are silent (`//`) so they are not copied into every consumer.
