@@ -1,13 +1,27 @@
 @use '../abstracts/mixins/typography' as *;
 
+// Title roles. Titles balance their lines so a wrapped title does not end
+// with a single word.
 .app-c-page-title {
   @include text-style(h-2xl);
   @include text-weight(bold);
+
+  text-wrap: balance;
 }
 
 .app-c-section-title {
   @include text-style(h-lg);
   @include text-weight(medium);
+
+  text-wrap: balance;
+}
+
+// Heading inside a section, below .app-c-section-title.
+.app-c-subsection-title {
+  @include text-style(h-md);
+  @include text-weight(medium);
+
+  text-wrap: balance;
 }
 
 .app-c-field-label {
@@ -15,9 +29,12 @@
   @include text-weight(medium);
 }
 
+// Running text: `pretty` avoids a lone word on the last line.
 .app-c-input-text {
   @include text-style(body-md);
   @include text-weight(normal);
+
+  text-wrap: pretty;
 }
 
 .app-c-helper-text {
@@ -25,6 +42,7 @@
   @include text-weight(normal);
 
   color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
 // Error message for a field. Link it from the control with aria-describedby

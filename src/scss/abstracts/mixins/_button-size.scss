@@ -1,41 +1,18 @@
+@use '../control-sizes' as *;
 @use '../functions/rem' as *;
 
+// Text buttons. Every value comes from $control-sizes
+// (abstracts/_control-sizes.scss), shared with text fields - resize there.
+// 'gap' separates an icon from the label; 'icon' sets --icon-size for an
+// .app-c-icon inside the button.
 @mixin btn-size($size) {
-  @if $size == sm {
-    --icon-size: var(--icon-md);
+  --icon-size: #{control-size($size, 'icon')};
 
-    height: var(--form-item-height-sm);
-    padding-inline: rem(12);
-    gap: rem(8);
-    font-size: var(--fs-sm);
-    border-radius: var(--radius-sm);
-  } @else if $size == md {
-    --icon-size: var(--icon-md);
-
-    height: var(--form-item-height-md);
-    padding-inline: rem(16);
-    gap: rem(8);
-    font-size: var(--fs-md);
-    border-radius: var(--radius-md);
-  } @else if $size == lg {
-    --icon-size: var(--icon-lg);
-
-    height: var(--form-item-height-lg);
-    padding-inline: rem(20);
-    gap: rem(8);
-    font-size: var(--fs-lg);
-    border-radius: var(--radius-md);
-  } @else if $size == xl {
-    --icon-size: var(--icon-xl);
-
-    height: var(--form-item-height-xl);
-    padding-inline: rem(24);
-    gap: rem(8);
-    font-size: var(--fs-xl);
-    border-radius: var(--radius-lg);
-  } @else {
-    @error "btn-size(): Unknown size `#{$size}`. Expected one of: sm, md, lg, xl.";
-  }
+  height: control-size($size, 'height');
+  padding-inline: control-size($size, 'padding-inline');
+  gap: control-size($size, 'gap');
+  font-size: control-size($size, 'font-size');
+  border-radius: control-size($size, 'radius');
 }
 
 // Icon-only buttons: heights xs 16, sm 24, md 30, lg 36, xl 44 (px).
@@ -53,6 +30,9 @@
     // on every side without affecting layout. The -1px offsets the border, as
     // absolute boxes are placed from the padding box. Keep at least rem(8)
     // between adjacent xs buttons and avoid overflow: hidden ancestors.
+    // The overhang counts as scrollable overflow, so scrollWidth/scrollHeight
+    // read 19px against a 14px clientWidth/clientHeight - that is this hit
+    // area, not the 12px glyph, and is expected.
     position: relative;
     height: var(--form-item-height-xs);
     border-radius: var(--radius-sm);

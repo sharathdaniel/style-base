@@ -1,7 +1,10 @@
 // Icon-size utilities (.u-icon-*) live in utilities/_icon.scss
 
+// flex-shrink: 0 holds the icon at --icon-size when it sits in a flex row next
+// to text that shrinks, e.g. .app-c-btn-label truncating in a narrow button.
 .app-c-icon {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: var(--icon-size, var(--icon-md));

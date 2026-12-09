@@ -1,11 +1,14 @@
 @use '../abstracts/mixins/breakpoint' as *;
 @use '../abstracts/mixins/button-size' as *;
 @use '../abstracts/mixins/focus-ring' as *;
+@use '../abstracts/mixins/truncate' as *;
 @use '../abstracts/mixins/typography' as *;
 
 // A bare .app-c-btn is an unstyled, md-sized button: add a variant
 // (.app-c-btn-primary/-secondary/-tertiary) and optionally a size class.
-// Labels never wrap - every size has a fixed height.
+// Labels never wrap - every size has a fixed height. A button never grows past
+// its container (max-width: 100%); wrap the text in .app-c-btn-label to
+// truncate it with an ellipsis instead of overflowing.
 .app-c-btn {
   --btn-bg: var(--btn-default-bg);
   --btn-bg-hover: var(--btn-default-bg);
@@ -27,6 +30,7 @@
   text-decoration: none;
   white-space: nowrap;
   vertical-align: middle;
+  max-width: 100%;
   line-height: var(--lh-none);
   -webkit-user-select: none;
   user-select: none;
@@ -111,6 +115,20 @@
       }
     }
   }
+}
+
+// Opt-in truncation: <button class="app-c-btn ..."><span class="app-c-btn-label">
+// Long label</span></button>. The label shrinks (min-width: 0) and ends in an
+// ellipsis once the button reaches max-width: 100%. Give a truncating button a
+// title with the full label: the accessible name already comes from the full
+// text, but sighted users only see the ellipsis. --lh-tight (not the button's
+// --lh-none) leaves room for descenders that overflow: hidden would clip.
+.app-c-btn-label {
+  @include truncate;
+
+  display: block;
+  min-width: 0;
+  line-height: var(--lh-tight);
 }
 
 .app-c-btn-primary {

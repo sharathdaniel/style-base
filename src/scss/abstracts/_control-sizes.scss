@@ -1,0 +1,68 @@
+// Control sizes: the single place to resize text buttons and text fields.
+// Edit the values here; btn-size() (mixins/_button-size.scss) and
+// textfield-size() (components/_textfield.scss) both read this map, so a
+// button and a field of the same size always line up.
+// px reference: height sm 24 / md 30 / lg 36 / xl 44 (--form-item-height-*).
+// - 'padding-block': textarea only (single-line controls centre text in a
+//   fixed height).
+// - 'gap' and 'icon': text buttons only - the space between icon and label,
+//   and the --icon-size of an .app-c-icon inside the button.
+// Icon-only buttons keep their own recipe in btn-icon-size().
+// Every size needs every key: control-size() fails the build otherwise.
+// Comments are silent (`//`): this file is @use'd by several modules, and a
+// loud comment would be copied into the output once per consumer.
+
+@use 'sass:map';
+@use './functions/rem' as *;
+
+$control-sizes: (
+  'sm': (
+    'height': var(--form-item-height-sm),
+    'padding-inline': rem(12),
+    'padding-block': rem(4),
+    'gap': rem(4),
+    'font-size': var(--fs-sm),
+    'icon': var(--icon-sm),
+    'radius': var(--radius-sm),
+  ),
+  'md': (
+    'height': var(--form-item-height-md),
+    'padding-inline': rem(16),
+    'padding-block': rem(8),
+    'gap': rem(8),
+    'font-size': var(--fs-md),
+    'icon': var(--icon-md),
+    'radius': var(--radius-md),
+  ),
+  'lg': (
+    'height': var(--form-item-height-lg),
+    'padding-inline': rem(20),
+    'padding-block': rem(8),
+    'gap': rem(8),
+    'font-size': var(--fs-lg),
+    'icon': var(--icon-lg),
+    'radius': var(--radius-md),
+  ),
+  'xl': (
+    'height': var(--form-item-height-xl),
+    'padding-inline': rem(24),
+    'padding-block': rem(12),
+    'gap': rem(12),
+    'font-size': var(--fs-xl),
+    'icon': var(--icon-xl),
+    'radius': var(--radius-lg),
+  ),
+) !default;
+
+// control-size('md', 'height') -> var(--form-item-height-md)
+@function control-size($size, $key) {
+  @if not map.has-key($control-sizes, $size) {
+    @error "control-size(): Unknown size `#{$size}`. Expected one of: #{map.keys($control-sizes)}.";
+  }
+
+  @if not map.has-key($control-sizes, $size, $key) {
+    @error "control-size(): Size `#{$size}` has no `#{$key}` value.";
+  }
+
+  @return map.get($control-sizes, $size, $key);
+}

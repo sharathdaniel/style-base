@@ -1,11 +1,15 @@
 :root {
-  /* Font Family */
+  /* Font Family. Swapping the web font? See "Web font fallback" in STYLEBASE.md
+     to avoid layout shift while it loads. */
   --font-primary: 'Inter';
   --font-fallbacks:
     system-ui, -apple-system, 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Noto Sans',
     'Liberation Sans', 'Arial', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
   --font-body: var(--font-primary), var(--font-fallbacks);
+  --font-mono:
+    ui-monospace, 'Cascadia Code', 'SFMono-Regular', 'Menlo', 'Consolas', 'Liberation Mono',
+    monospace;
 
   /* Font weight primitives */
   --fw-400: 400;

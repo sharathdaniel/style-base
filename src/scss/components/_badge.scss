@@ -5,8 +5,11 @@
 // The 1px transparent border is invisible normally and becomes the badge's
 // outline in forced-colors mode, where its background is dropped. Inline
 // padding is reduced by that 1px so the text keeps its 8px inset.
+// Height is --badge-height with the border included, so the line height is
+// that minus the 2px of top and bottom border.
 // Inline-block (not inline-flex) so text-overflow can truncate long labels;
 // give truncated badges a title attribute with the full text.
+// Tabular figures keep a count from changing width as its digits change.
 .app-c-badge {
   @include text-style(ui-xs);
   @include text-weight(medium);
@@ -18,6 +21,8 @@
   padding: 0 calc(#{rem(8)} - 1px);
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
+  line-height: calc(var(--badge-height) - 2px);
+  font-variant-numeric: tabular-nums;
   background-color: var(--badge-neutral-bg);
   color: var(--badge-neutral-color);
 }

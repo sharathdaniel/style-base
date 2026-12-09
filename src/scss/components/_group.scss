@@ -13,8 +13,14 @@
 }
 
 // Input groups stretch to their container, like the fields inside them.
+// min-width: 0 lets fields shrink below their intrinsic width (size="20"), so
+// a group never overflows a narrow container.
 .app-c-input-group {
   display: flex;
+
+  > .app-c-textfield {
+    min-width: 0;
+  }
 }
 
 .app-c-btn-group,
