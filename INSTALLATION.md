@@ -1,7 +1,8 @@
 # Installing StyleBase
 
-StyleBase is a copy-paste SCSS architecture - there is no npm package to install.
-Copy the files you need into your project, configure your build tool, and start using it.
+StyleBase is a copy-paste SCSS architecture. Copy the files you need into your project, configure your build tool, and start using it.
+
+If you want to track StyleBase instead of owning a copy, install it from GitHub as a package (see [Install from GitHub](#install-from-github-alternative)). It is not published to the npm registry.
 
 ---
 
@@ -101,6 +102,33 @@ After setup or any adapter change, confirm each tool reads `STYLEBASE.md`:
 
 - Ask it to edit an `.scss` file, an `.html` template, and an inline-template component (for example `src/app/icons/icon.component.ts`) without mentioning StyleBase.
 - Check that it reads or cites `src/scss/STYLEBASE.md` in each case. Claude Code lists loaded rule files under `/memory`; Cursor shows applied rules in the chat context.
+
+---
+
+## Install from GitHub (Alternative)
+
+Use this when several projects should follow StyleBase releases instead of each keeping its own copy. The package contains only `src/scss/` (plus README and LICENSE).
+
+```bash
+yarn add style-base@github:sharathdaniel/style-base#v0.1.0
+# npm: npm install github:sharathdaniel/style-base#v0.1.0
+```
+
+Pin a tag, never a branch, so installs are reproducible. Yarn 4 refuses git dependencies by default; allow this repository in `.yarnrc.yml`:
+
+```yaml
+approvedGitRepositories:
+  - 'https://github.com/sharathdaniel/style-base*'
+```
+
+Load the entry point from your global stylesheet with either approach:
+
+- **Sass `pkg:` importer** (Dart Sass 1.71+): `@use 'pkg:style-base';` and `@use 'pkg:style-base/abstracts/mixins/breakpoint' as *;`. Add `new NodePackageImporter()` to your Sass `importers` (Vite: `css.preprocessorOptions.scss.importers`).
+- **Load path**: add `node_modules/style-base/src/scss` to `loadPaths` / `includePaths`, then `@use 'main';` and `@use 'abstracts/mixins/breakpoint' as *;` work as in this repo.
+
+Keep project-specific SCSS (vendor overrides, extra components) in your own folder and load it after StyleBase so it stays in the right layer. The AI rules ship too: point your `AGENTS.md` at `node_modules/style-base/src/scss/STYLEBASE.md`.
+
+To upgrade, change StyleBase here, tag a new version (`vX.Y.Z`), then bump the `#vX.Y.Z` ref in the consuming project.
 
 ---
 
