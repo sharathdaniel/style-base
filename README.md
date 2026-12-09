@@ -250,6 +250,23 @@ See [installation guide](INSTALLATION.md) for adopting StyleBase - what to copy,
 }
 ```
 
+### Package Manager
+
+This repository uses **Yarn 4** (`packageManager` in `package.json`), with `nodeLinker: node-modules`.
+The Yarn release is committed in `.yarn/releases/` and referenced by `yarnPath` in `.yarnrc.yml`, so any of these run the same Yarn 4.19:
+
+- Corepack: `corepack enable`, then `yarn`
+- A globally installed classic Yarn 1.22: it hands off to the committed release automatically
+- No Yarn at all: `node .yarn/releases/yarn-4.19.0.cjs install`
+
+```bash
+yarn install            # CI uses `yarn install --immutable` (was `--frozen-lockfile`)
+yarn up <pkg>           # bump a dependency (Yarn 1: `yarn upgrade`)
+yarn set version 4.x    # update Yarn itself (refreshes .yarn/releases and packageManager)
+```
+
+Yarn 4 defaults that differ from Yarn 1: dependency install scripts are off (the build does not need them), and newly published versions are held back for 24 hours (`npmMinimalAgeGate`). Husky is installed from `postinstall` instead of `prepare`, because Yarn 2+ does not run `prepare` on install.
+
 ### Quality Stack
 
 - Stylelint for SCSS linting
