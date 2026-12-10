@@ -39,7 +39,7 @@ $typography-variants: (
     tracking: var(--ls-normal),
   ),
   body-sm: (
-    size: var(--fs-label),
+    size: var(--fs-sm),
     line: var(--lh-body),
     tracking: var(--ls-normal),
   ),
@@ -51,12 +51,12 @@ $typography-variants: (
     tracking: var(--ls-normal),
   ),
   ui-sm: (
-    size: var(--fs-label),
+    size: var(--fs-sm),
     line: var(--lh-normal),
     tracking: var(--ls-normal),
   ),
   ui-xs: (
-    size: var(--fs-sm),
+    size: var(--fs-xs),
     line: var(--lh-normal),
     tracking: var(--ls-normal),
   ),
