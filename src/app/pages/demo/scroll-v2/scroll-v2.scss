@@ -1,23 +1,39 @@
 @use 'abstracts/mixins/page-height' as *;
 @use 'abstracts/functions/rem' as *;
 @use 'abstracts/mixins/breakpoint' as *;
+@use 'abstracts/mixins/focus-ring' as *;
+@use 'abstracts/mixins/truncate' as *;
+@use 'abstracts/mixins/typography' as *;
 
 :host {
   @include page-height;
 }
 
+.app-c-scroll-note {
+  @include text-style(body-sm);
+
+  flex: 0 0 auto;
+  padding: rem(8) rem(16);
+  border-block-end: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+// Panes side by side, each scrolling its own body. Below md they stack and
+// their bodies stop scrolling, so <main> scrolls the whole page.
 .app-c-page-wrap {
   @include breakpoint-down(sm) {
     flex-direction: column;
   }
 }
 
-.panel {
+.app-c-panel {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
   min-height: 0;
-  padding: rem(16);
+  background-color: var(--bg-surface);
 
   @include breakpoint-down(sm) {
     flex: initial;
@@ -25,7 +41,27 @@
   }
 }
 
-.panel-body {
+.app-c-panel-list {
+  border-block-end: 1px solid var(--border-light);
+
+  @include breakpoint-up(md) {
+    flex: 0 0 rem(320);
+    border-block-end: 0;
+    border-inline-end: 1px solid var(--border-light);
+  }
+
+  @include breakpoint-up(xl) {
+    flex-basis: rem(400);
+  }
+}
+
+.app-c-panel-header {
+  flex: 0 0 auto;
+  padding: rem(16);
+  border-block-end: 1px solid var(--border-light);
+}
+
+.app-c-panel-body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -34,4 +70,241 @@
     overflow-y: unset;
     flex: initial;
   }
+}
+
+// List pane
+.app-c-inbox-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: rem(4) rem(12);
+}
+
+.app-c-inbox-count {
+  @include text-style(ui-sm);
+
+  color: var(--text-secondary);
+}
+
+// Inset so the focus ring is not clipped by the scrolling body.
+.app-c-inbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: rem(4);
+  padding: rem(8);
+}
+
+.app-c-inbox-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: rem(4);
+  width: 100%;
+  padding: rem(12);
+  border-radius: var(--radius-lg);
+  text-align: start;
+  color: var(--text-primary);
+
+  @include has-hover {
+    &:hover {
+      background-color: var(--bg-surface-subtle);
+    }
+  }
+
+  &[aria-current='true'] {
+    background-color: var(--bg-surface-subtle);
+  }
+
+  // The selected fill is dropped in forced colors; an outline marks it instead.
+  @media (forced-colors: active) {
+    &[aria-current='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
+}
+
+.app-c-inbox-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: rem(8);
+  min-width: 0;
+}
+
+.app-c-inbox-sender {
+  @include text-style(ui-md);
+  @include text-weight(medium);
+  @include truncate;
+
+  min-width: 0;
+}
+
+.app-c-inbox-time {
+  @include text-style(ui-xs);
+
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.app-c-inbox-subject {
+  @include text-style(ui-sm);
+  @include truncate;
+}
+
+.app-c-inbox-snippet {
+  @include text-style(ui-sm);
+  @include truncate;
+
+  color: var(--text-secondary);
+}
+
+// Unread: bold sender and subject, plus "Unread" for screen readers.
+.app-c-inbox-item.unread {
+  .app-c-inbox-sender,
+  .app-c-inbox-subject {
+    @include text-weight(bold);
+  }
+}
+
+.app-c-inbox-empty {
+  @include text-style(ui-sm);
+
+  padding: rem(16);
+  color: var(--text-secondary);
+}
+
+// Reader pane
+.app-c-reader-header {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+
+  @include breakpoint-up(md) {
+    padding-inline: rem(24);
+  }
+}
+
+.app-c-reader-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: rem(12) rem(16);
+}
+
+.app-c-reader-subject {
+  flex: 1 1 rem(240);
+  min-width: 0;
+
+  // Focused from script when the panes are stacked; never tabbed to.
+  &:focus {
+    outline: none;
+  }
+}
+
+.app-c-reader-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(8);
+}
+
+.app-c-reader-meta {
+  display: flex;
+  align-items: center;
+  gap: rem(12);
+  min-width: 0;
+}
+
+.app-c-reader-avatar {
+  @include text-style(ui-sm);
+  @include text-weight(medium);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: rem(40);
+  height: rem(40);
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+}
+
+.app-c-reader-from {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-c-reader-sender {
+  @include text-style(ui-md);
+  @include text-weight(medium);
+  @include truncate;
+}
+
+.app-c-reader-email,
+.app-c-reader-date {
+  @include text-style(ui-sm);
+
+  color: var(--text-secondary);
+}
+
+.app-c-reader-email {
+  @include truncate;
+}
+
+.app-c-reader-date {
+  flex-shrink: 0;
+}
+
+// Message text at the page default size (16px, --lh-body) for reading.
+.app-c-reader-body {
+  padding: rem(16);
+
+  @include breakpoint-up(md) {
+    padding: rem(24);
+  }
+
+  > p {
+    max-width: 70ch;
+    text-wrap: pretty;
+  }
+
+  > p + p {
+    margin-top: rem(16);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  // Lifted so the ring paints over the neighbouring pane.
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.app-c-reader-empty {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+  padding: rem(24);
+}
+
+.app-c-reader-empty-text {
+  @include text-style(body-md);
+
+  color: var(--text-secondary);
 }

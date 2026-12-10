@@ -130,22 +130,6 @@ $scrollbar: (
   'scrollbar-thumb': '--neutral-500',
   'scrollbar-track': '--neutral-100',
 );
-$sidebar: (
-  'sidebar-bg': '--primary-50',
-  'sidebar-text': '--primary-700',
-);
 
 // Group order determines emission order. Keep in sync with _dark-tokens.scss.
-$theme: (
-  $bg,
-  $text,
-  $border,
-  $status,
-  $button,
-  $field,
-  $selection,
-  $toggle,
-  $badge,
-  $scrollbar,
-  $sidebar
-);
+$theme: ($bg, $text, $border, $status, $button, $field, $selection, $toggle, $badge, $scrollbar);

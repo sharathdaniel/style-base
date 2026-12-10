@@ -92,7 +92,13 @@ type SnippetKey = keyof typeof SNIPPETS;
  * Every <symbol> id in icons/icon-registry.component.html, in file order. Kept by
  * hand: add a name here when you add a symbol there.
  */
-const REGISTERED_ICONS: readonly string[] = ['icon-home', 'icon-user'];
+const REGISTERED_ICONS: readonly string[] = [
+  'icon-home',
+  'icon-user',
+  'icon-users',
+  'icon-inbox',
+  'icon-grid',
+];
 
 interface CopyState {
   /** A SnippetKey, or ICON_COPY_PREFIX + icon name for a gallery cell. */

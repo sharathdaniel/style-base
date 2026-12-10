@@ -1,22 +1,66 @@
-@use 'abstracts/mixins/typography' as *;
+@use 'abstracts/functions/rem' as *;
+@use 'abstracts/mixins/breakpoint' as *;
+@use 'abstracts/mixins/focus-ring' as *;
 
+// Icon rail for the sample app on the scroll layout pages. Colours and the
+// active state match the header nav (main-header.scss).
 :host {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
   width: var(--app-sidebar-width);
-  background-color: var(--sidebar-bg);
+  border-inline-end: 1px solid var(--border-light);
+  background-color: var(--bg-page);
 }
 
-.app-c-sidebar-label {
-  @include text-style(ui-xs);
+.app-c-sidebar-nav {
+  padding-block: rem(12);
+}
 
-  writing-mode: sideways-lr;
-  text-orientation: mixed;
-  color: var(--sidebar-text);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  user-select: none;
+.app-c-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(4);
+}
+
+// 44px square: a comfortable target on every device.
+.app-c-sidebar-link {
+  --icon-size: var(--icon-xl);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: rem(44);
+  height: rem(44);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+
+  @include has-hover {
+    &:hover {
+      background-color: var(--bg-surface-subtle);
+      color: var(--text-primary);
+    }
+  }
+
+  &.active {
+    background-color: var(--bg-surface-subtle);
+    color: var(--text-primary);
+  }
+
+  // The active fill is dropped in forced colors; an outline marks it instead.
+  @media (forced-colors: active) {
+    &.active {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
 }

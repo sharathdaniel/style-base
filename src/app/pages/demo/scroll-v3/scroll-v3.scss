@@ -1,5 +1,8 @@
 @use 'abstracts/mixins/page-height' as *;
 @use 'abstracts/functions/rem' as *;
+@use 'abstracts/mixins/breakpoint' as *;
+@use 'abstracts/mixins/focus-ring' as *;
+@use 'abstracts/mixins/typography' as *;
 
 :host {
   @include page-height;
@@ -9,19 +12,119 @@
   flex-direction: column;
 }
 
+// The only scroll region: the results between the filter bar and the footer.
 .app-c-page-content {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: 0 rem(16) rem(16);
+  padding: rem(16);
+
+  @include breakpoint-up(md) {
+    padding: rem(24);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  // Lifted so the ring paints over the filter bar and footer.
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+
+    position: relative;
+    z-index: 1;
+  }
 }
 
 .app-c-page-filter,
 .app-c-page-footer {
   flex: 0 0 auto;
   padding: rem(16);
+
+  @include breakpoint-up(md) {
+    padding-inline: rem(24);
+  }
+}
+
+.app-c-page-filter {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  border-block-end: 1px solid var(--border-light);
 }
 
 .app-c-page-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(8) rem(16);
+  border-block-start: 1px solid var(--border-light);
   background-color: var(--bg-surface-subtle);
+}
+
+.app-c-scroll-note {
+  @include text-style(body-sm);
+
+  color: var(--text-secondary);
+}
+
+.app-c-templates-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: rem(12) rem(16);
+}
+
+.app-c-templates-search {
+  flex: 1 1 rem(240);
+  max-width: rem(360);
+}
+
+.app-c-templates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, #{rem(240)}), 1fr));
+  gap: rem(16);
+}
+
+// Static card: surface and light border, no shadow, no hover.
+.app-c-template-card {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+  padding: rem(16);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-surface);
+}
+
+.app-c-template-desc {
+  @include text-style(body-sm);
+
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.app-c-template-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(8);
+  margin-top: auto;
+  padding-top: rem(4);
+}
+
+.app-c-templates-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: rem(8);
+  padding: rem(48) rem(16);
+  text-align: center;
+}
+
+.app-c-templates-empty-text,
+.app-c-templates-count {
+  @include text-style(ui-sm);
+
+  color: var(--text-secondary);
 }

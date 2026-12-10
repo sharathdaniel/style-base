@@ -124,22 +124,6 @@ $scrollbar: (
   'scrollbar-thumb': '--neutral-500',
   'scrollbar-track': '--neutral-800',
 );
-$sidebar: (
-  'sidebar-bg': '--primary-900',
-  'sidebar-text': '--primary-200',
-);
 
 // Group order determines emission order. Keep in sync with _light-tokens.scss.
-$theme: (
-  $bg,
-  $text,
-  $border,
-  $status,
-  $button,
-  $field,
-  $selection,
-  $toggle,
-  $badge,
-  $scrollbar,
-  $sidebar
-);
+$theme: ($bg, $text, $border, $status, $button, $field, $selection, $toggle, $badge, $scrollbar);
