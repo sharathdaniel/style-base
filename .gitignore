@@ -50,3 +50,7 @@ testem.log
 .DS_Store
 Thumbs.db
 .stylelintcache
+
+# Tool output (design critiques, browser automation)
+/.impeccable/
+/.playwright-mcp/
