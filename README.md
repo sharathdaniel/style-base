@@ -203,6 +203,11 @@ Customize in this order, then let components consume the updated values:
      - `xl: 1280px`
      - `2xl: 1536px`
 
+**After changing the font or palette, re-check the values tuned for the defaults:**
+
+- **Font:** the letter-spacing tokens (`--ls-*` in `src/scss/tokens/_font.scss`) are set for Inter, and a metric-matched fallback face, if you added one, must be recomputed or removed (see "Web font fallback" in `src/scss/STYLEBASE.md`).
+- **Palette:** the theme token maps follow contrast rules listed at the top of `src/scss/tokens/themes/_light-tokens.scss` (text 4.5:1, control boundaries and focus rings 3:1). New colours can break them, so re-measure text, borders, focus rings and the hover and pressed states in both themes.
+
 ---
 
 ## Layout Systems
