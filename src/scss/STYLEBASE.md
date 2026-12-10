@@ -122,6 +122,7 @@ Use these - do not write raw equivalents.
 - Body text: the page default is the browser's 16px at `--lh-body` (respects user font settings; prose without a class uses it). `app-c-body-text` (body-md, 14px) is for UI copy beside the components, matching md controls. A dense app can lower the page default by setting `font-size` on `body` in its own base layer
 - Line height: `body` sets `--lh-body`; every component that renders text sets its own (text fields `--lh-tight`, textareas `--lh-body`, buttons `--lh-none`), so none depends on inheritance
 - Tracking: `--ls-normal` (0), `--ls-tight` (-0.01em), `--ls-tighter` (-0.02em). Headings 20-24px use tight, 28px and up tighter; body and UI text stay normal. Set through `text-style()`; the values suit Inter, so re-check them when you change the font. Utilities: `u-ls-normal`, `u-ls-tight`, `u-ls-tighter`
+- Font-size scale: `--fs-2xs` 11, `--fs-xs` 12, `--fs-sm` 13, `--fs-md` 14, `--fs-lg` 16, `--fs-xl` 18, `--fs-2xl` 20 … `--fs-5xl` 32 (px); utilities `u-fs-<name>`
 - Monospace: `--font-mono` (`tokens/_font.scss`) applies to `code`, `kbd`, `samp`, `pre` in `base/_global.scss`, at the parent's size (`1em`)
 - Figures: `.app-c-badge` uses tabular figures; add `u-tabular-nums` to numbers that change in place (counters, table columns, timers)
 

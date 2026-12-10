@@ -79,7 +79,7 @@
 
 .app-c-landing-eyebrow {
   display: inline-block;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-2xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -450,7 +450,7 @@
 
 .app-c-landing-code-tab {
   font-family: monospace;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   color: var(--neutral-500);
   background: none;
   border: none;
@@ -481,7 +481,7 @@
 .app-c-landing-code-pre {
   margin: 0;
   font-family: monospace;
-  font-size: var(--fs-label);
+  font-size: var(--fs-sm);
   line-height: 1.75;
   color: var(--neutral-300);
   tab-size: 2;
@@ -545,7 +545,7 @@
 }
 
 .app-c-landing-stats-label {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-2xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -622,7 +622,7 @@
 }
 
 .app-c-landing-approach-label {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-2xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -661,7 +661,7 @@
   padding-inline: rem(10);
   padding-block: rem(5);
   border-radius: rem(6);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
   background-color: var(--l-surface-2);
   color: var(--text-secondary);
@@ -712,7 +712,7 @@
 }
 
 .app-c-landing-frameworks-label {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-2xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -852,7 +852,7 @@
 }
 
 .app-c-landing-diagram-title {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-2xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -878,7 +878,7 @@
 
 .app-c-landing-tier-label {
   display: inline-block;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-2xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -889,7 +889,7 @@
 .app-c-landing-tier-code {
   display: block;
   font-family: monospace;
-  font-size: var(--fs-label);
+  font-size: var(--fs-sm);
   line-height: var(--lh-normal);
   color: var(--text-secondary);
   overflow-wrap: anywhere;
@@ -923,7 +923,7 @@
 }
 
 .app-c-landing-diagram-stat-label {
-  font-size: var(--fs-label);
+  font-size: var(--fs-sm);
   color: var(--text-tertiary);
 }
 
@@ -1018,7 +1018,7 @@
 
 .app-c-landing-structure-row-desc {
   font-family: monospace;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   color: var(--text-tertiary);
   margin-inline-start: auto;
   text-align: end;
@@ -1035,7 +1035,7 @@
 }
 
 .app-c-landing-ships-label {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-2xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1050,7 +1050,7 @@
 
 .app-c-landing-ships-chip {
   font-family: monospace;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   padding-inline: rem(10);
   padding-block: rem(5);
   background-color: var(--l-surface-2);
@@ -1131,7 +1131,7 @@
   border: 1px solid var(--l-border-subtle);
   border-radius: rem(8);
   font-family: monospace;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   color: var(--neutral-300);
   overflow-x: auto;
 
@@ -1180,7 +1180,7 @@
 
 .app-c-landing-demo-path {
   font-family: monospace;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   padding-inline: rem(8);
   padding-block: rem(4);
   border-radius: rem(5);
@@ -1203,7 +1203,7 @@
   gap: rem(6);
   padding-inline: rem(10);
   padding-block: rem(6);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   border-radius: rem(6);
   color: var(--text-tertiary);
   background: none;
@@ -1248,7 +1248,7 @@
 }
 
 .app-c-landing-demo-label {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-2xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1274,7 +1274,7 @@
 }
 
 .app-c-landing-demo-field-label {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   color: var(--text-secondary);
 }
 
@@ -1369,7 +1369,7 @@
 }
 
 .app-c-landing-footer-heading {
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1404,7 +1404,7 @@
   gap: rem(16);
   padding-block-start: rem(32);
   border-block-start: 1px solid var(--l-border-subtle);
-  font-size: var(--fs-label);
+  font-size: var(--fs-sm);
   color: var(--text-tertiary);
 
   @include breakpoint-down(sm) {
