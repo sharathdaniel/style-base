@@ -1,49 +1,49 @@
-<a class="u-sr-only" href="#main-content">Skip to main content</a>
 <div class="app-c-page-scroll u-scrollbar app-c-landing">
-  <div class="app-c-landing-glow" aria-hidden="true"></div>
+  <a class="app-c-landing-skip" href="#main-content">Skip to main content</a>
+  <p class="u-sr-only" aria-live="polite">{{ liveMessage() }}</p>
 
-  <nav class="app-c-landing-nav" aria-label="Main navigation">
+  <nav class="app-c-landing-nav" aria-label="Main navigation" (keydown.escape)="closeMenu(true)">
     <div class="app-c-landing-nav-inner">
-      <div class="app-c-landing-nav-start">
-        <a class="app-c-landing-nav-brand" routerLink="/">
-          <span class="app-c-landing-nav-mark" aria-hidden="true"></span>
-          StyleBase
-        </a>
-        <div class="app-c-landing-nav-links">
-          <a class="app-c-landing-nav-link" href="#architecture">Architecture</a>
-          <a class="app-c-landing-nav-link" href="#tokens">Tokens</a>
-          <a class="app-c-landing-nav-link" href="#structure">Structure</a>
-          <a class="app-c-landing-nav-link" routerLink="/demo/components">Demo</a>
-          <a
-            class="app-c-landing-nav-link"
-            href="https://deepwiki.com/sharathdaniel/style-base"
-            target="_blank"
-            rel="noopener noreferrer"
-            >DeepWiki</a
+      <a class="app-c-landing-brand" routerLink="/">StyleBase</a>
+      <ul
+        id="landing-nav-links"
+        class="app-c-landing-nav-links"
+        role="list"
+        [class.open]="menuOpen()"
+      >
+        <li>
+          <a class="app-c-landing-nav-link" href="#demo" (click)="closeMenu(false)">Live demo</a>
+        </li>
+        <li>
+          <a class="app-c-landing-nav-link" href="#why" (click)="closeMenu(false)">Why StyleBase</a>
+        </li>
+        <li>
+          <a class="app-c-landing-nav-link" routerLink="/demo/components" (click)="closeMenu(false)"
+            >Components</a
           >
-        </div>
-      </div>
+        </li>
+      </ul>
       <div class="app-c-landing-nav-end">
         <button
           type="button"
-          class="app-c-btn app-c-btn-secondary app-c-btn-icon-md app-c-landing-nav-theme"
-          [attr.aria-label]="theme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+          class="app-c-btn app-c-btn-secondary app-c-btn-icon-lg app-c-landing-press app-c-landing-theme"
+          aria-label="Dark theme"
           [attr.aria-pressed]="theme() === 'dark'"
           (click)="toggleTheme()"
         >
-          <span class="material-symbols-outlined" aria-hidden="true"
-            >{{ theme() === 'dark' ? 'light_mode' : 'dark_mode' }}</span
+          <span class="material-symbols-outlined app-c-landing-icon" aria-hidden="true"
+            >dark_mode</span
           >
         </button>
         <a
-          class="app-c-btn app-c-btn-secondary app-c-btn-md app-c-landing-nav-github"
+          class="app-c-btn app-c-btn-secondary app-c-btn-lg app-c-landing-press app-c-landing-nav-github"
           href="https://github.com/sharathdaniel/style-base"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="View on GitHub"
+          aria-label="GitHub (opens in a new tab)"
         >
           <svg
-            class="app-c-landing-nav-github-icon"
+            class="app-c-landing-github-icon"
             viewBox="0 0 24 24"
             aria-hidden="true"
             focusable="false"
@@ -55,139 +55,130 @@
           <span class="app-c-landing-nav-github-label">GitHub</span>
         </a>
         <button
+          #menuToggle
           type="button"
-          class="app-c-btn app-c-btn-tertiary app-c-btn-icon-md app-c-landing-nav-mobile-toggle"
-          [attr.aria-expanded]="mobileMenuOpen"
-          aria-controls="mobile-nav"
-          aria-label="Toggle navigation"
-          (click)="toggleMobileMenu()"
+          class="app-c-btn app-c-btn-tertiary app-c-btn-icon-lg app-c-landing-press app-c-landing-nav-toggle"
+          aria-controls="landing-nav-links"
+          aria-label="Menu"
+          [attr.aria-expanded]="menuOpen()"
+          (click)="toggleMenu()"
         >
-          <span class="material-symbols-outlined" aria-hidden="true"
-            >{{ mobileMenuOpen ? 'close' : 'menu' }}</span
+          <span class="material-symbols-outlined app-c-landing-icon" aria-hidden="true"
+            >{{ menuOpen() ? 'close' : 'menu' }}</span
           >
         </button>
       </div>
     </div>
-    <div
-      class="app-c-landing-nav-mobile"
-      id="mobile-nav"
-      [class.open]="mobileMenuOpen"
-      aria-label="Mobile navigation"
-    >
-      <a class="app-c-landing-nav-mobile-link" href="#architecture" (click)="toggleMobileMenu()"
-        >Architecture</a
-      >
-      <a class="app-c-landing-nav-mobile-link" href="#tokens" (click)="toggleMobileMenu()"
-        >Tokens</a
-      >
-      <a class="app-c-landing-nav-mobile-link" href="#structure" (click)="toggleMobileMenu()"
-        >Structure</a
-      >
-      <a
-        class="app-c-landing-nav-mobile-link"
-        routerLink="/demo/components"
-        (click)="toggleMobileMenu()"
-        >Demo</a
-      >
-      <a
-        class="app-c-landing-nav-mobile-link"
-        href="https://deepwiki.com/sharathdaniel/style-base"
-        target="_blank"
-        rel="noopener noreferrer"
-        (click)="toggleMobileMenu()"
-        >DeepWiki</a
-      >
-    </div>
   </nav>
 
-  <main id="main-content">
+  <main id="main-content" class="app-c-landing-main" tabindex="-1">
     <!-- ===================== HERO ===================== -->
-    <section id="architecture" class="app-c-landing-hero">
-      <div class="app-c-landing-section">
-        <div class="app-c-landing-hero-inner">
-          <div class="app-c-landing-hero-content">
-            <h1 class="app-c-landing-hero-title">
-              Design scale,
-              <span class="app-c-landing-hero-gradient">defined by tokens.</span>
-            </h1>
-            <p class="app-c-landing-hero-desc">
-              An opinionated SCSS architecture for teams that value precision over speed. Build
-              scalable, token-driven systems that survive the long game.
-            </p>
-            <div class="app-c-landing-hero-actions">
-              <a
-                class="app-c-btn app-c-btn-primary app-c-btn-xl app-c-landing-btn"
-                href="https://github.com/sharathdaniel/style-base/blob/main/INSTALLATION.md"
-                target="_blank"
-                rel="noopener noreferrer"
+    <section class="app-c-landing-hero" aria-labelledby="hero-title">
+      <div class="app-c-landing-section app-c-landing-grid app-c-landing-hero-grid">
+        <h1 id="hero-title" class="app-c-landing-hero-title">
+          <span class="app-c-landing-line">Design scale,</span>
+          <span class="app-c-landing-line">defined&nbsp;by tokens.</span>
+        </h1>
+
+        <div class="app-c-landing-hero-copy">
+          <p class="app-c-landing-hero-desc">
+            An opinionated SCSS architecture with tokens, CSS layers, light and dark themes,
+            components and utilities. Copy it into your project and change anything, or install a
+            tagged release from GitHub. Rules for AI coding assistants ship with it.
+          </p>
+          <div class="app-c-landing-actions">
+            <a
+              class="app-c-btn app-c-btn-primary app-c-btn-xl app-c-landing-press"
+              href="#get-started"
+            >
+              Get started
+              <span class="material-symbols-outlined app-c-landing-icon" aria-hidden="true"
+                >arrow_downward</span
               >
-                Get Started
-                <span class="material-symbols-outlined app-c-landing-btn-icon" aria-hidden="true"
-                  >arrow_forward</span
-                >
-              </a>
-              <a
-                class="app-c-btn app-c-btn-secondary app-c-btn-xl app-c-landing-btn"
-                href="https://github.com/sharathdaniel/style-base/blob/main/README.md"
-                target="_blank"
-                rel="noopener noreferrer"
+            </a>
+            <a
+              class="app-c-btn app-c-btn-secondary app-c-btn-xl app-c-landing-press"
+              routerLink="/demo/components"
+            >
+              Browse components
+              <span class="material-symbols-outlined app-c-landing-icon" aria-hidden="true"
+                >arrow_forward</span
               >
-                Read the docs
-                <span class="material-symbols-outlined app-c-landing-btn-icon" aria-hidden="true"
-                  >arrow_outward</span
-                >
-              </a>
-            </div>
+            </a>
           </div>
+          <p class="app-c-landing-hero-meta">
+            Version {{ version }} &middot; 0BSD license &middot; Framework-agnostic SCSS
+          </p>
+        </div>
 
-          <div class="app-c-landing-hero-code-panel">
-            <div class="app-c-landing-hero-glow" aria-hidden="true"></div>
-            <section class="app-c-landing-code-window" aria-label="Token example">
-              <div class="app-c-landing-code-window-bar">
-                <div class="app-c-landing-code-dots" aria-hidden="true">
-                  <span class="app-c-landing-code-dot red"></span>
-                  <span class="app-c-landing-code-dot amber"></span>
-                  <span class="app-c-landing-code-dot green"></span>
-                </div>
-                <div class="app-c-landing-code-tabs" role="tablist" aria-label="Token files">
-                  <button
-                    type="button"
-                    class="app-c-landing-code-tab"
-                    [class.active]="heroTab() === 'colors'"
-                    role="tab"
-                    [attr.aria-selected]="heroTab() === 'colors'"
-                    (click)="setHeroTab('colors')"
-                  >
-                    _colors.scss
-                  </button>
-                  <button
-                    type="button"
-                    class="app-c-landing-code-tab"
-                    [class.active]="heroTab() === 'spacing'"
-                    role="tab"
-                    [attr.aria-selected]="heroTab() === 'spacing'"
-                    (click)="setHeroTab('spacing')"
-                  >
-                    _spacing.scss
-                  </button>
-                  <button
-                    type="button"
-                    class="app-c-landing-code-tab"
-                    [class.active]="heroTab() === 'typography'"
-                    role="tab"
-                    [attr.aria-selected]="heroTab() === 'typography'"
-                    (click)="setHeroTab('typography')"
-                  >
-                    _font.scss
-                  </button>
-                </div>
+        <div class="app-c-landing-hero-figure">
+          <div class="app-c-landing-code app-c-landing-hero-code" data-theme="dark">
+            <div class="app-c-landing-code-bar">
+              <div
+                class="app-c-landing-code-tabs"
+                role="tablist"
+                aria-label="Token files"
+                (keydown)="onHeroTabKeydown($event)"
+              >
+                <button
+                  id="hero-tab-colors"
+                  type="button"
+                  class="app-c-landing-code-tab"
+                  role="tab"
+                  aria-controls="hero-panel-colors"
+                  [attr.aria-selected]="heroTab() === 'colors'"
+                  [attr.tabindex]="heroTab() === 'colors' ? 0 : -1"
+                  (click)="selectHeroTab('colors')"
+                >
+                  _colors.scss
+                </button>
+                <button
+                  id="hero-tab-spacing"
+                  type="button"
+                  class="app-c-landing-code-tab"
+                  role="tab"
+                  aria-controls="hero-panel-spacing"
+                  [attr.aria-selected]="heroTab() === 'spacing'"
+                  [attr.tabindex]="heroTab() === 'spacing' ? 0 : -1"
+                  (click)="selectHeroTab('spacing')"
+                >
+                  _spacing.scss
+                </button>
+                <button
+                  id="hero-tab-font"
+                  type="button"
+                  class="app-c-landing-code-tab"
+                  role="tab"
+                  aria-controls="hero-panel-font"
+                  [attr.aria-selected]="heroTab() === 'font'"
+                  [attr.tabindex]="heroTab() === 'font' ? 0 : -1"
+                  (click)="selectHeroTab('font')"
+                >
+                  _font.scss
+                </button>
               </div>
+              <button
+                type="button"
+                class="app-c-btn app-c-btn-tertiary app-c-btn-sm app-c-landing-press app-c-landing-copy"
+                [attr.data-copy]="copyTone('hero')"
+                (click)="copy('hero', 'hero-code-' + heroTab())"
+              >
+                {{ copyLabel('hero') }}<span class="u-sr-only"> token example</span>
+              </button>
+            </div>
 
-              <div class="app-c-landing-code-body">
-                @switch (heroTab()) { @case ('colors') {
-                <pre
-                  class="app-c-landing-code-pre"
-                ><span class="app-c-landing-code-c">// tokens/_colors.scss - base scales, not for components</span>
+            <div
+              id="hero-panel-colors"
+              class="app-c-landing-code-panel"
+              role="tabpanel"
+              aria-labelledby="hero-tab-colors"
+              tabindex="0"
+              [hidden]="heroTab() !== 'colors'"
+            >
+              <pre
+                id="hero-code-colors"
+                class="app-c-landing-code-pre"
+              ><span class="app-c-landing-code-c">// tokens/_colors.scss - base scales, not for components</span>
 <span class="app-c-landing-code-v">--primary-700</span><span class="app-c-landing-code-p">:</span>  <span class="app-c-landing-code-n">#4338ca</span><span class="app-c-landing-code-p">;</span>
 <span class="app-c-landing-code-v">--neutral-900</span><span class="app-c-landing-code-p">:</span>  <span class="app-c-landing-code-n">#0f172a</span><span class="app-c-landing-code-p">;</span>
 <span class="app-c-landing-code-v">--neutral-50</span><span class="app-c-landing-code-p">:</span>   <span class="app-c-landing-code-n">#f8fafc</span><span class="app-c-landing-code-p">;</span>
@@ -195,10 +186,19 @@
 <span class="app-c-landing-code-c">// themes/_light-tokens.scss - semantic maps, use these</span>
 <span class="app-c-landing-code-s">'text-primary'</span><span class="app-c-landing-code-p">:</span> <span class="app-c-landing-code-v">'--neutral-900'</span><span class="app-c-landing-code-p">,</span>
 <span class="app-c-landing-code-s">'bg-surface'</span><span class="app-c-landing-code-p">:</span>   <span class="app-c-landing-code-v">'--common-white'</span><span class="app-c-landing-code-p">,</span></pre>
-                } @case ('spacing') {
-                <pre
-                  class="app-c-landing-code-pre"
-                ><span class="app-c-landing-code-c">// tokens/_spacing.scss - 4-point scale, rem-based</span>
+            </div>
+            <div
+              id="hero-panel-spacing"
+              class="app-c-landing-code-panel"
+              role="tabpanel"
+              aria-labelledby="hero-tab-spacing"
+              tabindex="0"
+              [hidden]="heroTab() !== 'spacing'"
+            >
+              <pre
+                id="hero-code-spacing"
+                class="app-c-landing-code-pre"
+              ><span class="app-c-landing-code-c">// tokens/_spacing.scss - 4-point scale, rem-based</span>
 <span class="app-c-landing-code-v">--space-1</span><span class="app-c-landing-code-p">:</span>   <span class="app-c-landing-code-n">0.25rem</span><span class="app-c-landing-code-p">;</span>
 <span class="app-c-landing-code-v">--space-2</span><span class="app-c-landing-code-p">:</span>   <span class="app-c-landing-code-n">0.5rem</span><span class="app-c-landing-code-p">;</span>
 <span class="app-c-landing-code-v">--space-4</span><span class="app-c-landing-code-p">:</span>   <span class="app-c-landing-code-n">1rem</span><span class="app-c-landing-code-p">;</span>
@@ -207,610 +207,526 @@
 <span class="app-c-landing-code-c">// tokens/_variables.scss - radii, transitions, sizes</span>
 <span class="app-c-landing-code-v">--radius-sm</span><span class="app-c-landing-code-p">:</span> <span class="app-c-landing-code-n">0.25rem</span><span class="app-c-landing-code-p">;</span>
 <span class="app-c-landing-code-v">--radius-lg</span><span class="app-c-landing-code-p">:</span> <span class="app-c-landing-code-n">0.5rem</span><span class="app-c-landing-code-p">;</span></pre>
-                } @case ('typography') {
-                <pre
-                  class="app-c-landing-code-pre"
-                ><span class="app-c-landing-code-c">// tokens/_font.scss - semantic type scale</span>
-<span class="app-c-landing-code-v">--fs-xs</span><span class="app-c-landing-code-p">:</span>   <span class="app-c-landing-code-n">0.75rem</span><span class="app-c-landing-code-p">;</span>
-<span class="app-c-landing-code-v">--fs-md</span><span class="app-c-landing-code-p">:</span>   <span class="app-c-landing-code-n">0.875rem</span><span class="app-c-landing-code-p">;</span>
-<span class="app-c-landing-code-v">--fs-lg</span><span class="app-c-landing-code-p">:</span>   <span class="app-c-landing-code-n">1rem</span><span class="app-c-landing-code-p">;</span>
-<span class="app-c-landing-code-v">--fs-xl</span><span class="app-c-landing-code-p">:</span>   <span class="app-c-landing-code-n">1.125rem</span><span class="app-c-landing-code-p">;</span>
+            </div>
+            <div
+              id="hero-panel-font"
+              class="app-c-landing-code-panel"
+              role="tabpanel"
+              aria-labelledby="hero-tab-font"
+              tabindex="0"
+              [hidden]="heroTab() !== 'font'"
+            >
+              <pre
+                id="hero-code-font"
+                class="app-c-landing-code-pre"
+              ><span class="app-c-landing-code-c">// tokens/_font.scss - primitives, then semantic names</span>
+<span class="app-c-landing-code-v">--fs-12</span><span class="app-c-landing-code-p">:</span> <span class="app-c-landing-code-n">0.75rem</span><span class="app-c-landing-code-p">;</span>
+<span class="app-c-landing-code-v">--fs-14</span><span class="app-c-landing-code-p">:</span> <span class="app-c-landing-code-n">0.875rem</span><span class="app-c-landing-code-p">;</span>
+<span class="app-c-landing-code-v">--fs-xs</span><span class="app-c-landing-code-p">:</span> <span class="app-c-landing-code-k">var</span><span class="app-c-landing-code-p">(</span><span class="app-c-landing-code-v">--fs-12</span><span class="app-c-landing-code-p">);</span>
+<span class="app-c-landing-code-v">--fs-md</span><span class="app-c-landing-code-p">:</span> <span class="app-c-landing-code-k">var</span><span class="app-c-landing-code-p">(</span><span class="app-c-landing-code-v">--fs-14</span><span class="app-c-landing-code-p">);</span>
 
 <span class="app-c-landing-code-c">// Line heights - unitless</span>
 <span class="app-c-landing-code-v">--lh-tight</span><span class="app-c-landing-code-p">:</span> <span class="app-c-landing-code-n">1.2</span><span class="app-c-landing-code-p">;</span>
 <span class="app-c-landing-code-v">--lh-body</span><span class="app-c-landing-code-p">:</span>  <span class="app-c-landing-code-n">1.5</span><span class="app-c-landing-code-p">;</span></pre>
-                } }
-              </div>
-            </section>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== STATS ===================== -->
-    <section class="app-c-landing-stats" aria-label="Key metrics">
+    <!-- ===================== LIVE DEMO ===================== -->
+    <section
+      id="demo"
+      class="app-c-landing-band app-c-landing-band-dark"
+      data-theme="dark"
+      aria-labelledby="demo-title"
+    >
       <div class="app-c-landing-section">
-        <div class="app-c-landing-stats-inner">
-          <div class="app-c-landing-stats-item">
-            <span class="app-c-landing-stats-value">5</span>
-            <span class="app-c-landing-stats-label">CSS Layers</span>
-          </div>
-          <div class="app-c-landing-stats-item">
-            <span class="app-c-landing-stats-value">2</span>
-            <span class="app-c-landing-stats-label">Token Tiers</span>
-          </div>
-          <div class="app-c-landing-stats-item">
-            <span class="app-c-landing-stats-value">0</span>
-            <span class="app-c-landing-stats-label">Vendor Lock-in</span>
-          </div>
-          <div class="app-c-landing-stats-item">
-            <span class="app-c-landing-stats-value">&#8734;</span>
-            <span class="app-c-landing-stats-label">Framework Agnostic</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== APPROACH ===================== -->
-    <section class="app-c-landing-approach">
-      <div class="app-c-landing-section">
-        <div class="app-c-landing-head">
-          <span class="app-c-landing-eyebrow">The Approach</span>
-          <h2 class="app-c-landing-head-title">
-            Three ways to build a design system.<br />Only one survives at scale.
-          </h2>
-          <p class="app-c-landing-head-sub">
-            Not a UI kit. Not a utility framework. Not Tailwind or Bootstrap. A design architecture
-            built to last.
+        <div class="app-c-landing-grid app-c-landing-head-split">
+          <h2 id="demo-title" class="app-c-landing-title">Live demo with scoped themes</h2>
+          <p class="app-c-landing-lead">
+            These are the <code class="app-c-landing-code-inline">app-c-*</code> classes StyleBase
+            ships, with their default styles. Switch the preview theme: the canvas sets
+            <code class="app-c-landing-code-inline">data-theme</code>, so every semantic token
+            inside it re-resolves while the rest of the page stays as it is.
           </p>
         </div>
 
-        <div class="app-c-landing-approach-grid">
-          <article class="app-c-landing-approach-card muted">
-            <div>
-              <div class="app-c-landing-approach-label">Option A &middot; UI Kits</div>
-              <h3 class="app-c-landing-approach-name">Pre-built components</h3>
-              <p class="app-c-landing-approach-desc">
-                Fast to start, impossible to maintain. Locked into a vendor's visual language and
-                update cadence.
-              </p>
-            </div>
-            <div class="app-c-landing-approach-tags">
-              <span class="app-c-landing-tag negative">
-                <span class="material-symbols-outlined" aria-hidden="true">close</span>
-                Low flexibility
-              </span>
-              <span class="app-c-landing-tag negative">Vendor lock-in</span>
-            </div>
-          </article>
-
-          <article class="app-c-landing-approach-card muted">
-            <div>
-              <div class="app-c-landing-approach-label">Option B &middot; Utility-First</div>
-              <h3 class="app-c-landing-approach-name">Atomic utilities</h3>
-              <p class="app-c-landing-approach-desc">
-                Great for speed, but creates fragmented logic and verbose markup across large-scale
-                applications.
-              </p>
-            </div>
-            <div class="app-c-landing-approach-tags">
-              <span class="app-c-landing-tag warning">
-                <span class="material-symbols-outlined" aria-hidden="true">warning</span>
-                Logic bloat
-              </span>
-              <span class="app-c-landing-tag warning">Markup noise</span>
-            </div>
-          </article>
-
-          <article class="app-c-landing-approach-card featured">
-            <div>
-              <div class="app-c-landing-approach-label">The StyleBase Way</div>
-              <h3 class="app-c-landing-approach-name">Token-driven architecture</h3>
-              <p class="app-c-landing-approach-desc">
-                A central source of truth for your entire design language. Change a token, update
-                the product. Pure SCSS that works with any framework.
-              </p>
-            </div>
-            <div class="app-c-landing-approach-tags">
-              <span class="app-c-landing-tag positive">
-                <span class="material-symbols-outlined" aria-hidden="true">check</span>
-                100% Control
-              </span>
-              <span class="app-c-landing-tag positive">Framework agnostic</span>
-              <span class="app-c-landing-tag positive">Scales with team</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== FRAMEWORKS ===================== -->
-    <section class="app-c-landing-frameworks" aria-label="Framework compatibility">
-      <div class="app-c-landing-section">
-        <div class="app-c-landing-frameworks-inner">
-          <p class="app-c-landing-frameworks-label">
-            Compatibility
-            <strong>Drops into any frontend stack.</strong>
-          </p>
-          <ul class="app-c-landing-frameworks-list">
-            <li class="app-c-landing-frameworks-item">Angular</li>
-            <li class="app-c-landing-frameworks-item">React</li>
-            <li class="app-c-landing-frameworks-item">Vue</li>
-            <li class="app-c-landing-frameworks-item">Next.js</li>
-            <li class="app-c-landing-frameworks-item">Svelte</li>
-            <li class="app-c-landing-frameworks-item">Nuxt</li>
-            <li class="app-c-landing-frameworks-item">Remix</li>
-            <li class="app-c-landing-frameworks-item">Astro</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== PRINCIPLES ===================== -->
-    <section id="tokens" class="app-c-landing-principles">
-      <div class="app-c-landing-section">
-        <div class="app-c-landing-principles-inner">
-          <div class="app-c-landing-principles-content">
-            <div class="app-c-landing-head">
-              <span class="app-c-landing-eyebrow">Foundations</span>
-              <h2 class="app-c-landing-head-title">Built on principles,<br />not just syntax.</h2>
-            </div>
-            <div class="app-c-landing-principles-list">
-              <div class="app-c-landing-principle">
-                <div class="app-c-landing-principle-icon" aria-hidden="true">
-                  <span class="material-symbols-outlined">data_object</span>
-                </div>
-                <div>
-                  <h3 class="app-c-landing-principle-title">Atomic Design Tokens</h3>
-                  <p class="app-c-landing-principle-desc">
-                    From base values to semantic aliases. A hierarchy that ensures visual
-                    consistency across all components.
-                  </p>
-                </div>
-              </div>
-
-              <div class="app-c-landing-principle">
-                <div class="app-c-landing-principle-icon" aria-hidden="true">
-                  <span class="material-symbols-outlined">layers</span>
-                </div>
-                <div>
-                  <h3 class="app-c-landing-principle-title">CSS Cascade Layers</h3>
-                  <p class="app-c-landing-principle-desc">
-                    Harnessing <code class="app-c-landing-inline-code">&#64;layer</code> to solve
-                    specificity wars forever. Reset, Base, Plugins, Components, and Utilities
-                    separated by design.
-                  </p>
-                </div>
-              </div>
-
-              <div class="app-c-landing-principle">
-                <div class="app-c-landing-principle-icon" aria-hidden="true">
-                  <span class="material-symbols-outlined">straighten</span>
-                </div>
-                <div>
-                  <h3 class="app-c-landing-principle-title">REM-based Sizing</h3>
-                  <p class="app-c-landing-principle-desc">
-                    Accessibility is not optional. StyleBase enforces REM for spacing and sizing.
-                    Borders use px; media queries are always written in px.
-                  </p>
-                </div>
-              </div>
-
-              <div class="app-c-landing-principle">
-                <div class="app-c-landing-principle-icon" aria-hidden="true">
-                  <span class="material-symbols-outlined">contrast</span>
-                </div>
-                <div>
-                  <h3 class="app-c-landing-principle-title">Theme-Aware by Default</h3>
-                  <p class="app-c-landing-principle-desc">
-                    Light and dark themes auto-switch via
-                    <code class="app-c-landing-inline-code">prefers-color-scheme</code>. A
-                    <code class="app-c-landing-inline-code">data-theme</code> attribute always wins.
-                    A token declared in one theme and forgotten in the other fails the build, not
-                    the page.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="app-c-landing-diagram">
-            <div class="app-c-landing-diagram-title">
-              Token Cascade &middot; Base &rarr; Semantic &rarr; Component
-            </div>
-
-            <div class="app-c-landing-tier">
-              <span class="app-c-landing-tier-label">Base</span>
-              <code class="app-c-landing-tier-code"
-                ><span class="app-c-landing-code-v">--primary-700</span
-                ><span class="app-c-landing-code-p">:</span>
-                <span class="app-c-landing-code-n">#4338ca</span
-                ><span class="app-c-landing-code-p">;</span></code
-              >
-            </div>
-            <div class="app-c-landing-tier-arrow" aria-hidden="true">
-              <span class="material-symbols-outlined">arrow_downward</span>
-            </div>
-            <div class="app-c-landing-tier">
-              <span class="app-c-landing-tier-label">Semantic</span>
-              <code class="app-c-landing-tier-code"
-                ><span class="app-c-landing-code-v">--btn-primary-bg</span
-                ><span class="app-c-landing-code-p">:</span>
-                <span class="app-c-landing-code-k">var</span
-                ><span class="app-c-landing-code-p">(</span
-                ><span class="app-c-landing-code-v">--primary-700</span
-                ><span class="app-c-landing-code-p">);</span></code
-              >
-            </div>
-            <div class="app-c-landing-tier-arrow" aria-hidden="true">
-              <span class="material-symbols-outlined">arrow_downward</span>
-            </div>
-            <div class="app-c-landing-tier featured">
-              <span class="app-c-landing-tier-label">Component</span>
-              <code class="app-c-landing-tier-code"
-                ><span class="app-c-landing-code-v">.app-c-btn-primary</span>
-                <span class="app-c-landing-code-p">&#123;</span>
-                <span class="app-c-landing-code-v">--btn-bg</span
-                ><span class="app-c-landing-code-p">:</span>
-                <span class="app-c-landing-code-k">var</span
-                ><span class="app-c-landing-code-p">(</span
-                ><span class="app-c-landing-code-v">--btn-primary-bg</span
-                ><span class="app-c-landing-code-p">);</span>
-                <span class="app-c-landing-code-p">&#125;</span></code
-              >
-            </div>
-
-            <div class="app-c-landing-diagram-footer">
-              <strong class="app-c-landing-diagram-stat-value">1 change</strong>
-              <span class="app-c-landing-diagram-stat-label">updates every component using it</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== STRUCTURE ===================== -->
-    <section id="structure" class="app-c-landing-structure">
-      <div class="app-c-landing-section">
-        <div class="app-c-landing-structure-card">
-          <div class="app-c-landing-structure-card-glow" aria-hidden="true"></div>
-          <div class="app-c-landing-head">
-            <span class="app-c-landing-eyebrow">Architecture</span>
-            <h2 class="app-c-landing-head-title">Structured for the long game.</h2>
-            <p class="app-c-landing-head-sub">
-              A battle-tested directory structure that separates concerns and prevents the "CSS
-              spaghetti" effect in large projects.
-            </p>
-          </div>
-
-          <div class="app-c-landing-structure-grid">
-            <div>
-              <div class="app-c-landing-structure-tree">
-                <div class="app-c-landing-structure-row">
-                  <span
-                    class="material-symbols-outlined app-c-landing-structure-row-icon"
-                    aria-hidden="true"
-                    >folder</span
-                  >
-                  <span class="app-c-landing-structure-row-name">tokens/</span>
-                  <span class="app-c-landing-structure-row-desc"
-                    >Colors, Font, Spacing, Icons, Themes</span
-                  >
-                </div>
-                <div class="app-c-landing-structure-row">
-                  <span
-                    class="material-symbols-outlined app-c-landing-structure-row-icon"
-                    aria-hidden="true"
-                    >folder</span
-                  >
-                  <span class="app-c-landing-structure-row-name">abstracts/</span>
-                  <span class="app-c-landing-structure-row-desc">Mixins, Functions, Scales</span>
-                </div>
-                <div class="app-c-landing-structure-row">
-                  <span
-                    class="material-symbols-outlined app-c-landing-structure-row-icon"
-                    aria-hidden="true"
-                    >folder</span
-                  >
-                  <span class="app-c-landing-structure-row-name">base/</span>
-                  <span class="app-c-landing-structure-row-desc">Reset, Global defaults</span>
-                </div>
-                <div class="app-c-landing-structure-row">
-                  <span
-                    class="material-symbols-outlined app-c-landing-structure-row-icon"
-                    aria-hidden="true"
-                    >folder</span
-                  >
-                  <span class="app-c-landing-structure-row-name">components/</span>
-                  <span class="app-c-landing-structure-row-desc"
-                    >Button, Badge, Textfield&hellip;</span
-                  >
-                </div>
-                <div class="app-c-landing-structure-row">
-                  <span
-                    class="material-symbols-outlined app-c-landing-structure-row-icon"
-                    aria-hidden="true"
-                    >folder</span
-                  >
-                  <span class="app-c-landing-structure-row-name">layout/</span>
-                  <span class="app-c-landing-structure-row-desc">Shared page structures</span>
-                </div>
-                <div class="app-c-landing-structure-row">
-                  <span
-                    class="material-symbols-outlined app-c-landing-structure-row-icon"
-                    aria-hidden="true"
-                    >folder</span
-                  >
-                  <span class="app-c-landing-structure-row-name">utilities/</span>
-                  <span class="app-c-landing-structure-row-desc"
-                    >Flex, Grid, Spacing, Visibility</span
-                  >
-                </div>
-              </div>
-
-              <div class="app-c-landing-ships">
-                <span class="app-c-landing-ships-label">Ships with</span>
-                <span class="app-c-landing-ships-chip">stylelint</span>
-                <span class="app-c-landing-ships-chip">prettier</span>
-                <span class="app-c-landing-ships-chip">husky</span>
-                <span class="app-c-landing-ships-chip">lint-staged</span>
-              </div>
-            </div>
-
-            <div class="app-c-landing-code-window">
-              <div class="app-c-landing-code-window-bar">
-                <div class="app-c-landing-code-dots" aria-hidden="true">
-                  <span class="app-c-landing-code-dot red"></span>
-                  <span class="app-c-landing-code-dot amber"></span>
-                  <span class="app-c-landing-code-dot green"></span>
-                </div>
-                <div class="app-c-landing-code-tabs">
-                  <span class="app-c-landing-code-tab active">main.scss</span>
-                </div>
-              </div>
-              <div class="app-c-landing-code-body">
-                <pre
-                  class="app-c-landing-code-pre"
-                ><span class="app-c-landing-code-c">// Base</span>
-<span class="app-c-landing-code-k">&#64;include</span> <span class="app-c-landing-code-v">meta.load-css</span><span class="app-c-landing-code-p">(</span><span class="app-c-landing-code-s">'base/reset'</span><span class="app-c-landing-code-p">);</span>
-
-<span class="app-c-landing-code-c">// Tokens</span>
-<span class="app-c-landing-code-k">&#64;include</span> <span class="app-c-landing-code-v">meta.load-css</span><span class="app-c-landing-code-p">(</span><span class="app-c-landing-code-s">'tokens/colors'</span><span class="app-c-landing-code-p">);</span>
-<span class="app-c-landing-code-k">&#64;include</span> <span class="app-c-landing-code-v">meta.load-css</span><span class="app-c-landing-code-p">(</span><span class="app-c-landing-code-s">'tokens/themes/light'</span><span class="app-c-landing-code-p">);</span>
-
-<span class="app-c-landing-code-c">// Components</span>
-<span class="app-c-landing-code-k">&#64;include</span> <span class="app-c-landing-code-v">meta.load-css</span><span class="app-c-landing-code-p">(</span><span class="app-c-landing-code-s">'components'</span><span class="app-c-landing-code-p">);</span>
-
-<span class="app-c-landing-code-c">// Utilities</span>
-<span class="app-c-landing-code-k">&#64;include</span> <span class="app-c-landing-code-v">meta.load-css</span><span class="app-c-landing-code-p">(</span><span class="app-c-landing-code-s">'utilities'</span><span class="app-c-landing-code-p">);</span></pre>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== STEPS ===================== -->
-    <section class="app-c-landing-steps">
-      <div class="app-c-landing-section">
-        <div class="app-c-landing-head center">
-          <span class="app-c-landing-eyebrow">Quick Start</span>
-          <h2 class="app-c-landing-head-title">Up and running in three steps.</h2>
-        </div>
-        <div class="app-c-landing-steps-grid">
-          <div class="app-c-landing-step">
-            <div class="app-c-landing-step-num" aria-hidden="true">01</div>
-            <h3 class="app-c-landing-step-title">Copy the scaffold</h3>
-            <p class="app-c-landing-step-desc">
-              Drop the <code class="app-c-landing-inline-code">src/scss/</code> directory into your
-              project. No install, no CLI, no lock-in.
-            </p>
-            <div class="app-c-landing-step-cmd">cp -r stylebase/src/scss ./src</div>
-          </div>
-          <div class="app-c-landing-step">
-            <div class="app-c-landing-step-num" aria-hidden="true">02</div>
-            <h3 class="app-c-landing-step-title">Configure your tokens</h3>
-            <p class="app-c-landing-step-desc">
-              Edit the token files to match your brand - colors, type scale, spacing. One change
-              propagates everywhere.
-            </p>
-            <div class="app-c-landing-step-cmd">code src/scss/tokens/_colors.scss</div>
-          </div>
-          <div class="app-c-landing-step">
-            <div class="app-c-landing-step-num" aria-hidden="true">03</div>
-            <h3 class="app-c-landing-step-title">Import and build</h3>
-            <p class="app-c-landing-step-desc">
-              Register <code class="app-c-landing-inline-code">main.scss</code> as a global
-              stylesheet and start writing semantic, scalable CSS.
-            </p>
-            <div class="app-c-landing-step-cmd">import 'src/scss/main.scss';</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== DEMO ===================== -->
-    <section id="demo" class="app-c-landing-demo">
-      <div class="app-c-landing-section">
-        <div class="app-c-landing-head center">
-          <span class="app-c-landing-eyebrow">Live Preview</span>
-          <h2 class="app-c-landing-head-title">See the architecture in action.</h2>
-          <p class="app-c-landing-head-sub">
-            A small set of starter primitives - buttons, inputs, badges, toggles - built on the
-            token system. Fork them, extend them, or use them as a reference for your own
-            components.
-          </p>
-        </div>
-
-        <div class="app-c-landing-demo-wrap">
-          <div class="app-c-landing-demo-toolbar">
-            <div class="app-c-landing-demo-toolbar-start">
-              <div class="app-c-landing-code-dots" aria-hidden="true">
-                <span class="app-c-landing-code-dot red"></span>
-                <span class="app-c-landing-code-dot amber"></span>
-                <span class="app-c-landing-code-dot green"></span>
-              </div>
-              <code class="app-c-landing-demo-path">src/scss/main.scss</code>
-            </div>
-            <div class="app-c-landing-demo-toolbar-end">
+        <div class="app-c-landing-demo-frame">
+          <div class="app-c-landing-demo-bar">
+            <p id="demo-preview-title" class="app-c-landing-demo-title">Preview</p>
+            <div class="app-c-btn-group" role="group" aria-label="Preview theme">
               <button
                 type="button"
-                class="app-c-landing-demo-theme-btn"
-                [class.active]="theme() === 'dark'"
-                [attr.aria-pressed]="theme() === 'dark'"
-                (click)="setTheme('dark')"
+                class="app-c-btn app-c-btn-secondary app-c-btn-lg app-c-landing-press"
+                [attr.aria-pressed]="demoTheme() === 'light'"
+                (click)="setDemoTheme('light')"
               >
-                <span class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
-                Dark
-              </button>
-              <button
-                type="button"
-                class="app-c-landing-demo-theme-btn"
-                [class.active]="theme() === 'light'"
-                [attr.aria-pressed]="theme() === 'light'"
-                (click)="setTheme('light')"
-              >
-                <span class="material-symbols-outlined" aria-hidden="true">light_mode</span>
+                <span class="material-symbols-outlined app-c-landing-icon" aria-hidden="true"
+                  >light_mode</span
+                >
                 Light
               </button>
+              <button
+                type="button"
+                class="app-c-btn app-c-btn-secondary app-c-btn-lg app-c-landing-press"
+                [attr.aria-pressed]="demoTheme() === 'dark'"
+                (click)="setDemoTheme('dark')"
+              >
+                <span class="material-symbols-outlined app-c-landing-icon" aria-hidden="true"
+                  >dark_mode</span
+                >
+                Dark
+              </button>
             </div>
           </div>
 
-          <div class="app-c-landing-demo-canvas">
+          <div
+            class="app-c-landing-demo-canvas"
+            role="group"
+            aria-labelledby="demo-preview-title"
+            [attr.data-theme]="demoTheme()"
+          >
             <div class="app-c-landing-demo-col">
-              <h4 class="app-c-landing-demo-label">Buttons</h4>
-              <div class="app-c-landing-demo-row">
-                <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-md">
-                  Primary
-                </button>
-                <button type="button" class="app-c-btn app-c-btn-secondary app-c-btn-md">
-                  Secondary
-                </button>
-                <button type="button" class="app-c-btn app-c-btn-tertiary app-c-btn-md">
-                  Tertiary
-                </button>
+              <div class="app-c-landing-demo-group">
+                <h3 class="app-c-landing-demo-label">
+                  Buttons <code class="app-c-landing-demo-class">.app-c-btn</code>
+                </h3>
+                <div class="app-c-landing-demo-row">
+                  <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-md">
+                    Primary
+                  </button>
+                  <button type="button" class="app-c-btn app-c-btn-secondary app-c-btn-md">
+                    Secondary
+                  </button>
+                  <button type="button" class="app-c-btn app-c-btn-tertiary app-c-btn-md">
+                    Tertiary
+                  </button>
+                </div>
               </div>
 
-              <h4 class="app-c-landing-demo-label">Badges</h4>
-              <div class="app-c-landing-demo-row">
-                <span class="app-c-badge app-c-badge-success">Active</span>
-                <span class="app-c-badge app-c-badge-info">Beta</span>
-                <span class="app-c-badge app-c-badge-warning">Pending</span>
-                <span class="app-c-badge">Draft</span>
+              <div class="app-c-landing-demo-group">
+                <h3 class="app-c-landing-demo-label">
+                  Badges <code class="app-c-landing-demo-class">.app-c-badge</code>
+                </h3>
+                <div class="app-c-landing-demo-row">
+                  <span class="app-c-badge app-c-badge-success">Active</span>
+                  <span class="app-c-badge app-c-badge-info">Beta</span>
+                  <span class="app-c-badge app-c-badge-warning">Pending</span>
+                  <span class="app-c-badge">Draft</span>
+                </div>
               </div>
 
-              <h4 class="app-c-landing-demo-label">Toggles</h4>
-              <div class="app-c-landing-demo-row">
-                <label class="app-c-toggle">
-                  <input type="checkbox" checked aria-label="Auto theme" />
-                  <span class="app-c-toggle-text">Auto theme</span>
-                </label>
-                <label class="app-c-toggle">
-                  <input type="checkbox" aria-label="Reduced motion" />
-                  <span class="app-c-toggle-text">Reduced motion</span>
-                </label>
+              <div class="app-c-landing-demo-group">
+                <h3 class="app-c-landing-demo-label">
+                  Toggles <code class="app-c-landing-demo-class">.app-c-toggle</code>
+                </h3>
+                <div class="app-c-landing-demo-row">
+                  <label class="app-c-toggle">
+                    <input type="checkbox" role="switch" checked />
+                    <span class="app-c-toggle-text">Email updates</span>
+                  </label>
+                  <label class="app-c-toggle">
+                    <input type="checkbox" role="switch" />
+                    <span class="app-c-toggle-text">Release notes</span>
+                  </label>
+                </div>
               </div>
             </div>
 
             <div class="app-c-landing-demo-col">
-              <h4 class="app-c-landing-demo-label">Inputs</h4>
-              <div class="app-c-landing-demo-field">
-                <label class="app-c-landing-demo-field-label" for="demo-project"
-                  >Project name</label
-                >
-                <input
-                  id="demo-project"
-                  type="text"
-                  class="app-c-textfield app-c-textfield-md"
-                  placeholder="my-design-system"
-                />
-              </div>
-              <div class="app-c-landing-demo-field">
-                <label class="app-c-landing-demo-field-label" for="demo-color">Primary color</label>
-                <input
-                  id="demo-color"
-                  type="text"
-                  class="app-c-textfield app-c-textfield-md"
-                  value="#6366f1"
-                />
-              </div>
-
-              <h4 class="app-c-landing-demo-label">Checkboxes</h4>
-              <div class="app-c-landing-demo-row">
-                <label class="app-c-checkbox">
-                  <input type="checkbox" checked aria-label="Semantic tokens" />
-                  <span class="app-c-checkbox-text">Semantic tokens</span>
-                </label>
-                <label class="app-c-checkbox">
-                  <input type="checkbox" aria-label="Base tokens" />
-                  <span class="app-c-checkbox-text">Base tokens</span>
-                </label>
-                <label class="app-c-checkbox">
-                  <input type="checkbox" disabled aria-label="Hardcoded values" />
-                  <span class="app-c-checkbox-text">Hardcoded</span>
-                </label>
+              <div class="app-c-landing-demo-group">
+                <h3 class="app-c-landing-demo-label">
+                  Text fields <code class="app-c-landing-demo-class">.app-c-textfield</code>
+                </h3>
+                <div class="app-c-landing-demo-field">
+                  <label class="app-c-field-label" for="demo-project">Project name</label>
+                  <input
+                    id="demo-project"
+                    type="text"
+                    class="app-c-textfield app-c-textfield-md"
+                    placeholder="my-design-system"
+                  />
+                </div>
+                <div class="app-c-landing-demo-field">
+                  <label class="app-c-field-label" for="demo-color">Primary color</label>
+                  <input
+                    id="demo-color"
+                    type="text"
+                    class="app-c-textfield app-c-textfield-md"
+                    value="#6366f1"
+                    aria-describedby="demo-color-help"
+                  />
+                  <p id="demo-color-help" class="app-c-helper-text">
+                    Same value as <code>--primary-500</code>
+                  </p>
+                </div>
               </div>
 
-              <h4 class="app-c-landing-demo-label">Radios</h4>
-              <div class="app-c-landing-demo-row">
-                <label class="app-c-radio">
-                  <input type="radio" name="demo-theme" checked aria-label="Light theme" />
-                  <span class="app-c-radio-text">Light</span>
-                </label>
-                <label class="app-c-radio">
-                  <input type="radio" name="demo-theme" aria-label="Dark theme" />
-                  <span class="app-c-radio-text">Dark</span>
-                </label>
-                <label class="app-c-radio">
-                  <input type="radio" name="demo-theme" aria-label="Auto theme" />
-                  <span class="app-c-radio-text">Auto</span>
-                </label>
+              <div class="app-c-landing-demo-group">
+                <h3 class="app-c-landing-demo-label">
+                  Checkboxes <code class="app-c-landing-demo-class">.app-c-checkbox</code>
+                </h3>
+                <fieldset class="app-c-landing-demo-fieldset">
+                  <legend class="app-c-field-label app-c-landing-demo-legend">
+                    Allowed in components
+                  </legend>
+                  <div class="app-c-landing-demo-row">
+                    <label class="app-c-checkbox">
+                      <input type="checkbox" checked />
+                      <span class="app-c-checkbox-text">Semantic tokens</span>
+                    </label>
+                    <label class="app-c-checkbox">
+                      <input type="checkbox" />
+                      <span class="app-c-checkbox-text">Base tokens</span>
+                    </label>
+                    <label class="app-c-checkbox">
+                      <input type="checkbox" disabled />
+                      <span class="app-c-checkbox-text">Hardcoded values</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="app-c-landing-demo-group">
+                <h3 class="app-c-landing-demo-label">
+                  Radios <code class="app-c-landing-demo-class">.app-c-radio</code>
+                </h3>
+                <fieldset class="app-c-landing-demo-fieldset">
+                  <legend class="app-c-field-label app-c-landing-demo-legend">
+                    Digest frequency
+                  </legend>
+                  <div class="app-c-landing-demo-row">
+                    <label class="app-c-radio">
+                      <input type="radio" name="demo-digest" value="daily" checked />
+                      <span class="app-c-radio-text">Daily</span>
+                    </label>
+                    <label class="app-c-radio">
+                      <input type="radio" name="demo-digest" value="weekly" />
+                      <span class="app-c-radio-text">Weekly</span>
+                    </label>
+                    <label class="app-c-radio">
+                      <input type="radio" name="demo-digest" value="never" />
+                      <span class="app-c-radio-text">Never</span>
+                    </label>
+                  </div>
+                </fieldset>
               </div>
             </div>
           </div>
         </div>
+
+        <p class="app-c-landing-demo-more">
+          <a class="app-c-landing-link" routerLink="/demo/components"
+            >See every component and state</a
+          >
+        </p>
       </div>
     </section>
 
-    <!-- ===================== CTA ===================== -->
-    <section class="app-c-landing-cta">
-      <div class="app-c-landing-cta-glow" aria-hidden="true"></div>
-      <div class="app-c-landing-section narrow">
-        <h2 class="app-c-landing-cta-heading">
-          Build the system you'll <em class="app-c-landing-cta-emphasis">actually</em> ship.
+    <!-- ===================== WHY STYLEBASE ===================== -->
+    <section id="why" class="app-c-landing-band" aria-labelledby="why-title">
+      <div class="app-c-landing-section app-c-landing-grid app-c-landing-why-grid">
+        <div class="app-c-landing-head app-c-landing-why-head">
+          <h2 id="why-title" class="app-c-landing-title">Why StyleBase</h2>
+          <p class="app-c-landing-lead">
+            StyleBase is a starting point you copy and change. It is plain SCSS: it works with
+            Angular, React, Vue, Svelte, Next.js or any other stack that compiles Sass.
+          </p>
+        </div>
+
+        <!-- Cascade figure, dark-scoped. Its base value is editable: the result pane is light-scoped and receives the edit as --primary-700, so its semantic tokens re-resolve against it. Hover or focus lights the path. -->
+        <div
+          class="app-c-landing-diagram"
+          data-theme="dark"
+          [class.app-c-landing-diagram-lit]="tiersLit()"
+        >
+          <h3 id="diagram-title" class="app-c-landing-diagram-title">
+            From raw value to component
+          </h3>
+          <div
+            class="app-c-landing-tiers-scroll"
+            role="region"
+            aria-labelledby="diagram-title"
+            tabindex="0"
+          >
+            <ol class="app-c-landing-tiers" role="list">
+              <li class="app-c-landing-tier app-c-landing-tier-base">
+                <p class="app-c-landing-tier-label">Base</p>
+                <pre
+                  class="app-c-landing-tier-code"
+                ><code><label for="tier-primary" class="app-c-landing-code-v app-c-landing-code-mark app-c-landing-trace app-c-landing-trace-code"><span class="u-sr-only">Value of </span>--primary-700</label><span class="app-c-landing-code-p">:</span> <input #primaryField id="tier-primary" type="text" class="app-c-textfield app-c-textfield-sm app-c-landing-tier-input" value="#4338ca" spellcheck="false" autocomplete="off" autocapitalize="off" [attr.aria-invalid]="primaryInvalid()" [attr.aria-describedby]="primaryInvalid() ? 'tier-primary-error' : null" (input)="setPrimary(primaryField.value)" /><span class="app-c-landing-code-p">;</span></code></pre>
+                <p
+                  id="tier-primary-error"
+                  class="app-c-helper-text app-c-helper-text-error"
+                  [hidden]="!primaryInvalid()"
+                >
+                  Enter a CSS color, such as #4338ca.
+                </p>
+              </li>
+              <li class="app-c-landing-tier app-c-landing-tier-semantic">
+                <span
+                  class="material-symbols-outlined app-c-landing-icon app-c-landing-tier-arrow app-c-landing-trace"
+                  aria-hidden="true"
+                  >arrow_downward</span
+                >
+                <p class="app-c-landing-tier-label">Semantic</p>
+                <pre
+                  class="app-c-landing-tier-code"
+                ><code><span class="app-c-landing-code-v app-c-landing-trace app-c-landing-trace-code">--btn-primary-bg</span><span class="app-c-landing-code-p">:</span> <span class="app-c-landing-code-k">var</span><span class="app-c-landing-code-p">(</span><span class="app-c-landing-code-v app-c-landing-code-mark app-c-landing-trace app-c-landing-trace-code">--primary-700</span><span class="app-c-landing-code-p">);</span></code></pre>
+              </li>
+              <li class="app-c-landing-tier app-c-landing-tier-component">
+                <span
+                  class="material-symbols-outlined app-c-landing-icon app-c-landing-tier-arrow app-c-landing-trace"
+                  aria-hidden="true"
+                  >arrow_downward</span
+                >
+                <p class="app-c-landing-tier-label">Component</p>
+                <pre
+                  class="app-c-landing-tier-code"
+                ><code><span class="app-c-landing-code-v">.app-c-btn-primary</span> <span class="app-c-landing-code-p">&#123;</span>
+  <span class="app-c-landing-code-v">--btn-bg</span><span class="app-c-landing-code-p">:</span> <span class="app-c-landing-code-k">var</span><span class="app-c-landing-code-p">(</span><span class="app-c-landing-code-v app-c-landing-trace app-c-landing-trace-code">--btn-primary-bg</span><span class="app-c-landing-code-p">);</span>
+<span class="app-c-landing-code-p">&#125;</span></code></pre>
+              </li>
+              <li class="app-c-landing-tier app-c-landing-tier-result">
+                <span
+                  class="material-symbols-outlined app-c-landing-icon app-c-landing-tier-arrow app-c-landing-trace"
+                  aria-hidden="true"
+                  >arrow_downward</span
+                >
+                <div class="app-c-landing-tier-head">
+                  <p class="app-c-landing-tier-label">Result</p>
+                  <button
+                    type="button"
+                    class="app-c-btn app-c-btn-tertiary app-c-btn-sm app-c-landing-press"
+                    [disabled]="!primaryEdited()"
+                    (click)="resetPrimary(primaryField)"
+                  >
+                    Reset<span class="u-sr-only"> --primary-700</span>
+                  </button>
+                </div>
+                <div
+                  class="app-c-landing-result app-c-landing-trace"
+                  data-theme="light"
+                  inert
+                  [style.--primary-700]="primaryOverride()"
+                >
+                  <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-md">
+                    Primary
+                  </button>
+                  <label class="app-c-toggle">
+                    <input type="checkbox" role="switch" checked />
+                    <span class="app-c-toggle-text">Email updates</span>
+                  </label>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <p class="app-c-landing-diagram-note">
+            Edit <code class="app-c-landing-code-inline">--primary-700</code> once: every semantic
+            token mapped to it, and every component that reads those tokens, picks up the change.
+          </p>
+        </div>
+
+        <ul class="app-c-landing-why-list" role="list">
+          <li
+            class="app-c-landing-why-item app-c-landing-why-item-tiers"
+            (mouseenter)="tiersLit.set(true)"
+            (mouseleave)="tiersLit.set(false)"
+          >
+            <div class="app-c-landing-why-copy">
+              <h3 class="app-c-landing-why-name">Three token tiers.</h3>
+              <p class="app-c-landing-why-text">
+                Components read semantic tokens only, so a theme change never touches component
+                code.
+              </p>
+            </div>
+          </li>
+
+          <li class="app-c-landing-why-item">
+            <div class="app-c-landing-why-copy">
+              <h3 class="app-c-landing-why-name">Cascade layers.</h3>
+              <p class="app-c-landing-why-text">
+                One <code class="app-c-landing-code-inline">&#64;layer</code> statement fixes the
+                order, so overrides follow it instead of specificity or
+                <code class="app-c-landing-code-inline">!important</code>.
+              </p>
+            </div>
+            <div class="app-c-landing-why-proof">
+              <ol class="app-c-landing-layers" role="list" aria-label="Layer order, first to last">
+                <li class="app-c-landing-layer"><code>reset</code></li>
+                <li class="app-c-landing-layer app-c-landing-layer-base"><code>base</code></li>
+                <li class="app-c-landing-layer app-c-landing-layer-plugins">
+                  <code>plugins</code>
+                </li>
+                <li class="app-c-landing-layer app-c-landing-layer-components">
+                  <code>components</code>
+                </li>
+                <li class="app-c-landing-layer app-c-landing-layer-utilities">
+                  <code>utilities</code>
+                </li>
+              </ol>
+            </div>
+          </li>
+
+          <li class="app-c-landing-why-item">
+            <div class="app-c-landing-why-copy">
+              <h3 class="app-c-landing-why-name">Scoped themes.</h3>
+              <p class="app-c-landing-why-text">
+                Put <code class="app-c-landing-code-inline">data-theme</code> on any element and
+                every semantic token inside it re-resolves.
+              </p>
+            </div>
+            <!-- Proof: identical markup under each theme attribute. inert: illustration only. -->
+            <div class="app-c-landing-why-proof app-c-landing-twins" inert>
+              <p class="app-c-landing-twins-attr"><code>data-theme</code></p>
+              <div class="app-c-landing-twins-pair">
+                <div class="app-c-landing-twin" data-theme="light">
+                  <code class="app-c-landing-twin-value">"light"</code>
+                  <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-sm">
+                    Primary
+                  </button>
+                  <span class="app-c-badge app-c-badge-success">Active</span>
+                </div>
+                <div class="app-c-landing-twin" data-theme="dark">
+                  <code class="app-c-landing-twin-value">"dark"</code>
+                  <button type="button" class="app-c-btn app-c-btn-primary app-c-btn-sm">
+                    Primary
+                  </button>
+                  <span class="app-c-badge app-c-badge-success">Active</span>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="app-c-landing-why-item">
+            <div class="app-c-landing-why-copy">
+              <h3 class="app-c-landing-why-name">Yours to change.</h3>
+              <p class="app-c-landing-why-text">
+                Copy <code class="app-c-landing-code-inline">src/scss</code> into your project and
+                change anything; the 0BSD license asks for nothing back.
+              </p>
+            </div>
+            <figure class="app-c-landing-why-proof app-c-landing-license">
+              <figcaption class="app-c-landing-license-bar">
+                <code class="app-c-landing-license-file">LICENSE</code>
+                <span class="app-c-badge">0BSD</span>
+              </figcaption>
+              <blockquote class="app-c-landing-license-text">
+                <p class="app-c-landing-license-title">BSD Zero Clause License</p>
+                <p>
+                  Permission to use, copy, modify, and/or distribute this software for any purpose
+                  with or without fee is hereby granted.
+                </p>
+              </blockquote>
+            </figure>
+          </li>
+
+          <li class="app-c-landing-why-item">
+            <div class="app-c-landing-why-copy">
+              <h3 class="app-c-landing-why-name">Rules for AI assistants.</h3>
+              <p class="app-c-landing-why-text">
+                {{ ' ' }}<a
+                  class="app-c-landing-link"
+                  href="https://github.com/sharathdaniel/style-base/blob/main/src/scss/STYLEBASE.md"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >STYLEBASE.md<span class="u-sr-only"> (opens in a new tab)</span
+                  ><span class="material-symbols-outlined app-c-landing-ext" aria-hidden="true"
+                    >arrow_outward</span
+                  ></a
+                >
+                holds the styling rules; <code class="app-c-landing-code-inline">AGENTS.md</code>,
+                <code class="app-c-landing-code-inline">CLAUDE.md</code> and the Cursor and Claude
+                Code adapters point assistants to it for styling work only.
+              </p>
+            </div>
+            <figure
+              class="app-c-landing-why-proof app-c-landing-code app-c-landing-rulefile"
+              data-theme="dark"
+            >
+              <figcaption class="app-c-landing-code-bar">
+                <code class="app-c-landing-code-title">.claude/rules/stylebase.md</code>
+              </figcaption>
+              <pre class="app-c-landing-rulefile-code"><span class="app-c-landing-code-p">---</span>
+<span class="app-c-landing-code-v">paths</span><span class="app-c-landing-code-p">:</span>
+  <span class="app-c-landing-code-p">-</span> <span class="app-c-landing-code-s">"src/**/*.scss"</span>
+  <span class="app-c-landing-code-p">-</span> <span class="app-c-landing-code-s">"src/**/*.html"</span>
+  <span class="app-c-landing-code-p">-</span> <span class="app-c-landing-code-s">"src/app/icons/icon.component.ts"</span>
+<span class="app-c-landing-code-p">---</span>
+
+Read and follow `<span class="app-c-landing-code-v app-c-landing-code-mark">src/scss/STYLEBASE.md</span>` before writing styles or StyleBase classes.</pre>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== GET STARTED (CTA) ===================== -->
+    <section
+      id="get-started"
+      class="app-c-landing-cta"
+      data-theme="light"
+      aria-labelledby="cta-title"
+    >
+      <div class="app-c-landing-section app-c-landing-grid app-c-landing-cta-grid">
+        <h2 id="cta-title" class="app-c-landing-cta-title">
+          <span class="app-c-landing-line">Copy it, change it,</span>
+          <span class="app-c-landing-line">ship it.</span>
         </h2>
-        <p class="app-c-landing-cta-desc">
-          Free, open-source, and framework-agnostic. Start with StyleBase today.
-        </p>
-        <div class="app-c-landing-cta-actions">
+
+        <div class="app-c-landing-cmd app-c-landing-cta-cmd" data-theme="dark">
+          <div
+            class="app-c-landing-cmd-scroll"
+            role="region"
+            aria-label="Clone command"
+            tabindex="0"
+          >
+            <pre
+              class="app-c-landing-cmd-code"
+            ><code id="cmd-clone"><span class="app-c-landing-cmd-line">git clone <span class="app-c-landing-nowrap">https://github.com/sharathdaniel/style-base.git</span></span></code></pre>
+          </div>
+          <button
+            type="button"
+            class="app-c-btn app-c-btn-tertiary app-c-btn-sm app-c-landing-press app-c-landing-copy"
+            [attr.data-copy]="copyTone('clone')"
+            (click)="copy('clone', 'cmd-clone')"
+          >
+            {{ copyLabel('clone') }}<span class="u-sr-only"> clone command</span>
+          </button>
+        </div>
+
+        <div class="app-c-landing-actions app-c-landing-cta-actions">
           <a
-            class="app-c-btn app-c-btn-primary app-c-btn-xl app-c-landing-btn"
+            class="app-c-btn app-c-btn-secondary app-c-btn-xl app-c-landing-press"
             href="https://github.com/sharathdaniel/style-base/blob/main/INSTALLATION.md"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Get Started
-            <span class="material-symbols-outlined app-c-landing-btn-icon" aria-hidden="true"
+            Read the installation guide<span class="u-sr-only"> (opens in a new tab)</span>
+            <span class="material-symbols-outlined app-c-landing-icon" aria-hidden="true"
+              >arrow_outward</span
+            >
+          </a>
+          <a
+            class="app-c-btn app-c-btn-xl app-c-landing-press app-c-landing-btn-inverse"
+            routerLink="/demo/components"
+          >
+            Browse components
+            <span class="material-symbols-outlined app-c-landing-icon" aria-hidden="true"
               >arrow_forward</span
             >
           </a>
           <a
-            class="app-c-btn app-c-btn-secondary app-c-btn-xl app-c-landing-btn"
+            class="app-c-btn app-c-btn-xl app-c-landing-press app-c-landing-btn-inverse"
             href="https://github.com/sharathdaniel/style-base"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <svg
-              class="app-c-landing-btn-github"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              focusable="false"
+            Star on GitHub<span class="u-sr-only"> (opens in a new tab)</span>
+            <span class="material-symbols-outlined app-c-landing-icon" aria-hidden="true"
+              >arrow_outward</span
             >
-              <path
-                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
-              />
-            </svg>
-            Star on GitHub
           </a>
         </div>
       </div>
@@ -821,43 +737,64 @@
   <footer class="app-c-landing-footer">
     <div class="app-c-landing-section">
       <div class="app-c-landing-footer-grid">
-        <div class="app-c-landing-footer-brand">
-          <a class="app-c-landing-nav-brand" routerLink="/">
-            <span class="app-c-landing-nav-mark" aria-hidden="true"></span>
-            StyleBase
-          </a>
+        <div>
+          <a class="app-c-landing-brand" routerLink="/">StyleBase</a>
           <p class="app-c-landing-footer-tagline">
-            An opinionated SCSS architecture for teams that value precision over speed.
+            A minimal, opinionated SCSS architecture for token-driven design systems.
           </p>
         </div>
-        <div class="app-c-landing-footer-col">
-          <h3 class="app-c-landing-footer-heading">Product</h3>
-          <ul class="app-c-landing-footer-list">
-            <li><a class="app-c-landing-footer-link" href="#architecture">Architecture</a></li>
-            <li><a class="app-c-landing-footer-link" href="#tokens">Tokens</a></li>
-            <li><a class="app-c-landing-footer-link" href="#structure">Structure</a></li>
-            <li>
-              <a class="app-c-landing-footer-link" routerLink="/demo/components">Demo</a>
-            </li>
+        <div>
+          <h2 class="app-c-landing-footer-heading">On this page</h2>
+          <ul class="app-c-landing-footer-list" role="list">
+            <li><a class="app-c-landing-footer-link" href="#demo">Live demo</a></li>
+            <li><a class="app-c-landing-footer-link" href="#why">Why StyleBase</a></li>
+            <li><a class="app-c-landing-footer-link" href="#get-started">Get started</a></li>
           </ul>
         </div>
-        <div class="app-c-landing-footer-col">
-          <h3 class="app-c-landing-footer-heading">Resources</h3>
-          <ul class="app-c-landing-footer-list">
+        <div>
+          <h2 class="app-c-landing-footer-heading">Resources</h2>
+          <ul class="app-c-landing-footer-list" role="list">
             <li>
               <a
                 class="app-c-landing-footer-link"
                 href="https://github.com/sharathdaniel/style-base/blob/main/INSTALLATION.md"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Getting Started</a
+                >Installation guide<span class="u-sr-only"> (opens in a new tab)</span
+                ><span class="material-symbols-outlined app-c-landing-ext" aria-hidden="true"
+                  >arrow_outward</span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                class="app-c-landing-footer-link"
+                href="https://github.com/sharathdaniel/style-base/blob/main/README.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >README<span class="u-sr-only"> (opens in a new tab)</span
+                ><span class="material-symbols-outlined app-c-landing-ext" aria-hidden="true"
+                  >arrow_outward</span
+                ></a
+              >
+            </li>
+            <li>
+              <a
+                class="app-c-landing-footer-link"
+                href="https://github.com/sharathdaniel/style-base/blob/main/src/scss/STYLEBASE.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >STYLEBASE.md<span class="u-sr-only"> (opens in a new tab)</span
+                ><span class="material-symbols-outlined app-c-landing-ext" aria-hidden="true"
+                  >arrow_outward</span
+                ></a
               >
             </li>
             <li>
               <a class="app-c-landing-footer-link" routerLink="/demo/components">Components</a>
             </li>
             <li>
-              <a class="app-c-landing-footer-link" routerLink="/demo/layout-grid">Layout Grid</a>
+              <a class="app-c-landing-footer-link" routerLink="/demo/layout-grid">Layout grid</a>
             </li>
             <li>
               <a
@@ -865,21 +802,27 @@
                 href="https://deepwiki.com/sharathdaniel/style-base"
                 target="_blank"
                 rel="noopener noreferrer"
-                >DeepWiki</a
+                >DeepWiki<span class="u-sr-only"> (opens in a new tab)</span
+                ><span class="material-symbols-outlined app-c-landing-ext" aria-hidden="true"
+                  >arrow_outward</span
+                ></a
               >
             </li>
           </ul>
         </div>
-        <div class="app-c-landing-footer-col">
-          <h3 class="app-c-landing-footer-heading">Community</h3>
-          <ul class="app-c-landing-footer-list">
+        <div>
+          <h2 class="app-c-landing-footer-heading">Community</h2>
+          <ul class="app-c-landing-footer-list" role="list">
             <li>
               <a
                 class="app-c-landing-footer-link"
                 href="https://github.com/sharathdaniel/style-base"
                 target="_blank"
                 rel="noopener noreferrer"
-                >GitHub</a
+                >GitHub<span class="u-sr-only"> (opens in a new tab)</span
+                ><span class="material-symbols-outlined app-c-landing-ext" aria-hidden="true"
+                  >arrow_outward</span
+                ></a
               >
             </li>
             <li>
@@ -888,7 +831,10 @@
                 href="https://github.com/sharathdaniel/style-base/issues"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Issues</a
+                >Issues<span class="u-sr-only"> (opens in a new tab)</span
+                ><span class="material-symbols-outlined app-c-landing-ext" aria-hidden="true"
+                  >arrow_outward</span
+                ></a
               >
             </li>
             <li>
@@ -897,17 +843,18 @@
                 href="https://github.com/sharathdaniel/style-base/blob/main/LICENSE"
                 target="_blank"
                 rel="noopener noreferrer"
-                >License (0BSD)</a
+                >License (0BSD)<span class="u-sr-only"> (opens in a new tab)</span
+                ><span class="material-symbols-outlined app-c-landing-ext" aria-hidden="true"
+                  >arrow_outward</span
+                ></a
               >
             </li>
           </ul>
         </div>
       </div>
       <div class="app-c-landing-footer-meta">
-        <div class="app-c-landing-footer-meta-start">
-          <span>&copy; {{ currentYear }} StyleBase Architecture. Built for the modern web.</span>
-        </div>
-        <span>Released under the Zero-Clause BSD License</span>
+        <p>StyleBase {{ version }}</p>
+        <p>Released under the Zero-Clause BSD License</p>
       </div>
     </div>
   </footer>

@@ -2,221 +2,368 @@
 @use 'abstracts/functions/rem' as *;
 @use 'abstracts/mixins/breakpoint' as *;
 @use 'abstracts/mixins/button-size' as *;
+@use 'abstracts/mixins/focus-ring' as *;
 @use 'abstracts/mixins/typography' as *;
+
+// Landing page: a proof sheet built from StyleBase's own material. Every claim
+// sits beside the real component, token or file that proves it.
+// - Colour, type, radii and borders come from semantic tokens; spacing is rem()
+//   on the 4px scale. Two page-local sizes extend the type scale past 32px.
+// - Rhythm comes from scoped themes: the demo band is data-theme="dark", the
+//   closing band data-theme="light", and code panels are dark-scoped.
+// - The diagram result pane is light-scoped, so it quotes light mappings.
+// - Motion is interaction-only (nothing on load or scroll); see "Motion".
 
 :host {
   @include page-height;
 }
 
+// The page scrolls in this element: the sticky nav, the sticky diagram, the
+// skip link and in-page anchors (through scroll-padding) all use it.
 .app-c-page-scroll {
-  scroll-behavior: smooth;
+  position: relative;
+  scroll-padding-block-start: rem(80);
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 .app-c-landing {
-  --l-surface-1: var(--bg-surface);
-  --l-surface-2: var(--bg-surface-subtle);
-  --l-border-subtle: rgb(var(--common-white-rgb) / 6%);
-  --l-border-default: rgb(var(--common-white-rgb) / 10%);
-  --l-border-strong: rgb(var(--common-white-rgb) / 16%);
-  --l-border-accent: rgb(var(--primary-500-rgb) / 55%);
-  --l-accent-text: var(--primary-300);
-  --l-accent-text-strong: var(--primary-400);
-  --l-syntax-comment: var(--neutral-500);
-  --l-syntax-var: var(--neutral-300);
-  --l-syntax-key: var(--primary-300);
-  --l-syntax-string: var(--success-400);
-  --l-syntax-number: var(--warning-400);
-  --l-syntax-punct: var(--neutral-500);
-  --l-tag-positive: var(--primary-300);
-  --l-tag-negative: var(--danger-400);
-  --l-tag-warning: var(--warning-400);
+  // The type scale stops at 32px (--fs-5xl): one display size, one title size.
+  --l-fs-display: clamp(#{rem(40)}, 1rem + 5.5vw, #{rem(96)});
+  --l-fs-title: clamp(#{rem(32)}, 1.25rem + 2.5vw, #{rem(48)});
+  --l-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
-  position: relative;
   background-color: var(--bg-page);
   color: var(--text-primary);
 }
 
-.app-c-landing-glow {
-  position: fixed;
-  inset-block-start: rem(-160);
-  inset-inline: 0;
-  height: 70dvh;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(60% 60% at 25% 0%, rgb(var(--primary-500-rgb) / 18%), transparent 70%),
-    radial-gradient(50% 50% at 80% 10%, rgb(var(--primary-500-rgb) / 10%), transparent 70%);
+// Selection uses the selected-state tokens of whatever scope it sits in.
+.app-c-landing ::selection {
+  background-color: var(--btn-selected-bg);
+  color: var(--btn-selected-color);
 }
 
-.app-c-landing > main,
-.app-c-landing > footer {
-  position: relative;
-  z-index: 1;
+// Visually hidden until focused, then shown above the sticky nav.
+.app-c-landing-skip {
+  @include text-style(ui-md);
+  @include text-weight(medium);
+
+  position: absolute;
+  inset-block-start: rem(8);
+  inset-inline-start: rem(8);
+  z-index: 60;
+  padding: rem(12) rem(16);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+
+  &:not(:focus) {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
 }
+
+// Skip-link target: focused from the link, never tabbed to.
+.app-c-landing-main {
+  &:focus {
+    outline: none;
+  }
+}
+
+// Shared layout
 
 .app-c-landing-section {
   width: 100%;
-  max-width: rem(1200);
+  max-width: rem(1280);
   margin-inline: auto;
-  padding-inline: rem(32);
+  padding-inline: rem(20);
 
-  &.narrow {
-    max-width: rem(768);
+  @include breakpoint-up(sm) {
+    padding-inline: rem(32);
   }
 
-  @include breakpoint-down(sm) {
-    padding-inline: rem(20);
+  @include breakpoint-up(xl) {
+    padding-inline: rem(48);
   }
+}
+
+// 12 columns from lg. There is no blanket child rule: every child is placed by
+// its own class. Under emulated encapsulation a `> *` fallback gains two
+// attribute selectors and would outrank those placement rules.
+.app-c-landing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: rem(40);
+  align-items: start;
+
+  @include breakpoint-up(lg) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: rem(32);
+  }
+}
+
+.app-c-landing-band {
+  padding-block: rem(64);
+
+  @include breakpoint-up(lg) {
+    padding-block: rem(96);
+  }
+}
+
+// Full-bleed inverted band. Sits inside data-theme="dark", so these tokens are
+// the dark theme's in both page themes.
+.app-c-landing-band-dark {
+  border-block: 1px solid var(--border-light);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
 }
 
 .app-c-landing-head {
-  margin-block-end: rem(56);
-
-  &.center {
-    text-align: center;
-  }
+  display: flex;
+  flex-direction: column;
+  gap: rem(20);
 }
 
-.app-c-landing-eyebrow {
-  display: inline-block;
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--l-accent-text-strong);
-  padding-inline: rem(12);
-  padding-block: rem(6);
-  border-radius: rem(6);
-  background-color: rgb(var(--primary-500-rgb) / 10%);
-  border: 1px solid rgb(var(--primary-500-rgb) / 20%);
-  margin-block-end: rem(20);
-}
+.app-c-landing-title {
+  @include text-weight(bold);
 
-.app-c-landing-head-title {
-  font-size: clamp(var(--fs-5xl), 3.4vw, #{rem(46)});
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.028em;
+  font-size: var(--l-fs-title);
   line-height: var(--lh-tight);
-  color: var(--text-primary);
-  margin-block-end: rem(16);
+  letter-spacing: var(--ls-tighter);
   text-wrap: balance;
 }
 
-.app-c-landing-head-sub {
+.app-c-landing-lead {
+  max-width: 62ch;
   font-size: var(--fs-lg);
-  color: var(--text-secondary);
-  max-width: rem(608);
   line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  text-wrap: pretty;
 
-  .center & {
-    margin-inline: auto;
+  @include breakpoint-up(lg) {
+    font-size: var(--fs-xl);
   }
 }
 
-.app-c-landing-inline-code {
-  font-family: monospace;
-  font-size: 0.9em;
-  color: var(--l-accent-text);
+// Title left (7 columns), lead right, both on one baseline row from lg.
+.app-c-landing-head-split {
+  row-gap: rem(20);
+  align-items: end;
+  margin-block-end: rem(48);
+
+  @include breakpoint-up(lg) {
+    > .app-c-landing-title {
+      grid-column: 1 / span 7;
+    }
+
+    > .app-c-landing-lead {
+      grid-column: 8 / -1;
+    }
+  }
 }
 
-.app-c-landing-code-c {
-  color: var(--l-syntax-comment);
-  font-style: italic;
+// A display line set by hand (hero and closing titles); each line balances.
+.app-c-landing-line {
+  display: block;
+  text-wrap: balance;
 }
 
-.app-c-landing-code-v {
-  color: var(--l-syntax-var);
+.app-c-landing-link {
+  border-radius: var(--radius-xs);
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  @include has-hover {
+    &:hover {
+      color: var(--text-link-hover);
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
 }
 
-.app-c-landing-code-k {
-  color: var(--l-syntax-key);
+.app-c-landing-code-inline {
+  padding-inline: rem(4);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-primary);
 }
 
-.app-c-landing-code-s {
-  color: var(--l-syntax-string);
+// Material Symbols glyphs take the --icon-size of the button they sit in.
+.app-c-landing-icon {
+  font-size: var(--icon-size, var(--icon-lg));
 }
 
-.app-c-landing-code-n {
-  color: var(--l-syntax-number);
+// New-tab marker after external text links.
+.app-c-landing-ext {
+  margin-inline-start: rem(4);
+  font-size: var(--icon-md);
+  vertical-align: middle;
 }
 
-.app-c-landing-code-p {
-  color: var(--l-syntax-punct);
+.app-c-landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(12);
+
+  @include breakpoint-only(base) {
+    flex-direction: column;
+  }
 }
+
+// Press feedback for page chrome only (not the demo specimens, which show
+// default component styles). The component's transition list is restated so
+// its colour and focus transitions survive.
+.app-c-landing-press {
+  transition:
+    color var(--transition-1),
+    background-color var(--transition-1),
+    border-color var(--transition-1),
+    box-shadow var(--transition-1),
+    transform 160ms var(--l-ease-out);
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+}
+
+// Copy result: the label changes and the colour follows (button transition).
+.app-c-landing-copy {
+  &[data-copy='ok'] {
+    --btn-color: var(--status-success);
+  }
+
+  &[data-copy='fail'] {
+    --btn-color: var(--status-error);
+  }
+}
+
+// Nav: sticky inside the scroller, so content never needs a top offset.
 
 .app-c-landing-nav {
-  --landing-nav-bg: color-mix(in srgb, var(--bg-page) 80%, transparent);
-  --landing-nav-border: var(--l-border-subtle);
-
-  position: fixed;
+  position: sticky;
   inset-block-start: 0;
-  inset-inline: 0;
   z-index: 50;
-  background-color: var(--landing-nav-bg);
-  backdrop-filter: blur(rem(14));
-  border-block-end: 1px solid var(--landing-nav-border);
+  border-block-end: 1px solid var(--border-light);
+  background-color: var(--bg-page);
+
+  // Own snapshot during the demo wipe, so the canvas never paints over it.
+  view-transition-name: landing-nav;
 }
 
 .app-c-landing-nav-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: rem(16);
   height: rem(64);
-  max-width: rem(1200);
+  max-width: rem(1280);
   margin-inline: auto;
-  padding-inline: rem(32);
+  padding-inline: rem(20);
 
-  @include breakpoint-down(sm) {
-    padding-inline: rem(20);
+  @include breakpoint-up(sm) {
+    padding-inline: rem(32);
+  }
+
+  @include breakpoint-up(xl) {
+    padding-inline: rem(48);
   }
 }
 
-.app-c-landing-nav-start {
-  display: flex;
-  align-items: center;
-  gap: rem(40);
-}
+.app-c-landing-brand {
+  @include text-style(h-lg);
+  @include text-weight(bold);
 
-.app-c-landing-nav-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: rem(8);
-  font-weight: var(--fw-bold);
-  font-size: var(--fs-xl);
-  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
   color: var(--text-primary);
-  text-decoration: none;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
 }
 
-.app-c-landing-nav-mark {
-  width: rem(22);
-  height: rem(22);
-  border-radius: rem(6);
-  background: linear-gradient(135deg, var(--primary-400), var(--primary-600));
-  box-shadow: 0 rem(4) rem(14) rgb(var(--primary-500-rgb) / 35%);
-}
-
+// One list: inline from lg, a disclosure panel below lg.
 .app-c-landing-nav-links {
   display: none;
-  align-items: center;
-  gap: rem(28);
 
-  @include breakpoint-up(md) {
+  @include breakpoint-down(md) {
+    &.open {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      display: flex;
+      flex-direction: column;
+      gap: rem(4);
+      padding: rem(12) rem(20) rem(16);
+      border-block-end: 1px solid var(--border-light);
+      background-color: var(--bg-page);
+    }
+  }
+
+  @include breakpoint-up(lg) {
     display: flex;
+    align-items: center;
+    gap: rem(8);
+    margin-inline-start: rem(32);
   }
 }
 
+// 12px block padding keeps menu rows at least 44px tall.
 .app-c-landing-nav-link {
-  @include text-style(ui-sm);
+  @include text-style(ui-md);
+  @include text-weight(medium);
 
-  font-weight: var(--fw-medium);
+  display: block;
+  padding: rem(12) rem(16);
+  border-radius: var(--radius-md);
   color: var(--text-secondary);
-  text-decoration: none;
-  letter-spacing: -0.01em;
-  transition: color var(--transition-1);
 
-  &:hover {
-    color: var(--text-primary);
+  @include has-hover {
+    &:hover {
+      background-color: var(--bg-surface-subtle);
+      color: var(--text-primary);
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
+
+  @include breakpoint-up(lg) {
+    @include text-style(ui-sm);
+
+    padding: rem(8) rem(12);
   }
 }
 
@@ -224,1263 +371,984 @@
   display: flex;
   align-items: center;
   gap: rem(8);
+  margin-inline-start: auto;
 }
 
-.app-c-landing-nav-theme .material-symbols-outlined {
-  font-size: rem(18);
+// Pressed (dark page) stays neutral: a quiet fill instead of the selected
+// indigo, so the toggle never out-shouts primary actions. aria-pressed still
+// carries the state; forced-colors keeps the component's Highlight style.
+.app-c-landing-theme[aria-pressed='true'] {
+  --btn-bg: var(--btn-secondary-bg-hover);
+  --btn-bg-hover: var(--btn-secondary-bg-active);
+  --btn-bg-active: var(--btn-secondary-bg-active);
+  --btn-color: var(--btn-secondary-color);
+  --btn-border: var(--border-strong);
 }
 
+// Icon-only below sm; the aria-label carries the name.
 .app-c-landing-nav-github {
-  @include breakpoint-down(md) {
-    @include btn-icon-size(md);
+  @include breakpoint-only(base) {
+    @include btn-icon-size(lg);
   }
 }
 
 .app-c-landing-nav-github-label {
   display: none;
 
-  @include breakpoint-up(md) {
+  @include breakpoint-up(sm) {
     display: inline;
   }
 }
 
-.app-c-landing-nav-github-icon {
-  width: rem(16);
-  height: rem(16);
-  fill: currentcolor;
+.app-c-landing-github-icon {
   flex-shrink: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: currentcolor;
 }
 
-.app-c-landing-nav-mobile-toggle {
-  .material-symbols-outlined {
-    font-size: var(--icon-lg);
-  }
-
-  @include breakpoint-up(md) {
+.app-c-landing-nav-toggle {
+  @include breakpoint-up(lg) {
     display: none;
   }
 }
 
-.app-c-landing-nav-mobile {
-  display: none;
-  flex-direction: column;
-  gap: rem(4);
-  padding-inline: rem(20);
-  padding-block: rem(16);
-  border-block-start: 1px solid var(--landing-nav-border);
-
-  @include breakpoint-down(md) {
-    &.open {
-      display: flex;
-    }
-  }
-}
-
-.app-c-landing-nav-mobile-link {
-  @include text-style(ui-md);
-
-  font-weight: var(--fw-medium);
-  display: block;
-  padding-block: rem(12);
-  padding-inline: rem(16);
-  color: var(--text-secondary);
-  text-decoration: none;
-  border-radius: rem(8);
-  transition:
-    color var(--transition-1),
-    background-color var(--transition-1);
-
-  &:hover {
-    color: var(--text-primary);
-    background-color: var(--l-surface-2);
-  }
-}
-
-.app-c-landing-btn {
-  font-weight: var(--fw-medium);
-  white-space: nowrap;
-
-  &:not(:disabled):hover {
-    transform: translateY(rem(-1));
-  }
-}
-
-.app-c-landing-btn-icon {
-  font-size: rem(18);
-}
-
-.app-c-landing-btn-github {
-  width: rem(16);
-  height: rem(16);
-  fill: currentcolor;
-  flex-shrink: 0;
-}
+// Hero: headline across the grid, then copy (6) beside the figure (6).
 
 .app-c-landing-hero {
-  padding-block: rem(112) rem(80);
-  overflow: hidden;
+  padding-block: rem(40) rem(64);
 
-  @include breakpoint-down(md) {
-    padding-block: rem(96) rem(64);
-  }
-
-  @include breakpoint-down(sm) {
-    padding-block: rem(80) rem(48);
+  @include breakpoint-up(lg) {
+    padding-block: rem(48) rem(96);
   }
 }
 
-.app-c-landing-hero-inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: rem(48);
-  align-items: center;
-
-  > * {
-    min-width: 0;
-  }
-
-  @include breakpoint-up(lg) {
-    grid-template-columns: 1.05fr 1fr;
-    gap: rem(64);
-  }
+.app-c-landing-hero-grid {
+  row-gap: rem(32);
 }
 
 .app-c-landing-hero-title {
-  font-size: clamp(#{rem(44)}, 5.6vw, #{rem(76)});
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  font-weight: var(--fw-bold);
-  color: var(--text-primary);
-  margin-block-end: rem(24);
-  text-wrap: balance;
+  @include text-weight(bold);
+
+  font-size: var(--l-fs-display);
+  line-height: var(--lh-none);
+  letter-spacing: var(--ls-tighter);
+
+  @include breakpoint-up(lg) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
 }
 
-.app-c-landing-hero-gradient {
-  display: block;
-  background: linear-gradient(
-    120deg,
-    var(--primary-300),
-    var(--primary-500) 60%,
-    var(--primary-400)
-  );
-  background-clip: text;
-  color: transparent;
+.app-c-landing-hero-copy {
+  @include breakpoint-up(lg) {
+    grid-column: 1 / span 6;
+    grid-row: 2;
+  }
 }
 
 .app-c-landing-hero-desc {
+  max-width: 60ch;
+  margin-block-end: rem(32);
   font-size: var(--fs-xl);
-  color: var(--text-secondary);
-  max-width: rem(512);
-  margin-block-end: rem(36);
   line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
-.app-c-landing-hero-actions {
+.app-c-landing-hero-meta {
+  @include text-style(ui-sm);
+
+  margin-block-start: rem(24);
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+// The dark code panel. Columns 7-12 from lg, so code lines fit unwrapped at
+// 1280 and up.
+.app-c-landing-hero-figure {
+  min-width: 0;
+
+  @include breakpoint-up(lg) {
+    grid-column: 7 / -1;
+    grid-row: 2;
+  }
+}
+
+// Code window (always inside data-theme="dark")
+
+.app-c-landing-code {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-2xl);
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+// Inside a dark band the panel is recessed into the band instead.
+.app-c-landing-band-dark .app-c-landing-code {
+  background-color: var(--bg-page);
+}
+
+.app-c-landing-code-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: rem(12);
-
-  @include breakpoint-down(sm) {
-    flex-direction: column;
-    align-items: stretch;
-  }
-}
-
-.app-c-landing-hero-code-panel {
-  position: relative;
-}
-
-.app-c-landing-hero-glow {
-  position: absolute;
-  inset: rem(-16);
-  background-color: rgb(var(--primary-500-rgb) / 18%);
-  filter: blur(rem(90));
-  border-radius: rem(9999);
-  pointer-events: none;
-}
-
-.app-c-landing-code-window {
-  position: relative;
-  background-color: var(--neutral-950);
-  border: 1px solid var(--l-border-default);
-  border-radius: rem(16);
-  overflow: hidden;
-  box-shadow: 0 rem(30) rem(60) rem(-30) rgb(var(--common-black-rgb) / 60%);
-}
-
-.app-c-landing-code-window-bar {
-  display: flex;
   align-items: center;
-  gap: rem(14);
-  height: rem(38);
-  padding-inline: rem(14);
-  background-color: rgb(var(--common-white-rgb) / 2%);
-  border-block-end: 1px solid var(--l-border-subtle);
+  justify-content: space-between;
+  gap: rem(8);
+  padding-block: rem(8);
+  padding-inline: rem(12) rem(8);
+  border-block-end: 1px solid var(--border-light);
 }
 
-.app-c-landing-code-dots {
-  display: flex;
-  gap: rem(6);
-  flex-shrink: 0;
-}
+.app-c-landing-code-title {
+  @include text-style(ui-sm);
 
-.app-c-landing-code-dot {
-  width: rem(11);
-  height: rem(11);
-  border-radius: 50%;
-
-  &.red {
-    background-color: var(--danger-400);
-  }
-
-  &.amber {
-    background-color: var(--warning-400);
-  }
-
-  &.green {
-    background-color: var(--success-400);
-  }
+  color: var(--text-primary);
 }
 
 .app-c-landing-code-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: rem(4);
-  overflow-x: auto;
 }
 
 .app-c-landing-code-tab {
-  font-family: monospace;
-  font-size: var(--fs-xs);
-  color: var(--neutral-500);
-  background: none;
-  border: none;
-  white-space: nowrap;
-  padding-inline: rem(10);
-  padding-block: rem(5);
-  border-radius: rem(6);
-  cursor: pointer;
-  transition:
-    color var(--transition-1),
-    background-color var(--transition-1);
+  @include text-style(ui-sm);
 
-  &:hover:not(.active) {
-    color: var(--neutral-300);
+  padding: rem(8) rem(12);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+
+  @include has-hover {
+    &:hover {
+      color: var(--text-primary);
+    }
   }
 
-  &.active {
-    background-color: rgb(var(--common-white-rgb) / 8%);
-    color: var(--neutral-50);
+  &[aria-selected='true'] {
+    background-color: var(--bg-surface-subtle);
+    color: var(--text-primary);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
+
+  // The selected fill disappears in forced colours; every colour here is a
+  // system colour, so opting out of adjustment is safe.
+  @media (forced-colors: active) {
+    &[aria-selected='true'] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
   }
 }
 
-.app-c-landing-code-body {
-  padding: rem(20) rem(24) rem(24);
+.app-c-landing-code-panel {
+  padding: rem(16);
+  border-end-start-radius: var(--radius-2xl);
+  border-end-end-radius: var(--radius-2xl);
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
+
+  @include breakpoint-up(sm) {
+    padding: rem(20) rem(24);
+  }
+}
+
+// Hero code body: lines never wrap. The tabpanel is the scroll container; it
+// is already focusable (tabindex="0") and named by its tab (aria-labelledby).
+.app-c-landing-hero-code .app-c-landing-code-panel {
   overflow-x: auto;
+  padding: rem(16) rem(20);
+  border-radius: 0;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: thin;
 }
 
 .app-c-landing-code-pre {
   margin: 0;
-  font-family: monospace;
   font-size: var(--fs-sm);
-  line-height: 1.75;
-  color: var(--neutral-300);
-  tab-size: 2;
-}
-
-.app-c-landing-stats {
-  border-block: 1px solid var(--l-border-subtle);
-  background: linear-gradient(180deg, transparent, rgb(var(--primary-500-rgb) / 3%));
-}
-
-.app-c-landing-stats-inner {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-block: rem(48);
-
-  @include breakpoint-up(md) {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.app-c-landing-stats-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: rem(8);
-  text-align: center;
-  padding-inline: rem(16);
-  padding-block: rem(8);
-  border-inline-end: 1px solid var(--l-border-subtle);
-
-  &:last-child {
-    border-inline-end: none;
-  }
-
-  @include breakpoint-down(sm) {
-    &:nth-child(2) {
-      border-inline-end: none;
-    }
-
-    &:nth-child(1),
-    &:nth-child(2) {
-      padding-block-end: rem(32);
-      border-block-end: 1px solid var(--l-border-subtle);
-    }
-
-    &:nth-child(3),
-    &:nth-child(4) {
-      padding-block-start: rem(32);
-    }
-  }
-}
-
-.app-c-landing-stats-value {
-  font-size: rem(48);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-none);
-  letter-spacing: -0.04em;
-  background: linear-gradient(180deg, var(--text-primary), var(--text-secondary));
-  background-clip: text;
-  color: transparent;
-}
-
-.app-c-landing-stats-label {
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-}
-
-.app-c-landing-approach {
-  padding-block: rem(96);
-
-  @include breakpoint-down(md) {
-    padding-block: rem(64);
-  }
-}
-
-.app-c-landing-approach-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: rem(20);
-  align-items: stretch;
-
-  @include breakpoint-up(md) {
-    grid-template-columns: 1fr 1fr 1.25fr;
-  }
-}
-
-.app-c-landing-approach-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: rem(24);
-  padding: rem(28);
-  border-radius: rem(16);
-  background-color: var(--l-surface-1);
-  border: 1px solid var(--l-border-subtle);
-  transition:
-    border-color var(--transition-2),
-    transform var(--transition-2),
-    background-color var(--transition-2),
-    opacity var(--transition-2);
-
-  &:hover {
-    transform: translateY(rem(-2));
-    border-color: var(--l-border-default);
-  }
-
-  &.muted {
-    opacity: 0.78;
-
-    &:hover {
-      opacity: 1;
-    }
-  }
-
-  &.featured {
-    background: linear-gradient(180deg, var(--l-surface-2), var(--l-surface-1));
-    border-color: var(--l-border-accent);
-    box-shadow: 0 rem(24) rem(60) rem(-30) rgb(var(--primary-500-rgb) / 40%);
-  }
-
-  &.featured::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: rem(16);
-    padding: 1px;
-    background: linear-gradient(180deg, rgb(var(--primary-500-rgb) / 60%), transparent 60%);
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-}
-
-.app-c-landing-approach-label {
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-block-end: rem(12);
-
-  .featured & {
-    color: var(--l-accent-text-strong);
-  }
-}
-
-.app-c-landing-approach-name {
-  font-size: rem(22);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  margin-block-end: rem(10);
-}
-
-.app-c-landing-approach-desc {
-  font-size: var(--fs-md);
-  color: var(--text-secondary);
   line-height: var(--lh-relaxed);
-}
-
-.app-c-landing-approach-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: rem(8);
-}
-
-.app-c-landing-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: rem(6);
-  padding-inline: rem(10);
-  padding-block: rem(5);
-  border-radius: rem(6);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-medium);
-  background-color: var(--l-surface-2);
-  color: var(--text-secondary);
-  border: 1px solid var(--l-border-subtle);
-
-  .material-symbols-outlined {
-    font-size: rem(14);
-  }
-
-  &.negative {
-    color: var(--l-tag-negative);
-    background-color: rgb(var(--danger-500-rgb) / 7%);
-    border-color: rgb(var(--danger-500-rgb) / 22%);
-  }
-
-  &.warning {
-    color: var(--l-tag-warning);
-    background-color: rgb(var(--warning-500-rgb) / 7%);
-    border-color: rgb(var(--warning-500-rgb) / 22%);
-  }
-
-  &.positive {
-    color: var(--l-tag-positive);
-    background-color: rgb(var(--primary-500-rgb) / 10%);
-    border-color: rgb(var(--primary-500-rgb) / 22%);
-  }
-}
-
-.app-c-landing-frameworks {
-  padding-block: rem(64);
-  border-block: 1px solid var(--l-border-subtle);
-
-  @include breakpoint-down(md) {
-    padding-block: rem(48);
-  }
-}
-
-.app-c-landing-frameworks-inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  gap: rem(24);
-
-  @include breakpoint-up(lg) {
-    grid-template-columns: auto 1fr;
-    gap: rem(64);
-  }
-}
-
-.app-c-landing-frameworks-label {
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-
-  strong {
-    display: block;
-    font-size: var(--fs-lg);
-    font-weight: var(--fw-bold);
-    letter-spacing: -0.01em;
-    text-transform: none;
-    color: var(--text-primary);
-    margin-block-start: rem(8);
-  }
-}
-
-.app-c-landing-frameworks-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: rem(10);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.app-c-landing-frameworks-item {
-  display: inline-flex;
-  align-items: center;
-  padding-inline: rem(16);
-  padding-block: rem(10);
-  background-color: var(--l-surface-1);
-  border: 1px solid var(--l-border-subtle);
-  border-radius: rem(8);
-  font-size: var(--fs-md);
-  font-weight: var(--fw-medium);
-  color: var(--text-secondary);
-  transition:
-    color var(--transition-1),
-    border-color var(--transition-1),
-    background-color var(--transition-1),
-    transform var(--transition-1);
-
-  &:hover {
-    color: var(--text-primary);
-    border-color: var(--l-border-accent);
-    background-color: var(--l-surface-2);
-    transform: translateY(rem(-1));
-  }
-}
-
-.app-c-landing-principles {
-  padding-block: rem(96);
-
-  @include breakpoint-down(md) {
-    padding-block: rem(64);
-  }
-}
-
-.app-c-landing-principles-inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: rem(48);
-  align-items: start;
-
-  > * {
-    min-width: 0;
-  }
-
-  @include breakpoint-up(lg) {
-    grid-template-columns: 1fr 1.05fr;
-    gap: rem(80);
-  }
-}
-
-.app-c-landing-principles-content .app-c-landing-head {
-  margin-block-end: rem(40);
-}
-
-.app-c-landing-principles-list {
-  display: flex;
-  flex-direction: column;
-  gap: rem(8);
-}
-
-.app-c-landing-principle {
-  display: grid;
-  grid-template-columns: rem(44) 1fr;
-  gap: rem(20);
-  padding: rem(20);
-  border-radius: rem(12);
-  border: 1px solid transparent;
-  transition:
-    background-color var(--transition-1),
-    border-color var(--transition-1);
-
-  &:hover {
-    background-color: var(--l-surface-1);
-    border-color: var(--l-border-subtle);
-  }
-}
-
-.app-c-landing-principle-icon {
-  width: rem(44);
-  height: rem(44);
-  border-radius: rem(10);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgb(var(--primary-500-rgb) / 12%);
-  border: 1px solid rgb(var(--primary-500-rgb) / 22%);
-  color: var(--l-accent-text);
-
-  .material-symbols-outlined {
-    font-size: rem(22);
-  }
-}
-
-.app-c-landing-principle-title {
-  font-size: var(--fs-lg);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  margin-block-end: rem(6);
-}
-
-.app-c-landing-principle-desc {
-  font-size: var(--fs-md);
-  color: var(--text-secondary);
-  line-height: var(--lh-relaxed);
-}
-
-.app-c-landing-diagram {
-  background-color: var(--l-surface-1);
-  border: 1px solid var(--l-border-subtle);
-  border-radius: rem(20);
-  padding: rem(32);
-}
-
-.app-c-landing-diagram-title {
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-block-end: rem(20);
-}
-
-.app-c-landing-tier {
-  background-color: var(--l-surface-2);
-  border: 1px solid var(--l-border-default);
-  border-radius: rem(10);
-  padding: rem(14) rem(16);
-
-  &.featured {
-    border-color: var(--l-border-accent);
-    background: linear-gradient(180deg, rgb(var(--primary-500-rgb) / 10%), var(--l-surface-2));
-
-    .app-c-landing-tier-label {
-      color: var(--l-accent-text);
-    }
-  }
-}
-
-.app-c-landing-tier-label {
-  display: inline-block;
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-block-end: rem(8);
-}
-
-.app-c-landing-tier-code {
-  display: block;
-  font-family: monospace;
-  font-size: var(--fs-sm);
-  line-height: var(--lh-normal);
-  color: var(--text-secondary);
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-.app-c-landing-tier-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: rem(22);
+.app-c-landing-hero-code .app-c-landing-code-pre {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+// Syntax colours: semantic tokens, so they resolve per scope. Status tokens are
+// borrowed for strings and numbers because they meet 4.5:1 in both themes.
+.app-c-landing-code-c {
   color: var(--text-tertiary);
-
-  .material-symbols-outlined {
-    font-size: var(--icon-md);
-  }
 }
 
-.app-c-landing-diagram-footer {
-  margin-block-start: rem(24);
-  padding-block-start: rem(24);
-  border-block-start: 1px solid var(--l-border-subtle);
-}
-
-.app-c-landing-diagram-stat-value {
-  display: block;
-  font-size: var(--fs-3xl);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.02em;
+.app-c-landing-code-v {
   color: var(--text-primary);
-  margin-block-end: rem(2);
 }
 
-.app-c-landing-diagram-stat-label {
-  font-size: var(--fs-sm);
+.app-c-landing-code-k {
+  color: var(--text-link);
+}
+
+.app-c-landing-code-s {
+  color: var(--status-success);
+}
+
+.app-c-landing-code-n {
+  color: var(--status-warning);
+}
+
+.app-c-landing-code-p {
   color: var(--text-tertiary);
 }
 
-.app-c-landing-structure {
-  padding-block-end: rem(96);
-
-  @include breakpoint-down(md) {
-    padding-block-end: rem(64);
-  }
+// A token that an element or another tier refers to. The same underline marks
+// the hero card's labels, so code and element read as one pair.
+.app-c-landing-code-mark {
+  border-radius: var(--radius-xs);
+  text-decoration: underline;
+  text-decoration-color: var(--text-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
-.app-c-landing-structure-card {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--l-surface-1);
-  border: 1px solid var(--l-border-subtle);
-  border-radius: rem(20);
-  padding: rem(32);
+// Command box (always inside data-theme="dark")
 
-  @include breakpoint-up(md) {
-    padding: rem(48);
-  }
-
-  @include breakpoint-up(lg) {
-    padding: rem(64);
-  }
-}
-
-.app-c-landing-structure-card-glow {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-end: 0;
-  width: 50%;
-  height: 100%;
-  background-color: rgb(var(--primary-500-rgb) / 5%);
-  filter: blur(rem(120));
-  pointer-events: none;
-}
-
-.app-c-landing-structure-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: rem(40);
-  align-items: start;
-
-  > * {
-    min-width: 0;
-  }
-
-  @include breakpoint-up(lg) {
-    grid-template-columns: 1fr 1.1fr;
-    gap: rem(56);
-  }
-}
-
-.app-c-landing-structure-tree {
+.app-c-landing-cmd {
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
   gap: rem(8);
-}
-
-.app-c-landing-structure-row {
-  display: flex;
-  align-items: center;
-  gap: rem(12);
-  padding: rem(14) rem(16);
-  background-color: var(--l-surface-2);
-  border: 1px solid var(--l-border-subtle);
-  border-radius: rem(10);
-  transition:
-    background-color var(--transition-1),
-    border-color var(--transition-1);
-
-  &:hover {
-    border-color: rgb(var(--primary-500-rgb) / 30%);
-  }
-}
-
-.app-c-landing-structure-row-icon {
-  font-size: var(--icon-lg);
-  color: var(--l-accent-text-strong);
-  flex-shrink: 0;
-}
-
-.app-c-landing-structure-row-name {
-  font-family: monospace;
-  font-size: var(--fs-md);
-  font-weight: var(--fw-medium);
+  padding-block: rem(8);
+  padding-inline: rem(16) rem(8);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-surface);
   color: var(--text-primary);
 }
 
-.app-c-landing-structure-row-desc {
-  font-family: monospace;
-  font-size: var(--fs-xs);
-  color: var(--text-tertiary);
-  margin-inline-start: auto;
-  text-align: end;
-}
-
-.app-c-landing-ships {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: rem(12);
-  margin-block-start: rem(32);
-  padding-block-start: rem(24);
-  border-block-start: 1px solid var(--l-border-subtle);
-}
-
-.app-c-landing-ships-label {
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-inline-end: rem(4);
-
-  @include breakpoint-down(sm) {
-    width: 100%;
-    margin-inline-end: 0;
-  }
-}
-
-.app-c-landing-ships-chip {
-  font-family: monospace;
-  font-size: var(--fs-xs);
-  padding-inline: rem(10);
-  padding-block: rem(5);
-  background-color: var(--l-surface-2);
-  border: 1px solid var(--l-border-default);
-  border-radius: rem(6);
-  color: var(--text-secondary);
-}
-
-.app-c-landing-steps {
-  padding-block-end: rem(96);
-
-  @include breakpoint-down(md) {
-    padding-block-end: rem(64);
-  }
-}
-
-.app-c-landing-steps-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: rem(20);
-
-  @include breakpoint-up(md) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.app-c-landing-step {
-  display: flex;
-  flex-direction: column;
-  padding: rem(32);
-  background-color: var(--l-surface-1);
-  border: 1px solid var(--l-border-subtle);
-  border-radius: rem(16);
-  transition:
-    transform var(--transition-2),
-    border-color var(--transition-2),
-    background-color var(--transition-2);
-
-  &:hover {
-    transform: translateY(rem(-3));
-    border-color: var(--l-border-accent);
-    background-color: var(--l-surface-2);
-  }
-}
-
-.app-c-landing-step-num {
-  font-size: rem(68);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-none);
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgb(var(--primary-500-rgb) / 45%);
-  margin-block-end: rem(24);
-}
-
-.app-c-landing-step-title {
-  font-size: var(--fs-xl);
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  margin-block-end: rem(8);
-}
-
-.app-c-landing-step-desc {
-  font-size: var(--fs-md);
-  color: var(--text-secondary);
-  line-height: var(--lh-relaxed);
-  margin-block-end: rem(20);
+// The command wraps at spaces only; the URL, too long for narrow screens,
+// scrolls sideways instead of breaking mid-word.
+.app-c-landing-cmd-scroll {
   flex: 1;
-}
-
-.app-c-landing-step-cmd {
-  display: flex;
-  align-items: center;
-  gap: rem(8);
-  padding: rem(10) rem(14);
-  background-color: var(--neutral-950);
-  border: 1px solid var(--l-border-subtle);
-  border-radius: rem(8);
-  font-family: monospace;
-  font-size: var(--fs-xs);
-  color: var(--neutral-300);
+  min-width: 0;
   overflow-x: auto;
+  border-radius: var(--radius-sm);
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: thin;
 
-  &::before {
-    content: '$';
-    color: var(--l-accent-text-strong);
-    font-weight: var(--fw-bold);
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
   }
 }
 
-.app-c-landing-demo {
-  padding-block-end: rem(96);
+// A 24px line box aligns the first line with the sm copy button. Where
+// supported, wrapped lines hang under the command, after the "$ " prompt.
+.app-c-landing-cmd-code {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: rem(24);
+  white-space: pre-wrap;
+  overflow-wrap: normal;
 
-  @include breakpoint-down(md) {
-    padding-block-end: rem(64);
+  @supports (text-indent: 1ch each-line) {
+    padding-inline-start: 2ch;
+    text-indent: -2ch each-line;
   }
 }
 
-.app-c-landing-demo-wrap {
+.app-c-landing-nowrap {
+  white-space: nowrap;
+}
+
+// Shell prompt: generated content, so it is never copied.
+.app-c-landing-cmd-line::before {
+  content: '$ ';
+  color: var(--text-tertiary);
+}
+
+// Live demo (inside the dark band)
+
+.app-c-landing-demo-frame {
   overflow: hidden;
-  background-color: var(--l-surface-1);
-  border: 1px solid var(--l-border-subtle);
-  border-radius: rem(20);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-2xl);
 }
 
-.app-c-landing-demo-toolbar {
+.app-c-landing-demo-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: rem(12);
-  padding: rem(14) rem(20);
-  background-color: var(--l-surface-2);
-  border-block-end: 1px solid var(--l-border-subtle);
+  gap: rem(12) rem(16);
+  padding: rem(12) rem(16);
+  border-block-end: 1px solid var(--border-medium);
+  background-color: var(--bg-surface-subtle);
 
-  @include breakpoint-down(sm) {
-    padding: rem(10) rem(14);
+  @include breakpoint-up(sm) {
+    padding-inline: rem(24);
   }
 }
 
-.app-c-landing-demo-toolbar-start {
-  display: flex;
-  align-items: center;
-  gap: rem(14);
+.app-c-landing-demo-title {
+  @include text-style(ui-md);
+  @include text-weight(medium);
+
+  color: var(--text-primary);
 }
 
-.app-c-landing-demo-path {
-  font-family: monospace;
-  font-size: var(--fs-xs);
-  padding-inline: rem(8);
-  padding-block: rem(4);
-  border-radius: rem(5);
-  background-color: var(--l-surface-1);
-  color: var(--text-tertiary);
-
-  @include breakpoint-down(sm) {
-    display: none;
-  }
-}
-
-.app-c-landing-demo-toolbar-end {
-  display: flex;
-  gap: rem(6);
-}
-
-.app-c-landing-demo-theme-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: rem(6);
-  padding-inline: rem(10);
-  padding-block: rem(6);
-  font-size: var(--fs-xs);
-  border-radius: rem(6);
-  color: var(--text-tertiary);
-  background: none;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition:
-    color var(--transition-1),
-    background-color var(--transition-1),
-    border-color var(--transition-1);
-
-  .material-symbols-outlined {
-    font-size: rem(14);
-  }
-
-  &:hover:not(.active) {
-    color: var(--text-secondary);
-  }
-
-  &.active {
-    background-color: var(--l-surface-1);
-    color: var(--text-primary);
-    border-color: var(--l-border-default);
-  }
-}
-
+// Carries [attr.data-theme]: background and colour are set here so the
+// re-resolved tokens are visible. Its own view-transition-name lets the theme
+// switch wipe this canvas alone (landing.ts, wipeDemoCanvas).
 .app-c-landing-demo-canvas {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: rem(48);
-  padding: rem(48) rem(32);
+  grid-template-columns: minmax(0, 1fr);
+  gap: rem(40);
+  padding: rem(32) rem(20);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  view-transition-name: landing-demo-canvas;
+
+  @include breakpoint-up(sm) {
+    padding: rem(40);
+  }
 
   @include breakpoint-up(lg) {
-    grid-template-columns: 1fr 1fr;
-    padding-inline: rem(64);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(48) rem(80);
+    padding: rem(56) rem(64);
   }
 }
 
 .app-c-landing-demo-col {
   display: flex;
   flex-direction: column;
-  gap: rem(12);
+  gap: rem(40);
 }
 
-.app-c-landing-demo-label {
-  font-size: var(--fs-2xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-block-start: rem(20);
+.app-c-landing-demo-group {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+}
 
-  &:first-child {
-    margin-block-start: 0;
-  }
+// Specimen header: a rule, the name, and the base class set as code.
+.app-c-landing-demo-label {
+  @include text-style(ui-sm);
+  @include text-weight(medium);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: rem(4) rem(12);
+  padding-block-start: rem(12);
+  border-block-start: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+.app-c-landing-demo-class {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-normal);
+  color: var(--text-tertiary);
 }
 
 .app-c-landing-demo-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: rem(12);
+  gap: rem(12) rem(16);
 }
 
 .app-c-landing-demo-field {
   display: flex;
   flex-direction: column;
-  gap: rem(6);
+  gap: rem(4);
 }
 
-.app-c-landing-demo-field-label {
-  font-size: var(--fs-xs);
-  color: var(--text-secondary);
+.app-c-landing-demo-fieldset {
+  min-width: 0;
 }
 
-.app-c-landing-cta {
-  position: relative;
-  text-align: center;
-  padding-block: rem(64) rem(96);
+.app-c-landing-demo-legend {
+  margin-block-end: rem(8);
+}
 
-  @include breakpoint-down(md) {
-    padding-block: rem(48) rem(64);
+.app-c-landing-demo-more {
+  margin-block-start: rem(24);
+}
+
+// Why StyleBase: head and reasons (7 columns) beside the sticky cascade figure
+// (5). Below lg the figure comes first, so the first reason sits right under
+// the diagram it points to.
+
+.app-c-landing-why-grid {
+  row-gap: rem(48);
+}
+
+.app-c-landing-why-head {
+  @include breakpoint-up(lg) {
+    grid-column: 1 / span 7;
+    grid-row: 1;
   }
 }
 
-.app-c-landing-cta-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    60% 100% at 50% 50%,
-    rgb(var(--primary-500-rgb) / 16%),
-    transparent 60%
-  );
+.app-c-landing-why-list {
+  display: flex;
+  flex-direction: column;
+
+  @include breakpoint-up(lg) {
+    grid-column: 1 / span 7;
+    grid-row: 2;
+  }
 }
 
-.app-c-landing-cta-heading {
-  font-size: clamp(var(--fs-5xl), 3.6vw, #{rem(48)});
-  font-weight: var(--fw-bold);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  color: var(--text-primary);
-  margin-block-end: rem(16);
+// One reason: the claim (a bold run-in name, then one sentence) and its proof,
+// side by side from sm. Rules between rows, no boxes.
+.app-c-landing-why-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: rem(20) rem(32);
+  align-items: center;
+  padding-block: rem(28);
+  border-block-start: 1px solid var(--border-medium);
+
+  &:last-child {
+    border-block-end: 1px solid var(--border-medium);
+  }
+
+  @include breakpoint-up(sm) {
+    grid-template-columns: minmax(0, 1fr) rem(240);
+  }
+
+  @include breakpoint-up(xl) {
+    grid-template-columns: minmax(0, 1fr) rem(304);
+  }
 }
 
-.app-c-landing-cta-emphasis {
-  font-style: italic;
-  font-family: Georgia, 'Times New Roman', serif;
-  color: var(--l-accent-text);
+// The first reason's proof is the diagram beside the list (from lg), so it has
+// no proof cell: its claim takes the whole row.
+.app-c-landing-why-item-tiers {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.app-c-landing-cta-desc {
+.app-c-landing-why-copy {
   font-size: var(--fs-lg);
-  color: var(--text-secondary);
-  max-width: rem(512);
-  margin-inline: auto;
-  margin-block-end: rem(32);
   line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+
+  @include breakpoint-up(sm) {
+    font-size: var(--fs-xl);
+  }
+}
+
+// Run-in heading: a real h3 for navigation, set inline with its sentence.
+.app-c-landing-why-name {
+  @include text-weight(bold);
+
+  display: inline;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--text-primary);
+}
+
+.app-c-landing-why-text {
+  display: inline;
+}
+
+.app-c-landing-why-proof {
+  min-width: 0;
+}
+
+// Proof 2: the @layer order as a staircase. The DOM lists reset first;
+// column-reverse puts it at the bottom, so the last layer, which wins, sits on top.
+.app-c-landing-layers {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: rem(4);
+}
+
+.app-c-landing-layer {
+  width: fit-content;
+  min-width: rem(112);
+  padding: rem(4) rem(12);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+  color: var(--text-tertiary);
+}
+
+.app-c-landing-layer-base {
+  margin-inline-start: rem(16);
+}
+
+.app-c-landing-layer-plugins {
+  margin-inline-start: rem(32);
+}
+
+.app-c-landing-layer-components {
+  margin-inline-start: rem(48);
+}
+
+.app-c-landing-layer-utilities {
+  margin-inline-start: rem(64);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+// Proof 3: the same markup under data-theme="light" and data-theme="dark".
+.app-c-landing-twins {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+}
+
+.app-c-landing-twins-attr {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+  color: var(--text-tertiary);
+}
+
+.app-c-landing-twins-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+}
+
+.app-c-landing-twin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(8);
+  padding: rem(12);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.app-c-landing-twin-value {
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+  color: var(--text-tertiary);
+}
+
+// Proof 4: the license grant, quoted from LICENSE. Prose stays in the body face.
+.app-c-landing-license {
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+}
+
+.app-c-landing-license-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(8);
+  padding: rem(8) rem(12);
+  border-block-end: 1px solid var(--border-light);
+}
+
+.app-c-landing-license-file {
+  font-size: var(--fs-xs);
+  color: var(--text-primary);
+}
+
+.app-c-landing-license-text {
+  display: flex;
+  flex-direction: column;
+  gap: rem(4);
+  padding: rem(12);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+
+.app-c-landing-license-title {
+  @include text-weight(medium);
+
+  color: var(--text-primary);
+}
+
+// Proof 5: the Claude Code adapter, verbatim. pre-wrap, so a line too long
+// for the column (lg, or phones) wraps instead of needing a scroll region.
+.app-c-landing-rulefile {
+  border-radius: var(--radius-lg);
+}
+
+.app-c-landing-rulefile-code {
+  margin: 0;
+  padding: rem(12);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-relaxed);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// Cascade figure, dark-scoped. Sticky within its grid area (both rows) from lg.
+.app-c-landing-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: rem(24);
+  padding: rem(24);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-2xl);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+
+  @include breakpoint-up(sm) {
+    padding: rem(32);
+  }
+
+  @include breakpoint-up(lg) {
+    position: sticky;
+    inset-block-start: rem(96);
+    grid-column: 8 / -1;
+    grid-row: 1 / span 2;
+    padding: rem(24);
+  }
+}
+
+.app-c-landing-diagram-title {
+  @include text-style(h-xl);
+  @include text-weight(bold);
+
+  text-wrap: balance;
+}
+
+// Lines never wrap. If one is wider than the figure (phones under 360px,
+// worst-case mono width), the tiers scroll instead of clipping. Focusable and
+// named by the diagram title; focusing it also lights the path.
+.app-c-landing-tiers-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
+}
+
+.app-c-landing-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: rem(12);
+}
+
+.app-c-landing-tier {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+}
+
+.app-c-landing-tier-arrow {
+  --icon-size: var(--icon-md);
+
+  color: var(--text-tertiary);
+}
+
+.app-c-landing-tier-label {
+  @include text-style(ui-sm);
+  @include text-weight(medium);
+
+  color: var(--text-secondary);
+}
+
+.app-c-landing-tier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(8);
+}
+
+// Real CSS formatting in a <pre>: prettier keeps its whitespace and lines never
+// wrap. 12px on phones, 13px from sm to match the other code panels.
+.app-c-landing-tier-code {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-relaxed);
+  color: var(--text-secondary);
+
+  @include breakpoint-up(sm) {
+    font-size: var(--fs-sm);
+  }
+}
+
+// The editable base value: an sm text field sized to a hex value, set in
+// the code face so it reads as part of the line.
+.app-c-landing-tier-input {
+  display: inline-block;
+  width: 12ch;
+  padding-inline: rem(8);
+  font-family: var(--font-mono);
+  vertical-align: baseline;
+}
+
+// Something the trace lights up: a code token, an arrow, the result pane.
+.app-c-landing-trace {
+  transition-property: background-color, color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+// Rendered result, light-scoped like the hero card: the semantic tier quotes
+// the light mapping. The edited --primary-700 is set inline on this element,
+// where data-theme re-declares the semantic tokens, so they resolve against it.
+.app-c-landing-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: rem(12) rem(16);
+  padding: rem(16);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.app-c-landing-diagram-note {
+  padding-block-start: rem(24);
+  border-block-start: 1px solid var(--border-light);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+// Motion. Interaction only: nothing animates on load or on scroll. Under
+// reduced motion the reset layer makes every duration near zero; the delays
+// below are motion-only too, so the states still change, instantly.
+
+// Trace: hover or focus in the diagram, or hover on the first reason, lights
+// the path from the base token down to the result. Tiers step in with
+// shrinking gaps; leaving clears every tier at once (transitions retarget, so
+// it can be interrupted at any point).
+@media (prefers-reduced-motion: no-preference) {
+  .app-c-landing-tier-semantic {
+    --l-delay: 100ms;
+  }
+
+  .app-c-landing-tier-component {
+    --l-delay: 180ms;
+  }
+
+  .app-c-landing-tier-result {
+    --l-delay: 240ms;
+  }
+}
+
+@mixin landing-trace-lit {
+  .app-c-landing-trace {
+    transition-duration: 200ms;
+    transition-timing-function: var(--l-ease-out);
+    transition-delay: var(--l-delay, 0ms);
+  }
+
+  .app-c-landing-trace-code {
+    background-color: var(--btn-selected-bg);
+    color: var(--btn-selected-color);
+  }
+
+  .app-c-landing-tier-arrow {
+    color: var(--text-link);
+  }
+
+  // Resolves in the result's light scope, so it shows the edited colour.
+  .app-c-landing-result {
+    border-color: var(--btn-primary-bg);
+  }
+}
+
+.app-c-landing-diagram-lit,
+.app-c-landing-diagram:focus-within {
+  @include landing-trace-lit;
+}
+
+@include has-hover {
+  .app-c-landing-diagram:hover {
+    @include landing-trace-lit;
+  }
+}
+
+// CTA: the page's one solid accent field. data-theme="light" fixes its tokens
+// in both page themes; text is the white that primary fills are paired with.
+// The clone command is its object: a dark slab, then the actions.
+
+.app-c-landing-cta {
+  padding-block: rem(64);
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-color);
+
+  @include breakpoint-up(lg) {
+    padding-block: rem(112);
+  }
+}
+
+.app-c-landing-cta-grid {
+  row-gap: rem(32);
+}
+
+.app-c-landing-cta-title {
+  @include text-weight(bold);
+
+  font-size: var(--l-fs-display);
+  line-height: var(--lh-none);
+  letter-spacing: var(--ls-tighter);
+
+  @include breakpoint-up(lg) {
+    grid-column: 1 / span 10;
+    grid-row: 1;
+  }
+}
+
+.app-c-landing-cta-cmd {
+  padding-block: rem(12);
+  padding-inline: rem(20) rem(12);
+
+  @include breakpoint-up(lg) {
+    grid-column: 1 / span 8;
+    grid-row: 2;
+  }
+}
+
+// 14px fits the whole command unwrapped in 8 columns at 1024; 16px from xl.
+.app-c-landing-cta-cmd .app-c-landing-cmd-code {
+  font-size: var(--fs-md);
+
+  @include breakpoint-up(xl) {
+    font-size: var(--fs-lg);
+  }
 }
 
 .app-c-landing-cta-actions {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: rem(12);
-
-  @include breakpoint-down(sm) {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+  @include breakpoint-up(lg) {
+    grid-column: 1 / -1;
+    grid-row: 3;
   }
 }
 
+// On the indigo field the white (secondary) button leads; the focus ring is
+// white so it stands clear of the fill.
+.app-c-landing-cta-actions > .app-c-btn {
+  --btn-focus-ring: var(--btn-primary-color);
+}
+
+// White-outline button for the indigo field, through the documented --btn-*
+// override points.
+.app-c-landing-btn-inverse {
+  --btn-bg: var(--btn-tertiary-bg);
+  --btn-bg-hover: var(--btn-primary-bg-hover);
+  --btn-bg-active: var(--btn-primary-bg-active);
+  --btn-color: var(--btn-primary-color);
+  --btn-border: var(--btn-primary-color);
+}
+
+// Footer: quiet.
+
 .app-c-landing-footer {
-  border-block-start: 1px solid var(--l-border-subtle);
-  padding-block: rem(64) rem(40);
+  padding-block: rem(48) rem(32);
 }
 
 .app-c-landing-footer-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: rem(40);
-  margin-block-end: rem(48);
+  grid-template-columns: minmax(0, 1fr);
+  gap: rem(32);
 
   @include breakpoint-up(sm) {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @include breakpoint-up(lg) {
-    grid-template-columns: 1.4fr repeat(3, 1fr);
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
     gap: rem(48);
   }
 }
 
-.app-c-landing-footer-brand {
-  max-width: rem(288);
-}
-
 .app-c-landing-footer-tagline {
-  margin-block-start: rem(14);
+  max-width: rem(320);
+  margin-block-start: rem(12);
   font-size: var(--fs-md);
+  line-height: var(--lh-body);
   color: var(--text-tertiary);
-  line-height: var(--lh-relaxed);
+  text-wrap: pretty;
 }
 
 .app-c-landing-footer-heading {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-block-end: rem(16);
+  @include text-style(ui-sm);
+  @include text-weight(medium);
+
+  margin-block-end: rem(12);
+  color: var(--text-primary);
 }
 
 .app-c-landing-footer-list {
   display: flex;
   flex-direction: column;
-  gap: rem(10);
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  gap: rem(4);
 }
 
+// 4px block padding keeps each link at least 24px tall.
 .app-c-landing-footer-link {
-  font-size: var(--fs-md);
-  color: var(--text-secondary);
-  text-decoration: none;
-  transition: color var(--transition-1);
+  @include text-style(ui-md);
 
-  &:hover {
-    color: var(--text-primary);
+  display: inline-block;
+  padding-block: rem(4);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+
+  @include has-hover {
+    &:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
   }
 }
 
 .app-c-landing-footer-meta {
+  @include text-style(ui-sm);
+
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: rem(16);
-  padding-block-start: rem(32);
-  border-block-start: 1px solid var(--l-border-subtle);
-  font-size: var(--fs-sm);
+  gap: rem(8) rem(16);
+  margin-block-start: rem(40);
+  padding-block-start: rem(24);
+  border-block-start: 1px solid var(--border-light);
   color: var(--text-tertiary);
-
-  @include breakpoint-down(sm) {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-.app-c-landing-footer-meta-start {
-  display: flex;
-  align-items: center;
-  gap: rem(16);
-}
-
-@mixin landing-light {
-  .app-c-landing {
-    --l-border-subtle: var(--neutral-200);
-    --l-border-default: var(--neutral-200);
-    --l-border-strong: var(--neutral-300);
-    --l-accent-text: var(--primary-700);
-    --l-accent-text-strong: var(--primary-600);
-    --l-syntax-comment: var(--neutral-500);
-    --l-syntax-var: var(--neutral-900);
-    --l-syntax-key: var(--primary-700);
-    --l-syntax-string: var(--success-700);
-    --l-syntax-number: var(--warning-700);
-    --l-syntax-punct: var(--neutral-600);
-    --l-tag-positive: var(--primary-700);
-    --l-tag-negative: var(--danger-700);
-    --l-tag-warning: var(--warning-700);
-  }
-
-  .app-c-landing-code-window,
-  .app-c-landing-step-cmd {
-    --l-syntax-comment: var(--neutral-500);
-    --l-syntax-var: var(--neutral-300);
-    --l-syntax-key: var(--primary-300);
-    --l-syntax-string: var(--success-400);
-    --l-syntax-number: var(--warning-400);
-    --l-syntax-punct: var(--neutral-500);
-    --l-accent-text-strong: var(--primary-400);
-
-    border-color: var(--neutral-800);
-  }
-
-  .app-c-landing-stats-value {
-    background: linear-gradient(180deg, var(--neutral-900), var(--neutral-500));
-    background-clip: text;
-    color: transparent;
-  }
-
-  .app-c-landing-approach-card.featured {
-    background: linear-gradient(180deg, rgb(var(--primary-500-rgb) / 6%), var(--bg-surface));
-  }
-
-  .app-c-landing-tier.featured {
-    background: linear-gradient(180deg, rgb(var(--primary-500-rgb) / 8%), var(--bg-surface-subtle));
-  }
-
-  .app-c-landing-hero-glow {
-    background-color: rgb(var(--primary-500-rgb) / 6%);
-  }
-
-  .app-c-landing-glow {
-    background:
-      radial-gradient(60% 60% at 25% 0%, rgb(var(--primary-500-rgb) / 8%), transparent 70%),
-      radial-gradient(50% 50% at 80% 10%, rgb(var(--primary-500-rgb) / 5%), transparent 70%);
-  }
-}
-
-:host-context([data-theme='light']) {
-  @include landing-light;
-}
-
-@media (prefers-color-scheme: light) {
-  :host-context(:root:not([data-theme])) {
-    @include landing-light;
-  }
+  font-variant-numeric: tabular-nums;
 }
