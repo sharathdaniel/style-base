@@ -14,19 +14,15 @@
 // The page scrolls in this element, not in <main>: the sticky index, the
 // anchors' scroll-margin and the scroll-spy observer all use it.
 .app-c-page-scroll {
-  padding: rem(24) rem(16) rem(64);
+  scrollbar-gutter: stable;
+  padding-block: rem(24) rem(64);
 
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
   }
 
-  @include breakpoint-up(md) {
-    padding-inline: rem(32);
-  }
-
   @include breakpoint-up(xl) {
     padding-block-start: rem(40);
-    padding-inline: rem(40);
   }
 }
 
@@ -35,10 +31,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: rem(32);
-  max-width: rem(1200);
+  width: 100%;
+  max-width: rem(1280);
   margin-inline: auto;
+  padding-inline: rem(20);
+
+  @include breakpoint-up(sm) {
+    padding-inline: rem(32);
+  }
 
   @include breakpoint-up(xl) {
+    padding-inline: rem(48);
     grid-template-columns: minmax(0, 1fr) rem(200);
     align-items: start;
     column-gap: rem(48);

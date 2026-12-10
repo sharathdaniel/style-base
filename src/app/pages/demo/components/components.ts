@@ -183,6 +183,8 @@ interface CopyState {
 
 const COPY_RESET_MS = 2000;
 const ANNOUNCE_DELAY_MS = 100;
+/** Reading line for scroll-spy, below the top of the scroller (just under the 24px anchor margin). */
+const SPY_LINE_PX = 48;
 
 @Component({
   selector: 'app-components',
@@ -209,10 +211,8 @@ export class Components {
 
   private readonly route = inject(ActivatedRoute);
   private readonly scroller = viewChild.required<ElementRef<HTMLElement>>('scroller');
-  private readonly endMarker = viewChild.required<ElementRef<HTMLElement>>('endMarker');
 
-  private spyObserver: IntersectionObserver | null = null;
-  private endObserver: IntersectionObserver | null = null;
+  private stopSpy: (() => void) | null = null;
   private copyResetTimer: ReturnType<typeof setTimeout> | undefined;
   private announceTimer: ReturnType<typeof setTimeout> | undefined;
   private destroyed = false;
@@ -220,8 +220,7 @@ export class Components {
   constructor() {
     inject(DestroyRef).onDestroy(() => {
       this.destroyed = true;
-      this.spyObserver?.disconnect();
-      this.endObserver?.disconnect();
+      this.stopSpy?.();
       clearTimeout(this.copyResetTimer);
       clearTimeout(this.announceTimer);
     });
@@ -321,64 +320,49 @@ export class Components {
 
   /**
    * Scroll-spy. Indexed sections carry data-spy and are in document order,
-   * with each group before its components. The current one is the last
-   * section crossing a band over the top 35% of the scroller. At the bottom
-   * of the page the last section wins, even when its top cannot reach the band.
+   * with each group before its components. The current one is the last section
+   * whose top is at or above a reading line near the top of the scroller, so
+   * a group heading at the top wins over the first section below it. Above
+   * the first section the first one stays current; at the bottom of the page
+   * the last one wins, even when its top cannot reach the line.
    */
   private observeSections(): void {
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
     const root = this.scroller().nativeElement;
     const sections = Array.from(root.querySelectorAll<HTMLElement>('[data-spy]'));
     if (sections.length === 0) {
       return;
     }
-    const visible = new Set<Element>();
-    let atEnd = false;
+    let frame = 0;
 
     const update = (): void => {
-      if (atEnd) {
-        this.activeId.set(sections[sections.length - 1].id);
-        return;
-      }
-      for (let i = sections.length - 1; i >= 0; i--) {
-        if (visible.has(sections[i])) {
-          this.activeId.set(sections[i].id);
-          return;
+      frame = 0;
+      let current = sections[0];
+      if (root.scrollTop + root.clientHeight >= root.scrollHeight - 2) {
+        current = sections[sections.length - 1];
+      } else {
+        const line = root.getBoundingClientRect().top + SPY_LINE_PX;
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top > line) {
+            break;
+          }
+          current = section;
         }
       }
-      // Nothing in the band: above the first section clear the marker;
-      // otherwise keep the last value.
-      if (sections[0].getBoundingClientRect().top > root.getBoundingClientRect().top) {
-        this.activeId.set(null);
+      this.activeId.set(current.id);
+    };
+    const schedule = (): void => {
+      if (frame === 0) {
+        frame = requestAnimationFrame(update);
       }
     };
 
-    this.spyObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visible.add(entry.target);
-          } else {
-            visible.delete(entry.target);
-          }
-        }
-        update();
-      },
-      { root, rootMargin: '0px 0px -65% 0px' },
-    );
-    for (const section of sections) {
-      this.spyObserver.observe(section);
-    }
-
-    this.endObserver = new IntersectionObserver(
-      (entries) => {
-        atEnd = entries[entries.length - 1].isIntersecting;
-        update();
-      },
-      { root },
-    );
-    this.endObserver.observe(this.endMarker().nativeElement);
+    root.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    this.stopSpy = () => {
+      cancelAnimationFrame(frame);
+      root.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+    update();
   }
 }

@@ -1,156 +1,960 @@
-<div class="app-c-page-scroll u-scrollbar">
-  <h1 class="u-mb-4">Flex & Grid Layouts</h1>
+<div #scroller class="app-c-page-scroll u-scrollbar u-relative">
+  <p class="u-sr-only" aria-live="polite">{{ liveMessage() }}</p>
 
-  <!-- ======================================================================= -->
-  <!-- FLEXBOX LAYOUT -->
-  <!-- ======================================================================= -->
-
-  <section class="u-mb-5">
-    <h2 class="u-mb-3">1. Flexbox Layout (Recommended)</h2>
-    <p class="u-mb-3">
-      Use <strong>Flex Layout</strong> (<code>.u-flex-row</code>) for simpler components, card rows,
-      and standard uniform layouts.
-    </p>
-
-    <!-- Basic -->
-    <h3 class="u-mb-3">Standard Columns</h3>
-    <div class="u-flex-row u-mb-4">
-      <div class="u-col-span-4 app-c-demo-box">Col 4</div>
-      <div class="u-col-span-4 app-c-demo-box alt">Col 4</div>
-      <div class="u-col-span-4 app-c-demo-box">Col 4</div>
+  <div class="app-c-demo-page">
+    <div class="app-c-demo-intro">
+      <h1 id="top" class="app-c-page-title app-c-demo-top" tabindex="-1">Layout grid</h1>
+      <p class="app-c-demo-lead">
+        Two 12-column, mobile-first layout systems. Flex rows cover most layouts; CSS grid is for
+        layouts that need control over rows and columns together.
+      </p>
+      <p class="app-c-demo-lead">
+        Each card shows a live layout, then the classes it uses and notes, then its markup in a dark
+        strip you can copy. The markup lists utility classes only: the shaded boxes are page
+        styling, labelled with the classes they demonstrate. The rules behind these classes are in
+        <a
+          class="app-c-demo-link"
+          href="https://github.com/sharathdaniel/style-base/blob/main/src/scss/STYLEBASE.md"
+          >STYLEBASE.md</a
+        >.
+      </p>
     </div>
 
-    <div class="u-flex-row u-mb-4">
-      <div class="u-col-span-4 app-c-demo-box">
-        <div class="u-flex-row u-gap-0">
-          <div class="u-col-span-6 app-c-demo-box">1</div>
-          <div class="u-col-span-6 app-c-demo-box alt">2</div>
+    <nav class="app-c-demo-index" aria-labelledby="demo-index-title">
+      <h2 id="demo-index-title" class="app-c-demo-index-title">On this page</h2>
+      <ul class="app-c-demo-index-list" role="list">
+        <li>
+          <a
+            class="app-c-demo-index-link app-c-demo-index-group-link"
+            routerLink="."
+            fragment="flex-rows"
+            [attr.aria-current]="ariaCurrent('flex-rows')"
+            (click)="jumpTo($event, 'flex-rows')"
+            >Flexbox rows</a
+          >
+          <ul class="app-c-demo-index-sublist" role="list">
+            <li>
+              <a
+                class="app-c-demo-index-link"
+                routerLink="."
+                fragment="standard-columns"
+                [attr.aria-current]="ariaCurrent('standard-columns')"
+                (click)="jumpTo($event, 'standard-columns')"
+                >Standard columns</a
+              >
+            </li>
+            <li>
+              <a
+                class="app-c-demo-index-link"
+                routerLink="."
+                fragment="responsive-wrap"
+                [attr.aria-current]="ariaCurrent('responsive-wrap')"
+                (click)="jumpTo($event, 'responsive-wrap')"
+                >Responsive wrap</a
+              >
+            </li>
+            <li>
+              <a
+                class="app-c-demo-index-link"
+                routerLink="."
+                fragment="vertical-alignment"
+                [attr.aria-current]="ariaCurrent('vertical-alignment')"
+                (click)="jumpTo($event, 'vertical-alignment')"
+                >Vertical alignment</a
+              >
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a
+            class="app-c-demo-index-link app-c-demo-index-group-link"
+            routerLink="."
+            fragment="css-grid"
+            [attr.aria-current]="ariaCurrent('css-grid')"
+            (click)="jumpTo($event, 'css-grid')"
+            >CSS grid</a
+          >
+          <ul class="app-c-demo-index-sublist" role="list">
+            <li>
+              <a
+                class="app-c-demo-index-link"
+                routerLink="."
+                fragment="centering"
+                [attr.aria-current]="ariaCurrent('centering')"
+                (click)="jumpTo($event, 'centering')"
+                >Centering</a
+              >
+            </li>
+            <li>
+              <a
+                class="app-c-demo-index-link"
+                routerLink="."
+                fragment="edge-helpers"
+                [attr.aria-current]="ariaCurrent('edge-helpers')"
+                (click)="jumpTo($event, 'edge-helpers')"
+                >Edge helpers</a
+              >
+            </li>
+            <li>
+              <a
+                class="app-c-demo-index-link"
+                routerLink="."
+                fragment="auto-fit"
+                [attr.aria-current]="ariaCurrent('auto-fit')"
+                (click)="jumpTo($event, 'auto-fit')"
+                >Auto fit</a
+              >
+            </li>
+            <li>
+              <a
+                class="app-c-demo-index-link"
+                routerLink="."
+                fragment="two-dimensional"
+                [attr.aria-current]="ariaCurrent('two-dimensional')"
+                (click)="jumpTo($event, 'two-dimensional')"
+                >Two-dimensional placement</a
+              >
+            </li>
+            <li>
+              <a
+                class="app-c-demo-index-link"
+                routerLink="."
+                fragment="row-start"
+                [attr.aria-current]="ariaCurrent('row-start')"
+                (click)="jumpTo($event, 'row-start')"
+                >Explicit row start</a
+              >
+            </li>
+            <li>
+              <a
+                class="app-c-demo-index-link"
+                routerLink="."
+                fragment="row-tracks"
+                [attr.aria-current]="ariaCurrent('row-tracks')"
+                (click)="jumpTo($event, 'row-tracks')"
+                >Explicit row tracks</a
+              >
+            </li>
+            <li>
+              <a
+                class="app-c-demo-index-link"
+                routerLink="."
+                fragment="implicit-rows"
+                [attr.aria-current]="ariaCurrent('implicit-rows')"
+                (click)="jumpTo($event, 'implicit-rows')"
+                >Implicit row sizing</a
+              >
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="app-c-demo-content">
+      <!-- Flexbox rows -->
+      <section id="flex-rows" class="app-c-demo-group" aria-labelledby="flex-rows-title" data-spy>
+        <div class="app-c-demo-group-head">
+          <h2 id="flex-rows-title" class="app-c-section-title">
+            <a
+              class="app-c-demo-heading-link"
+              routerLink="."
+              fragment="flex-rows"
+              (click)="jumpTo($event, 'flex-rows')"
+              >Flexbox rows</a
+            >
+          </h2>
+          <p class="app-c-body-text app-c-demo-lead">
+            Recommended for most layouts. Use <code>u-flex-row</code> for simpler components, card
+            rows and standard uniform layouts.
+          </p>
         </div>
+
+        <section id="standard-columns" class="app-c-demo-component" data-spy>
+          <div class="app-c-demo-component-head">
+            <h3 class="app-c-subsection-title">
+              <a
+                class="app-c-demo-heading-link"
+                routerLink="."
+                fragment="standard-columns"
+                (click)="jumpTo($event, 'standard-columns')"
+                >Standard columns</a
+              >
+            </h3>
+            <p class="app-c-body-text app-c-demo-lead">
+              Give each child of a <code>u-flex-row</code> a <code>u-col-span-*</code> class from 1
+              to 12. Rows nest inside columns.
+            </p>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">Three equal columns</h4>
+              <code class="app-c-demo-card-class">u-flex-row</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <div class="u-flex-row">
+                <div class="u-col-span-4 app-c-demo-box"><code>u-col-span-4</code></div>
+                <div class="u-col-span-4 app-c-demo-box alt"><code>u-col-span-4</code></div>
+                <div class="u-col-span-4 app-c-demo-box"><code>u-col-span-4</code></div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-flex-row</code>
+                <code class="app-c-demo-chip">u-col-span-4</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li>
+                    Each span sets a share of the row's width minus its share of the gap, so 4 + 4 +
+                    4 fills the row exactly.
+                  </li>
+                  <li>
+                    The default gap is 16px. Change it on the row with <code>u-gap-*</code>,
+                    <code>u-col-gap-*</code> or <code>u-row-gap-*</code>.
+                  </li>
+                  <li>Spans that add up to more than 12 wrap onto a new line.</li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'flexColumns' }"
+            ></ng-container>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">Nested row</h4>
+              <code class="app-c-demo-card-class">u-flex-row</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <div class="u-flex-row">
+                <div class="u-col-span-4 app-c-demo-box frame">
+                  <code>u-col-span-4</code>
+                  <div class="u-flex-row u-gap-0">
+                    <div class="u-col-span-6 app-c-demo-box alt"><code>u-col-span-6</code></div>
+                    <div class="u-col-span-6 app-c-demo-box"><code>u-col-span-6</code></div>
+                  </div>
+                </div>
+                <div class="u-col-span-4 app-c-demo-box alt"><code>u-col-span-4</code></div>
+                <div class="u-col-span-4 app-c-demo-box"><code>u-col-span-4</code></div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-flex-row</code>
+                <code class="app-c-demo-chip">u-col-span-4</code>
+                <code class="app-c-demo-chip">u-col-span-6</code>
+                <code class="app-c-demo-chip">u-gap-0</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li>
+                    Put the nested <code>u-flex-row</code> inside a <code>u-col-span-*</code>
+                    element, never on the same element.
+                  </li>
+                  <li>
+                    On the same element the row rebinds <code>--flex-column-gap</code>, so its own
+                    width uses the wrong gap and wraps once the parent row has a
+                    <code>u-gap-*</code>.
+                  </li>
+                  <li><code>u-gap-0</code> removes the gap inside the nested row.</li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'flexNested' }"
+            ></ng-container>
+          </div>
+        </section>
+
+        <section id="responsive-wrap" class="app-c-demo-component" data-spy>
+          <div class="app-c-demo-component-head">
+            <h3 class="app-c-subsection-title">
+              <a
+                class="app-c-demo-heading-link"
+                routerLink="."
+                fragment="responsive-wrap"
+                (click)="jumpTo($event, 'responsive-wrap')"
+                >Responsive wrap</a
+              >
+            </h3>
+            <p class="app-c-body-text app-c-demo-lead">
+              Add a breakpoint prefix to change a span from that width up. Resize the window to see
+              the boxes go from one per row to four.
+            </p>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">One to four per row</h4>
+              <code class="app-c-demo-card-class">u-flex-row</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <p class="app-c-demo-row-label">
+                Each box shows the class that applies at the current window width.
+              </p>
+              <div class="u-flex-row">
+                <div
+                  class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box"
+                >
+                  <code class="sm:u-hidden">u-col-span-12</code>
+                  <code class="max-sm:u-hidden md:u-hidden">sm:u-col-span-6</code>
+                  <code class="max-md:u-hidden lg:u-hidden">md:u-col-span-4</code>
+                  <code class="max-lg:u-hidden">lg:u-col-span-3</code>
+                </div>
+                <div
+                  class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box alt"
+                >
+                  <code class="sm:u-hidden">u-col-span-12</code>
+                  <code class="max-sm:u-hidden md:u-hidden">sm:u-col-span-6</code>
+                  <code class="max-md:u-hidden lg:u-hidden">md:u-col-span-4</code>
+                  <code class="max-lg:u-hidden">lg:u-col-span-3</code>
+                </div>
+                <div
+                  class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box"
+                >
+                  <code class="sm:u-hidden">u-col-span-12</code>
+                  <code class="max-sm:u-hidden md:u-hidden">sm:u-col-span-6</code>
+                  <code class="max-md:u-hidden lg:u-hidden">md:u-col-span-4</code>
+                  <code class="max-lg:u-hidden">lg:u-col-span-3</code>
+                </div>
+                <div
+                  class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box alt"
+                >
+                  <code class="sm:u-hidden">u-col-span-12</code>
+                  <code class="max-sm:u-hidden md:u-hidden">sm:u-col-span-6</code>
+                  <code class="max-md:u-hidden lg:u-hidden">md:u-col-span-4</code>
+                  <code class="max-lg:u-hidden">lg:u-col-span-3</code>
+                </div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-col-span-12</code>
+                <code class="app-c-demo-chip">sm:u-col-span-6</code>
+                <code class="app-c-demo-chip">md:u-col-span-4</code>
+                <code class="app-c-demo-chip">lg:u-col-span-3</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li>
+                    Base: 12, one per row. From sm (640px): 6, two per row. From md (768px): 4,
+                    three per row. From lg (1024px): 3, four per row.
+                  </li>
+                  <li>Breakpoints follow the window width, not the card's width.</li>
+                  <li>
+                    Always set the base tier. <code>md:u-col-span-6</code> alone matches no rule
+                    below md; write <code>u-col-span-12 md:u-col-span-6</code>.
+                  </li>
+                  <li>
+                    Prefixes exist for sm, md, lg, xl and 2xl, and also work with
+                    <code>u-col-auto</code> and <code>u-col-fill</code>.
+                  </li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'flexResponsive' }"
+            ></ng-container>
+          </div>
+        </section>
+
+        <section id="vertical-alignment" class="app-c-demo-component" data-spy>
+          <div class="app-c-demo-component-head">
+            <h3 class="app-c-subsection-title">
+              <a
+                class="app-c-demo-heading-link"
+                routerLink="."
+                fragment="vertical-alignment"
+                (click)="jumpTo($event, 'vertical-alignment')"
+                >Vertical alignment</a
+              >
+            </h3>
+            <p class="app-c-body-text app-c-demo-lead">
+              Flex items support <code>align-self</code> via <code>u-self-*</code>.
+            </p>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">Top, middle and bottom</h4>
+              <code class="app-c-demo-card-class">u-flex-row</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <div class="u-flex-row app-c-demo-align">
+                <div class="u-col-span-4 u-self-start app-c-demo-box alt">
+                  <code>u-self-start</code>
+                </div>
+                <div class="u-col-span-4 u-self-center app-c-demo-box">
+                  <code>u-self-center</code>
+                </div>
+                <div class="u-col-span-4 u-self-end app-c-demo-box alt">
+                  <code>u-self-end</code>
+                </div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-self-start</code>
+                <code class="app-c-demo-chip">u-self-center</code>
+                <code class="app-c-demo-chip">u-self-end</code>
+                <code class="app-c-demo-chip">u-self-stretch</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li>
+                    <code>u-self-start</code>, <code>u-self-center</code> and
+                    <code>u-self-end</code> place an item at the top, middle or bottom of its row;
+                    <code>u-self-stretch</code> fills the row height.
+                  </li>
+                  <li>
+                    This canvas gives the row a 160px minimum height so the difference shows. In a
+                    real row the tallest item sets the height.
+                  </li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'flexAlign' }"
+            ></ng-container>
+          </div>
+        </section>
+      </section>
+
+      <!-- CSS grid -->
+      <section id="css-grid" class="app-c-demo-group" aria-labelledby="css-grid-title" data-spy>
+        <div class="app-c-demo-group-head">
+          <h2 id="css-grid-title" class="app-c-section-title">
+            <a
+              class="app-c-demo-heading-link"
+              routerLink="."
+              fragment="css-grid"
+              (click)="jumpTo($event, 'css-grid')"
+              >CSS grid</a
+            >
+          </h2>
+          <p class="app-c-body-text app-c-demo-lead">
+            For advanced layouts. Use <code>u-grid-row</code> when you need explicit track
+            placement, placement across rows and columns, or auto-fit columns. Numbered, dashed
+            outlines on some canvases mark its 12 columns.
+          </p>
+        </div>
+
+        <section id="centering" class="app-c-demo-component" data-spy>
+          <div class="app-c-demo-component-head">
+            <h3 class="app-c-subsection-title">
+              <a
+                class="app-c-demo-heading-link"
+                routerLink="."
+                fragment="centering"
+                (click)="jumpTo($event, 'centering')"
+                >Centering</a
+              >
+            </h3>
+            <p class="app-c-body-text app-c-demo-lead">
+              <code>u-col-span-6-center</code> spans 6 of the 12 columns and centers them, with no
+              start line to work out.
+            </p>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">Six columns, centered</h4>
+              <code class="app-c-demo-card-class">u-grid-row</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <ng-container *ngTemplateOutlet="ruler"></ng-container>
+              <div class="app-c-demo-layers">
+                <ng-container
+                  *ngTemplateOutlet="guide; context: { $implicit: guides.oneRow }"
+                ></ng-container>
+                <div class="u-grid-row">
+                  <div class="u-col-span-6-center app-c-demo-box highlight">
+                    <code>u-col-span-6-center</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-grid-row</code>
+                <code class="app-c-demo-chip">u-col-span-6-center</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li><code>u-col-span-6-center</code> covers columns 4 to 9.</li>
+                  <li>
+                    Only even spans have a centered version: 2, 4, 6, 8, 10 and 12. An odd span
+                    cannot sit exactly in the middle of 12 columns.
+                  </li>
+                  <li>
+                    Responsive variants work the same way, for example
+                    <code>lg:u-col-span-6-center</code>.
+                  </li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'gridCenter' }"
+            ></ng-container>
+          </div>
+        </section>
+
+        <section id="edge-helpers" class="app-c-demo-component" data-spy>
+          <div class="app-c-demo-component-head">
+            <h3 class="app-c-subsection-title">
+              <a
+                class="app-c-demo-heading-link"
+                routerLink="."
+                fragment="edge-helpers"
+                (click)="jumpTo($event, 'edge-helpers')"
+                >Edge helpers</a
+              >
+            </h3>
+            <p class="app-c-body-text app-c-demo-lead">
+              <code>u-col-end-last</code> stretches an item to the last column line. Pair it with a
+              start line.
+            </p>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">From column 4 to the end</h4>
+              <code class="app-c-demo-card-class">u-grid-row</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <ng-container *ngTemplateOutlet="ruler"></ng-container>
+              <div class="app-c-demo-layers">
+                <ng-container
+                  *ngTemplateOutlet="guide; context: { $implicit: guides.oneRow }"
+                ></ng-container>
+                <div class="u-grid-row">
+                  <div class="u-col-start-4 u-col-end-last app-c-demo-box">
+                    <code>u-col-start-4 u-col-end-last</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-col-start-4</code>
+                <code class="app-c-demo-chip">u-col-end-last</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li><code>u-col-start-4 u-col-end-last</code> covers columns 4 to 12.</li>
+                  <li>
+                    Pair <code>u-col-end-last</code> with <code>u-col-start-*</code>, not a span:
+                    <code>u-col-span-6 u-col-end-last</code> leaves the start at auto and collapses
+                    to one column.
+                  </li>
+                  <li>
+                    For a 6-column item flush to the end, use
+                    <code>u-col-start-7 u-col-end-last</code>.
+                  </li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'gridEdge' }"
+            ></ng-container>
+          </div>
+        </section>
+
+        <section id="auto-fit" class="app-c-demo-component" data-spy>
+          <div class="app-c-demo-component-head">
+            <h3 class="app-c-subsection-title">
+              <a
+                class="app-c-demo-heading-link"
+                routerLink="."
+                fragment="auto-fit"
+                (click)="jumpTo($event, 'auto-fit')"
+                >Auto fit</a
+              >
+            </h3>
+            <p class="app-c-body-text app-c-demo-lead">
+              <code>u-grid-auto-fit</code> fits as many columns as the width allows and stretches
+              them to fill the row.
+            </p>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">Five items, no column classes</h4>
+              <code class="app-c-demo-card-class">u-grid-row u-grid-auto-fit</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <div class="u-grid-row u-grid-auto-fit">
+                <div class="app-c-demo-box alt"><code>Item 1</code></div>
+                <div class="app-c-demo-box"><code>Item 2</code></div>
+                <div class="app-c-demo-box alt"><code>Item 3</code></div>
+                <div class="app-c-demo-box"><code>Item 4</code></div>
+                <div class="app-c-demo-box alt"><code>Item 5</code></div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-grid-auto-fit</code>
+                <code class="app-c-demo-chip">u-grid-auto-fill</code>
+                <code class="app-c-demo-chip">--grid-auto-min</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li>
+                    Each column is at least 256px, or the full width when the container is narrower.
+                  </li>
+                  <li>
+                    Change the minimum per grid with the <code>--grid-auto-min</code> custom
+                    property.
+                  </li>
+                  <li>Leave column classes off the children: each child takes one column.</li>
+                  <li>
+                    <code>u-grid-auto-fill</code> keeps the empty columns instead, so a short row of
+                    items does not stretch.
+                  </li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'gridAutoFit' }"
+            ></ng-container>
+          </div>
+        </section>
+
+        <section id="two-dimensional" class="app-c-demo-component" data-spy>
+          <div class="app-c-demo-component-head">
+            <h3 class="app-c-subsection-title">
+              <a
+                class="app-c-demo-heading-link"
+                routerLink="."
+                fragment="two-dimensional"
+                (click)="jumpTo($event, 'two-dimensional')"
+                >Two-dimensional placement</a
+              >
+            </h3>
+            <p class="app-c-body-text app-c-demo-lead">
+              Row utilities (<code>u-row-span-*</code>, <code>u-row-start-*</code>) mirror the
+              column utilities on the row axis.
+            </p>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">One item across two rows</h4>
+              <code class="app-c-demo-card-class">u-grid-row</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <ng-container *ngTemplateOutlet="ruler"></ng-container>
+              <div class="app-c-demo-layers">
+                <ng-container
+                  *ngTemplateOutlet="guide; context: { $implicit: guides.twoRows }"
+                ></ng-container>
+                <div class="u-grid-row">
+                  <div class="u-col-span-4 u-row-span-2 app-c-demo-box highlight">
+                    <code>u-col-span-4 u-row-span-2</code>
+                  </div>
+                  <div class="u-col-span-4 app-c-demo-box alt"><code>u-col-span-4</code></div>
+                  <div class="u-col-span-4 app-c-demo-box"><code>u-col-span-4</code></div>
+                  <div class="u-col-span-4 app-c-demo-box alt"><code>u-col-span-4</code></div>
+                </div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-col-span-4</code>
+                <code class="app-c-demo-chip">u-row-span-2</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li>
+                    The highlighted item takes columns 1 to 4 in rows 1 and 2. The other three fill
+                    in around it, leaving columns 9 to 12 empty in row 2.
+                  </li>
+                  <li><code>u-row-span-*</code> and <code>u-row-start-*</code> go from 1 to 6.</li>
+                  <li>
+                    Responsive variants work like the column ones, for example
+                    <code>lg:u-row-span-2</code>.
+                  </li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'gridTwoD' }"
+            ></ng-container>
+          </div>
+        </section>
+
+        <section id="row-start" class="app-c-demo-component" data-spy>
+          <div class="app-c-demo-component-head">
+            <h3 class="app-c-subsection-title">
+              <a
+                class="app-c-demo-heading-link"
+                routerLink="."
+                fragment="row-start"
+                (click)="jumpTo($event, 'row-start')"
+                >Explicit row start</a
+              >
+            </h3>
+            <p class="app-c-body-text app-c-demo-lead">
+              <code>u-row-start-*</code> pins an item to a specific row, leaving any skipped rows
+              empty.
+            </p>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">Pinned to row 3</h4>
+              <code class="app-c-demo-card-class">u-grid-row</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <ng-container *ngTemplateOutlet="ruler"></ng-container>
+              <div class="app-c-demo-layers">
+                <ng-container
+                  *ngTemplateOutlet="guide; context: { $implicit: guides.rowStart }"
+                ></ng-container>
+                <div class="u-grid-row">
+                  <div class="u-col-span-6 app-c-demo-box"><code>u-col-span-6</code></div>
+                  <div class="u-col-span-6 app-c-demo-box alt"><code>u-col-span-6</code></div>
+                  <div class="u-col-span-4 u-row-start-3 app-c-demo-box highlight">
+                    <code>u-col-span-4 u-row-start-3</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-row-start-3</code>
+                <code class="app-c-demo-chip">u-col-span-4</code>
+                <code class="app-c-demo-chip">u-col-span-6</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li>Row 2 has no items, so it has no height; only its two gaps remain.</li>
+                  <li>
+                    There is no row equivalent of <code>u-col-end-last</code>: rows are implicit, so
+                    a negative row line has nothing to count back from. Use
+                    <code>u-row-span-*</code> to span downwards.
+                  </li>
+                  <li>
+                    To land on a known row in a fixed layout, declare the rows with
+                    <code>u-grid-rows-*</code>.
+                  </li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'gridRowStart' }"
+            ></ng-container>
+          </div>
+        </section>
+
+        <section id="row-tracks" class="app-c-demo-component" data-spy>
+          <div class="app-c-demo-component-head">
+            <h3 class="app-c-subsection-title">
+              <a
+                class="app-c-demo-heading-link"
+                routerLink="."
+                fragment="row-tracks"
+                (click)="jumpTo($event, 'row-tracks')"
+                >Explicit row tracks</a
+              >
+            </h3>
+            <p class="app-c-body-text app-c-demo-lead">
+              By default a grid only has the rows its content creates.
+              <code>u-grid-rows-*</code> declares real row tracks on the container, so
+              <code>u-row-start-*</code> lands on a known row.
+            </p>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">Three declared rows</h4>
+              <code class="app-c-demo-card-class">u-grid-row u-grid-rows-3</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <div class="u-grid-row u-grid-rows-3 app-c-demo-rows">
+                <div class="u-col-span-4 app-c-demo-box"><code>u-col-span-4</code></div>
+                <div class="u-col-span-4 u-row-start-2 app-c-demo-box highlight">
+                  <code>u-col-span-4 u-row-start-2</code>
+                </div>
+                <div class="u-col-span-4 u-row-start-3 app-c-demo-box alt">
+                  <code>u-col-span-4 u-row-start-3</code>
+                </div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-grid-rows-3</code>
+                <code class="app-c-demo-chip">u-row-start-2</code>
+                <code class="app-c-demo-chip">u-row-start-3</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li>
+                    <code>u-grid-rows-3</code> declares three equal rows; 1 to 6 rows are available.
+                  </li>
+                  <li>
+                    Responsive variants (<code>lg:u-grid-rows-3</code>) work like the column ones.
+                  </li>
+                  <li>
+                    This canvas gives the grid a 220px minimum height so the equal rows have space
+                    to divide.
+                  </li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'gridRowTracks' }"
+            ></ng-container>
+          </div>
+        </section>
+
+        <section id="implicit-rows" class="app-c-demo-component" data-spy>
+          <div class="app-c-demo-component-head">
+            <h3 class="app-c-subsection-title">
+              <a
+                class="app-c-demo-heading-link"
+                routerLink="."
+                fragment="implicit-rows"
+                (click)="jumpTo($event, 'implicit-rows')"
+                >Implicit row sizing</a
+              >
+            </h3>
+            <p class="app-c-body-text app-c-demo-lead">
+              <code>u-auto-rows-*</code> sizes the rows a grid creates on its own:
+              <code>auto</code>, <code>min</code>, <code>max</code>, or <code>fr</code> for equal
+              heights. It applies without declaring any row template.
+            </p>
+          </div>
+
+          <div class="app-c-demo-card">
+            <div class="app-c-demo-card-bar">
+              <h4 class="app-c-demo-card-title">Equal row heights</h4>
+              <code class="app-c-demo-card-class">u-grid-row u-auto-rows-fr</code>
+            </div>
+            <div class="app-c-demo-canvas">
+              <div class="u-grid-row u-auto-rows-fr">
+                <div class="u-col-span-6 app-c-demo-box"><code>u-col-span-6</code></div>
+                <div class="u-col-span-6 app-c-demo-box alt">
+                  <code>u-col-span-6</code>
+                  <span class="app-c-demo-box-text"
+                    >Taller content that wraps across several lines, yet both rows keep the same
+                    height</span
+                  >
+                </div>
+                <div class="u-col-span-6 app-c-demo-box alt"><code>u-col-span-6</code></div>
+                <div class="u-col-span-6 app-c-demo-box"><code>u-col-span-6</code></div>
+              </div>
+            </div>
+            <dl class="app-c-demo-card-meta">
+              <dt>Classes</dt>
+              <dd class="app-c-demo-chip-list">
+                <code class="app-c-demo-chip">u-auto-rows-fr</code>
+                <code class="app-c-demo-chip">u-auto-rows-auto</code>
+                <code class="app-c-demo-chip">u-auto-rows-min</code>
+                <code class="app-c-demo-chip">u-auto-rows-max</code>
+              </dd>
+              <dt>Notes</dt>
+              <dd>
+                <ul class="app-c-demo-notes">
+                  <li>
+                    <code>u-auto-rows-fr</code> gives every implicit row an equal share, so row 2
+                    matches the taller row 1.
+                  </li>
+                  <li>
+                    <code>min</code> and <code>max</code> size rows to their min-content and
+                    max-content height.
+                  </li>
+                  <li>Base only: there are no responsive variants.</li>
+                </ul>
+              </dd>
+            </dl>
+            <ng-container
+              *ngTemplateOutlet="strip; context: { $implicit: 'gridAutoRows' }"
+            ></ng-container>
+          </div>
+        </section>
+      </section>
+
+      <div #endMarker class="app-c-demo-next">
+        <a
+          class="app-c-btn app-c-btn-tertiary app-c-btn-md"
+          routerLink="."
+          fragment="top"
+          (click)="jumpTo($event, 'top')"
+          >Back to top</a
+        >
+        <a class="app-c-btn app-c-btn-secondary app-c-btn-md" routerLink="/demo/icon-system"
+          >Next: Icon system</a
+        >
       </div>
-      <div class="u-col-span-4 app-c-demo-box alt">Col 4</div>
-      <div class="u-col-span-4 app-c-demo-box">Col 4</div>
     </div>
+  </div>
 
-    <!-- Responsive -->
-    <h3 class="u-mb-3">Responsive Wrap</h3>
-    <div class="u-flex-row u-mb-4">
-      <div class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box">
-        12 -> 6 -> 4 -> 3
-      </div>
-      <div class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box alt">
-        12 -> 6 -> 4 -> 3
-      </div>
-      <div class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box">
-        12 -> 6 -> 4 -> 3
-      </div>
-      <div class="u-col-span-12 sm:u-col-span-6 md:u-col-span-4 lg:u-col-span-3 app-c-demo-box alt">
-        12 -> 6 -> 4 -> 3
-      </div>
+  <!-- Column numbers above a canvas: a second 12-column grid, so it lines up with the demo. -->
+  <ng-template #ruler>
+    <div class="u-grid-row app-c-demo-ruler" aria-hidden="true">
+      @for (col of columns; track col) {
+      <span>{{ col }}</span>
+      }
     </div>
+  </ng-template>
 
-    <!-- Alignment (Self) -->
-    <h3 class="u-mb-3">Vertical Alignment (Items)</h3>
-    <p class="u-mb-2">Flex items support <code>align-self</code> via <code>.u-self-*</code>.</p>
-    <div class="u-flex-row app-c-individual-align">
-      <div class="u-col-span-4 u-self-start app-c-demo-box alt">Top</div>
-      <div class="u-col-span-4 u-self-center app-c-demo-box">Middle</div>
-      <div class="u-col-span-4 u-self-end app-c-demo-box alt">Bottom</div>
+  <!--
+    Dashed column outlines, stacked behind the demo grid in .app-c-demo-layers. One run of 12
+    cells per demo row, on the same row tracks and gap, so no dashes fall in the row gaps. A hidden
+    spacer box, where the rows differ in height, gives the guide row the demo row's height.
+  -->
+  <ng-template #guide let-guide>
+    <div
+      class="u-grid-row app-c-demo-guide"
+      [style.grid-template-rows]="guide.tracks"
+      aria-hidden="true"
+    >
+      @for (row of guide.rows; track row) { @for (col of columns; track col) {
+      <span class="app-c-demo-guide-cell" [style.grid-row]="row" [style.grid-column]="col"></span>
+      } } @for (spacer of guide.spacers; track spacer.row) {
+      <span
+        class="app-c-demo-box app-c-demo-guide-spacer"
+        [style.grid-row]="spacer.row"
+        [style.grid-column]="'1 / span ' + spacer.span"
+        ><code>{{ spacer.label }}</code></span
+      >
+      }
     </div>
-  </section>
+  </ng-template>
 
-  <hr class="u-mb-5" />
-
-  <!-- ======================================================================= -->
-  <!-- CSS GRID LAYOUT -->
-  <!-- ======================================================================= -->
-
-  <section class="u-mb-5">
-    <h2 class="u-mb-3">2. CSS Grid Layout (Advanced)</h2>
-    <p class="u-mb-3">
-      Use <strong>CSS Grid</strong> (<code>.u-grid-row</code>) for advanced layouts requiring
-      explicit track placement, two-dimensional row + column placement, or auto-fit columns.
-    </p>
-
-    <!-- Explicit Placement -->
-    <h3 class="u-mb-3">Automated Centering</h3>
-    <div class="u-grid-row u-mb-4">
-      <div class="u-col-span-6-center app-c-demo-box blue">Centered 6-col</div>
+  <ng-template #strip let-key>
+    <div class="app-c-demo-strip" data-theme="dark">
+      <pre class="app-c-demo-strip-code"><code>{{ snippetCode(key) }}</code></pre>
+      <button
+        type="button"
+        class="app-c-btn app-c-btn-tertiary app-c-btn-sm app-c-demo-strip-copy"
+        (click)="copy(key)"
+      >
+        {{ copyLabel(key) }}<span class="u-sr-only"> {{ snippetLabel(key) }} markup</span>
+      </button>
     </div>
-
-    <!-- Edge Helpers -->
-    <h3 class="u-mb-3">Edge Helpers</h3>
-    <div class="u-grid-row u-mb-4">
-      <div class="u-col-start-4 u-col-end-last app-c-demo-box">
-        u-col-start-4 + u-col-end-last (Start at 4, stretch to end)
-      </div>
-    </div>
-
-    <!-- Auto Fit -->
-    <h3 class="u-mb-3">Auto Fit (Dynamic)</h3>
-    <div class="u-grid-row u-grid-auto-fit u-mb-4">
-      <div class="app-c-demo-box alt">Item</div>
-      <div class="app-c-demo-box">Item</div>
-      <div class="app-c-demo-box alt">Item</div>
-      <div class="app-c-demo-box">Item</div>
-      <div class="app-c-demo-box alt">Item</div>
-    </div>
-
-    <!-- Row Placement -->
-    <h3 class="u-mb-3">Two-Dimensional Placement (Rows + Columns)</h3>
-    <p class="u-mb-2">
-      Row utilities (<code>u-row-span-*</code>, <code>u-row-start-*</code>) mirror the column
-      utilities on the row axis.
-    </p>
-    <div class="u-grid-row u-mb-4">
-      <div class="u-col-span-4 u-row-span-2 app-c-demo-box blue">u-col-span-4 + u-row-span-2</div>
-      <div class="u-col-span-4 app-c-demo-box alt">Col 4</div>
-      <div class="u-col-span-4 app-c-demo-box">Col 4</div>
-      <div class="u-col-span-4 app-c-demo-box alt">Col 4</div>
-    </div>
-
-    <!-- Row Start -->
-    <h3 class="u-mb-3">Explicit Row Start</h3>
-    <p class="u-mb-2">
-      <code>u-row-start-*</code> pins an item to a specific row, leaving any skipped rows empty.
-      There is no row equivalent of <code>u-col-end-last</code>: rows are implicit, so a negative
-      row line has nothing to count back from. Use <code>u-row-span-*</code> to span downwards.
-    </p>
-    <div class="u-grid-row u-mb-4">
-      <div class="u-col-span-6 app-c-demo-box">Auto placed</div>
-      <div class="u-col-span-6 app-c-demo-box alt">Auto placed</div>
-      <div class="u-col-span-4 u-row-start-3 app-c-demo-box blue">
-        u-row-start-3 (row 2 stays empty)
-      </div>
-    </div>
-
-    <!-- Explicit Row Tracks -->
-    <h3 class="u-mb-3">Explicit Row Tracks</h3>
-    <p class="u-mb-2">
-      By default a grid only has the rows its content creates.
-      <code>u-grid-rows-*</code> declares real row tracks on the container, so
-      <code>u-row-start-*</code> lands on a known row. Responsive variants
-      (<code>lg:u-grid-rows-3</code>) work like the column ones.
-    </p>
-    <div class="u-grid-row u-grid-rows-3 app-c-demo-rows u-mb-4">
-      <div class="u-col-span-4 app-c-demo-box">Auto placed (row 1)</div>
-      <div class="u-col-span-4 u-row-start-2 app-c-demo-box blue">u-row-start-2</div>
-      <div class="u-col-span-4 u-row-start-3 app-c-demo-box alt">u-row-start-3</div>
-    </div>
-
-    <!-- Implicit Row Sizing -->
-    <h3 class="u-mb-3">Implicit Row Sizing</h3>
-    <p class="u-mb-2">
-      <code>u-auto-rows-*</code> sizes the rows a grid creates on its own - <code>auto</code>,
-      <code>min</code>, <code>max</code>, or <code>fr</code> for equal heights. It applies without
-      declaring any row template.
-    </p>
-    <div class="u-grid-row u-auto-rows-fr app-c-demo-rows u-mb-4">
-      <div class="u-col-span-6 app-c-demo-box">Short</div>
-      <div class="u-col-span-6 app-c-demo-box alt">
-        Taller content that wraps across several lines, yet both rows keep the same height
-      </div>
-      <div class="u-col-span-6 app-c-demo-box alt">Row 2</div>
-      <div class="u-col-span-6 app-c-demo-box">Row 2</div>
-    </div>
-  </section>
+  </ng-template>
 </div>
