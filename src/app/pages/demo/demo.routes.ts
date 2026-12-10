@@ -15,14 +15,17 @@ export const routes: Routes = [
   {
     path: 'scroll-v1',
     component: ScrollV1,
+    data: { sidebar: true },
   },
   {
     path: 'scroll-v2',
     component: ScrollV2,
+    data: { sidebar: true },
   },
   {
     path: 'scroll-v3',
     component: ScrollV3,
+    data: { sidebar: true },
   },
   {
     path: 'layout-grid',

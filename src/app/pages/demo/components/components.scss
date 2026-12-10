@@ -1,41 +1,509 @@
 @use 'abstracts/mixins/page-height' as *;
 @use 'abstracts/functions/rem' as *;
+@use 'abstracts/mixins/breakpoint' as *;
+@use 'abstracts/mixins/focus-ring' as *;
+@use 'abstracts/mixins/typography' as *;
+
+// Components demo page. Page-local layout only: every specimen uses the
+// unchanged app-c-* component classes.
 
 :host {
   @include page-height;
 }
 
+// The page scrolls in this element, not in <main>: the sticky index, the
+// anchors' scroll-margin and the scroll-spy observer all use it.
 .app-c-page-scroll {
+  padding: rem(24) rem(16) rem(64);
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+
+  @include breakpoint-up(md) {
+    padding-inline: rem(32);
+  }
+
+  @include breakpoint-up(xl) {
+    padding-block-start: rem(40);
+    padding-inline: rem(40);
+  }
+}
+
+// Page grid: one column; at xl the index becomes a sticky rail on the right.
+.app-c-demo-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: rem(32);
+  max-width: rem(1200);
+  margin-inline: auto;
+
+  @include breakpoint-up(xl) {
+    grid-template-columns: minmax(0, 1fr) rem(200);
+    align-items: start;
+    column-gap: rem(48);
+  }
+}
+
+.app-c-demo-intro {
+  display: flex;
+  flex-direction: column;
+  gap: rem(12);
+
+  @include breakpoint-up(xl) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+// Target of "Back to top": focused from script, never tabbed to.
+.app-c-demo-top {
+  scroll-margin-block-start: rem(40);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.app-c-demo-lead {
+  max-width: 65ch;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.app-c-demo-link {
+  border-radius: var(--radius-xs);
+  color: var(--text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  @include has-hover {
+    &:hover {
+      color: var(--text-link-hover);
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
+}
+
+// Index: a compact box in the flow below xl, a sticky rail from xl.
+.app-c-demo-index {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+
+  @include breakpoint-down(lg) {
+    padding: rem(16);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    background-color: var(--bg-surface);
+  }
+
+  @include breakpoint-up(xl) {
+    position: sticky;
+    top: rem(40);
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-height: calc(100dvh - var(--app-header-height) - #{rem(80)});
+    padding: rem(4);
+    overflow-y: auto;
+  }
+}
+
+.app-c-demo-index-title {
+  @include text-style(ui-sm);
+  @include text-weight(medium);
+
+  color: var(--text-primary);
+}
+
+.app-c-demo-index-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(rem(112), 1fr));
+  gap: rem(12) rem(16);
+
+  @include breakpoint-up(xl) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.app-c-demo-index-sublist {
+  padding-inline-start: rem(12);
+}
+
+.app-c-demo-index-link {
+  @include text-style(ui-sm);
+
+  display: block;
+  padding: rem(4) rem(8);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+
+  @include has-hover {
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+
+  &[aria-current='true'] {
+    @include text-weight(medium);
+
+    background-color: var(--bg-surface-subtle);
+    color: var(--text-primary);
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
+}
+
+.app-c-demo-index-group-link {
+  @include text-weight(medium);
+
+  color: var(--text-primary);
+}
+
+.app-c-demo-content {
+  display: flex;
+  flex-direction: column;
+  gap: rem(64);
+  min-width: 0;
+
+  @include breakpoint-up(xl) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+.app-c-demo-group {
+  display: flex;
+  flex-direction: column;
+  gap: rem(48);
+  padding-block-start: rem(32);
+  border-block-start: 1px solid var(--border-light);
+  scroll-margin-block-start: rem(24);
+}
+
+.app-c-demo-group-head {
+  display: flex;
+  flex-direction: column;
+  gap: rem(8);
+}
+
+.app-c-demo-component {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
+  scroll-margin-block-start: rem(24);
+}
+
+.app-c-demo-component-head {
+  display: flex;
+  flex-direction: column;
+  gap: rem(4);
+}
+
+// Self-link inside a group or component heading (shareable #anchor).
+.app-c-demo-heading-link {
+  border-radius: var(--radius-sm);
+
+  @include has-hover {
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
+}
+
+// Specimen card: surface, light border, 2xl radius; no shadow, no hover.
+.app-c-demo-card {
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-2xl);
+  background-color: var(--bg-surface);
+}
+
+.app-c-demo-card-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: rem(4) rem(16);
+  padding: rem(12) rem(16);
+  border-block-end: 1px solid var(--border-light);
+  background-color: var(--bg-surface-subtle);
+
+  @include breakpoint-up(sm) {
+    padding-inline: rem(24);
+  }
+}
+
+.app-c-demo-card-title {
+  @include text-style(ui-sm);
+  @include text-weight(medium);
+
+  color: var(--text-primary);
+}
+
+.app-c-demo-card-class {
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+}
+
+.app-c-demo-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: rem(16);
   padding: rem(16);
+
+  @include breakpoint-up(sm) {
+    padding: rem(24);
+  }
 }
 
-.demo-section {
-  margin-bottom: rem(40);
+// Fixed format under every specimen: Classes, then Notes.
+.app-c-demo-card-meta {
+  display: grid;
+  gap: rem(8) rem(16);
+  padding: rem(16);
+  border-block-start: 1px solid var(--border-light);
+
+  @include breakpoint-up(sm) {
+    grid-template-columns: rem(64) minmax(0, 1fr);
+    padding-inline: rem(24);
+  }
+
+  dt {
+    @include text-style(ui-sm);
+    @include text-weight(medium);
+
+    color: var(--text-secondary);
+  }
 }
 
-.demo-row {
+.app-c-demo-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(4) rem(8);
+}
+
+.app-c-demo-chip {
+  padding-inline: rem(8);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  font-size: var(--fs-xs);
+  line-height: rem(20);
+}
+
+.app-c-demo-notes {
+  @include text-style(body-sm);
+
+  display: flex;
+  flex-direction: column;
+  gap: rem(4);
+  max-width: 65ch;
+  padding-inline-start: rem(16);
+  list-style: disc;
+  color: var(--text-secondary);
+
+  li::marker {
+    color: var(--text-tertiary);
+  }
+
+  code {
+    color: var(--text-primary);
+  }
+}
+
+// Class strip: always dark. data-theme="dark" on the element re-resolves the
+// semantic tokens inside it, so its text, border, copy button and focus ring
+// use the dark theme without referencing base tokens.
+.app-c-demo-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: rem(12);
+  padding-block: rem(12);
+  padding-inline: rem(16) rem(12);
+  border-block-start: 1px solid var(--border-light);
+  background-color: var(--bg-page);
+  color: var(--text-tertiary);
+
+  @include breakpoint-up(sm) {
+    padding-inline-start: rem(24);
+  }
+}
+
+// Wraps instead of scrolling, so the strip never needs to be a focusable
+// scroll region. A 24px line box aligns the first line with the copy button.
+.app-c-demo-strip-code {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: rem(24);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.app-c-demo-strip-copy {
+  flex-shrink: 0;
+}
+
+// Matrices scroll sideways on narrow screens instead of wrapping.
+.app-c-demo-matrix-scroll {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring(var(--border-focus));
+  }
+}
+
+.app-c-demo-matrix {
+  th,
+  td {
+    padding: rem(8) rem(12);
+    text-align: start;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  th {
+    @include text-style(ui-xs);
+    @include text-weight(normal);
+
+    color: var(--text-tertiary);
+  }
+
+  thead {
+    border-block-end: 1px solid var(--border-light);
+  }
+
+  tr + tr {
+    border-block-start: 1px solid var(--border-light);
+  }
+}
+
+.app-c-demo-matrix-meta {
+  display: block;
+}
+
+.app-c-demo-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: rem(16);
-  margin-bottom: rem(8);
 }
 
-// Consecutive rows sit 24px apart (collapses with the 8px bottom margin above).
-.demo-row + .demo-row {
-  margin-block-start: rem(24);
-}
-
-// Form demos are capped at a realistic field width, input groups included.
-.demo-stack {
+// A captioned specimen: a short label above the controls it describes.
+.app-c-demo-specimen {
   display: flex;
   flex-direction: column;
-  gap: rem(12);
-  max-width: rem(400);
-  margin-bottom: rem(8);
+  gap: rem(8);
 }
 
-// Narrow container to show no-wrap buttons, truncating badges and wrapping labels.
-.demo-narrow {
+.app-c-demo-row-label {
+  @include text-style(ui-xs);
+
+  color: var(--text-tertiary);
+}
+
+.app-c-demo-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, #{rem(240)}), 1fr));
+  gap: rem(24);
+  align-items: start;
+}
+
+// Narrow container that shows no-wrap buttons, truncating badges and
+// wrapping labels. The dashed edge marks the 240px limit.
+.app-c-demo-narrow {
   max-width: rem(240);
+  padding: rem(12);
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-lg);
+}
+
+.app-c-demo-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(8);
+}
+
+.app-c-demo-choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: rem(8) rem(16);
+}
+
+.app-c-demo-choices-full {
+  flex-basis: 100%;
+}
+
+.app-c-demo-example-grid {
+  display: grid;
+  gap: rem(24);
+
+  @include breakpoint-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.app-c-demo-span-full {
+  grid-column: 1 / -1;
+}
+
+.app-c-demo-fieldset {
+  min-width: 0;
+}
+
+.app-c-demo-legend {
+  margin-block-end: rem(8);
+}
+
+.app-c-demo-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: rem(12);
+  padding: rem(16);
+  border-block-start: 1px solid var(--border-light);
+
+  @include breakpoint-up(sm) {
+    padding-inline: rem(24);
+  }
+}
+
+.app-c-demo-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: rem(16);
+  padding-block-start: rem(32);
+  border-block-start: 1px solid var(--border-light);
 }
