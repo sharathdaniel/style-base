@@ -24,15 +24,16 @@
   gap: rem(4);
 }
 
-// 44px square: a comfortable target on every device.
+// 44px square: a comfortable target on every device. The size is a token
+// because the wide header lines its brand up with this column.
 .app-c-sidebar-link {
   --icon-size: var(--icon-xl);
 
   display: flex;
   align-items: center;
   justify-content: center;
-  width: rem(44);
-  height: rem(44);
+  width: var(--app-sidebar-item-size);
+  height: var(--app-sidebar-item-size);
   border-radius: var(--radius-md);
   color: var(--text-secondary);
 

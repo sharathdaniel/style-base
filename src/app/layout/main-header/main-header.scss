@@ -42,10 +42,11 @@
     padding-inline: rem(48);
   }
 
-  // Sidebar routes: the row spans the window.
+  // Sidebar routes: the row spans the window, and the brand starts where the
+  // sidebar's icons do (rail width less its 1px border, less the item, halved).
   &.wide {
     max-width: none;
-    padding-inline: rem(16);
+    padding-inline: calc((var(--app-sidebar-width) - 1px - var(--app-sidebar-item-size)) / 2);
   }
 }
 

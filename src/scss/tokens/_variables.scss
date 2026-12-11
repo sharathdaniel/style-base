@@ -1,6 +1,7 @@
 :root {
   --app-header-height: 4rem;
-  --app-sidebar-width: 4.375rem;
+  --app-sidebar-width: 4.375rem; /* 70px */
+  --app-sidebar-item-size: 2.75rem; /* 44px square nav link, centred in the rail */
 
   /* Transitions */
   --transition-1: 0.15s ease-in-out;
