@@ -121,6 +121,12 @@ approvedGitRepositories:
   - 'https://github.com/sharathdaniel/style-base*'
 ```
 
+npm 12 also blocks git dependencies by default; allow them for this install:
+
+```bash
+npm install --allow-git=all github:sharathdaniel/style-base#v0.4.1
+```
+
 Load the entry point from your global stylesheet with either approach:
 
 - **Sass `pkg:` importer** (Dart Sass 1.71+): `@use 'pkg:style-base';` and `@use 'pkg:style-base/abstracts/mixins/breakpoint' as *;`. Add `new NodePackageImporter()` to your Sass `importers` (Vite: `css.preprocessorOptions.scss.importers`).
