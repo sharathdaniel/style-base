@@ -84,6 +84,7 @@ Unless stated otherwise, paths in this document are relative to the directory co
 15. Utility rules:
     - Prefix: u-
     - Single responsibility only
+    - Do not stack spacing utilities that set the same property (`u-p-4 u-pt-2`, `u-gap-4 u-row-gap-2`) - the narrower one does not reliably win. Use non-overlapping ones: `u-px-4 u-pb-4 u-pt-2`, `u-row-gap-2 u-col-gap-4`
 
 ---
 

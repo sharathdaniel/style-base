@@ -271,7 +271,9 @@ yarn up <pkg>           # bump a dependency (Yarn 1: `yarn upgrade`)
 yarn set version 4.x    # update Yarn itself (refreshes .yarn/releases and packageManager)
 ```
 
-Yarn 4 defaults that differ from Yarn 1: dependency install scripts are off (the build does not need them), and newly published versions are held back for 24 hours (`npmMinimalAgeGate`). Husky is installed from `postinstall` instead of `prepare`, because Yarn 2+ does not run `prepare` on install.
+Yarn 4 defaults that differ from Yarn 1: dependency install scripts are off (the build does not need them), and newly published versions are held back for 24 hours (`npmMinimalAgeGate`).
+
+After cloning, run `yarn hooks:install` once to enable the pre-commit hook. It is a manual step because an install script would also run in projects that install StyleBase from GitHub, where Husky is not available.
 
 ### Quality Stack
 
