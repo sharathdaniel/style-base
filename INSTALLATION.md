@@ -24,7 +24,7 @@ Copy the entire `src/scss/` directory into your project:
 
 This is the full style system. Do not cherry-pick individual folders - the system is designed to work as a whole.
 
-> **Path note:** You can place the SCSS directory anywhere in your project. Just update your framework's `includePaths` and the import path to match.
+> **Path note:** You can place the SCSS directory anywhere in your project. Just update your framework's Sass load path (`loadPaths` or `includePaths`) and the import path to match.
 
 ### Theme Bootstrap (Optional)
 
@@ -205,7 +205,7 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        includePaths: ['src/scss']
+        loadPaths: ['src/scss']
       }
     }
   }
@@ -213,8 +213,8 @@ export default defineConfig({
 ```
 
 ```js
-// Import in your app entry (main.js / main.ts)
-import './src/scss/main.scss';
+// Import in your app entry (src/main.js / src/main.ts)
+import './scss/main.scss';
 ```
 
 #### Next.js
@@ -223,7 +223,7 @@ import './src/scss/main.scss';
 // next.config.js
 const nextConfig = {
   sassOptions: {
-    includePaths: ['src/scss']
+    loadPaths: ['src/scss']
   }
 };
 ```
@@ -241,7 +241,7 @@ import '../src/scss/main.scss';
   loader: 'sass-loader',
   options: {
     sassOptions: {
-      includePaths: [path.resolve(__dirname, 'src/scss')]
+      loadPaths: [path.resolve(__dirname, 'src/scss')]
     }
   }
 }

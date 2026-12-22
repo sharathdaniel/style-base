@@ -54,13 +54,14 @@
     }
   }
 
-  &:read-only:not(:disabled) {
+  // A <select> always matches :read-only, so it is excluded here and below.
+  &:read-only:not(:disabled, select) {
     background-color: var(--field-bg-readonly);
     border-color: var(--field-border-readonly);
     cursor: default;
   }
 
-  &:not(:disabled, :read-only) {
+  &:not(:disabled, :read-only:not(select)) {
     @include has-hover {
       &:hover {
         border-color: var(--field-border-hover);
@@ -80,7 +81,7 @@
    * Read-only fields keep the ring - they are focusable, so focus must stay
    * visible - but not the accent border, which would read as "editable".
    */
-  &:not(:disabled, :read-only):focus-visible {
+  &:not(:disabled, :read-only:not(select)):focus-visible {
     border-color: var(--field-focus-ring);
   }
 }

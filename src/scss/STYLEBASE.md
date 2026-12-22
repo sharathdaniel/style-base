@@ -99,6 +99,7 @@ Unless stated otherwise, paths in this document are relative to the directory co
   - `tokens/themes/_light.scss` / `_dark.scss` - emit the tokens via `emit-theme-tokens($theme)`.
   - `_dark.scss` runs `assert-theme-parity(...)`, which **fails the build** if the two themes do not declare an identical token set.
   - Light is the `:root` default; dark auto-applies via `prefers-color-scheme: dark` when no `data-theme` is set. Explicit `data-theme` attribute always overrides system preference.
+  - `data-theme` also works on a nested section: tokens and the inherited text colour switch with it. The section sets its own background (e.g. `--bg-surface`).
 - **Layout:** `layout/_{name}.scss` - uses `@layer components`; styles shared across multiple pages go in `layout/_common.scss`
 - **Entry:** register new components in `components/_index.scss` via `@include meta.load-css('./{name}')`
 
