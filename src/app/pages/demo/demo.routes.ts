@@ -14,29 +14,35 @@ export const routes: Routes = [
   },
   {
     path: 'scroll-v1',
+    title: 'Scroll layout v1 | StyleBase',
     component: ScrollV1,
     data: { sidebar: true },
   },
   {
     path: 'scroll-v2',
+    title: 'Scroll layout v2 | StyleBase',
     component: ScrollV2,
     data: { sidebar: true },
   },
   {
     path: 'scroll-v3',
+    title: 'Scroll layout v3 | StyleBase',
     component: ScrollV3,
     data: { sidebar: true },
   },
   {
     path: 'layout-grid',
+    title: 'Layout grid | StyleBase',
     component: LayoutGrid,
   },
   {
     path: 'icon-system',
+    title: 'Icon system | StyleBase',
     component: IconSystem,
   },
   {
     path: 'components',
+    title: 'Components | StyleBase',
     component: Components,
   },
 ];

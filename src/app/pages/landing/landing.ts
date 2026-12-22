@@ -3,19 +3,19 @@ import {
   Component,
   ElementRef,
   OnDestroy,
-  OnInit,
   computed,
   inject,
+  linkedSignal,
   signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ThemeName, ThemeService } from '../../theme/theme.service';
 // The version shown on the page comes from package.json, so it never drifts
 // from the release. `module: "preserve"` implies bundler resolution, which
 // enables JSON imports without a tsconfig change.
 import { version } from '../../../../package.json';
 
-type ThemeName = 'light' | 'dark';
 type HeroTab = 'colors' | 'spacing' | 'font';
 type CopyKey = 'hero' | 'clone';
 type CopyTone = 'ok' | 'fail';
@@ -29,8 +29,6 @@ interface CopyState {
 const HERO_TABS: readonly HeroTab[] = ['colors', 'spacing', 'font'];
 const COPY_RESET_MS = 2000;
 const ANNOUNCE_DELAY_MS = 100;
-/** Same key as index.html and the main header, so the choice carries across pages. */
-const THEME_STORAGE_KEY = 'stylebase-theme';
 
 /**
  * --primary-700 in tokens/_colors.scss. The diagram's editable base value
@@ -60,15 +58,20 @@ function isColor(value: string): boolean {
   styleUrl: './landing.scss',
   imports: [RouterLink],
 })
-export class Landing implements OnInit, OnDestroy {
+export class Landing implements OnDestroy {
   /** Release version, read from package.json. */
   protected readonly version = version;
 
-  /** Page theme, written to <html data-theme>. */
-  protected readonly theme = signal<ThemeName>('light');
+  private readonly themeService = inject(ThemeService);
 
-  /** Theme of the demo canvas only, applied with [attr.data-theme] on the canvas. */
-  protected readonly demoTheme = signal<ThemeName>('light');
+  /** Page theme, shared with the main header. */
+  protected readonly theme = this.themeService.theme;
+
+  /**
+   * Theme of the demo canvas only, applied with [attr.data-theme] on the canvas.
+   * Resets to the page theme whenever that changes.
+   */
+  protected readonly demoTheme = linkedSignal<ThemeName>(() => this.theme());
 
   /** Selected tab in the hero code window. */
   protected readonly heroTab = signal<HeroTab>('colors');
@@ -102,37 +105,21 @@ export class Landing implements OnInit, OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly menuToggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
-  private readonly darkQuery = globalThis.matchMedia('(prefers-color-scheme: dark)');
   private readonly reducedMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-  private readonly onSystemThemeChange = (event: MediaQueryListEvent): void => {
-    this.applyTheme(event.matches ? 'dark' : 'light', false);
-  };
 
   private copyResetTimer: ReturnType<typeof setTimeout> | undefined;
   private announceTimer: ReturnType<typeof setTimeout> | undefined;
   private destroyed = false;
 
-  ngOnInit(): void {
-    const saved = this.readSavedTheme();
-    if (saved) {
-      this.applyTheme(saved, false);
-      return;
-    }
-    this.applyTheme(this.darkQuery.matches ? 'dark' : 'light', false);
-    this.darkQuery.addEventListener('change', this.onSystemThemeChange);
-  }
-
   ngOnDestroy(): void {
     this.destroyed = true;
-    this.darkQuery.removeEventListener('change', this.onSystemThemeChange);
     clearTimeout(this.copyResetTimer);
     clearTimeout(this.announceTimer);
   }
 
   /** Nav button: switches the page theme and resets the demo preview to match. */
   protected toggleTheme(): void {
-    this.darkQuery.removeEventListener('change', this.onSystemThemeChange);
-    this.applyTheme(this.theme() === 'light' ? 'dark' : 'light', true);
+    this.themeService.toggle();
   }
 
   /**
@@ -288,27 +275,5 @@ export class Landing implements OnInit, OnDestroy {
     this.liveMessage.set('');
     clearTimeout(this.announceTimer);
     this.announceTimer = setTimeout(() => this.liveMessage.set(message), ANNOUNCE_DELAY_MS);
-  }
-
-  private applyTheme(theme: ThemeName, persist: boolean): void {
-    this.theme.set(theme);
-    this.demoTheme.set(theme);
-    document.documentElement.dataset['theme'] = theme;
-    if (persist) {
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, theme);
-      } catch {
-        // Storage unavailable: the choice lasts for this visit only.
-      }
-    }
-  }
-
-  private readSavedTheme(): ThemeName | null {
-    try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      return saved === 'dark' || saved === 'light' ? saved : null;
-    } catch {
-      return null;
-    }
   }
 }

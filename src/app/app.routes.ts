@@ -3,6 +3,7 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
+    title: 'StyleBase',
     loadComponent: () => import('./pages/landing/landing').then((m) => m.Landing),
     pathMatch: 'full',
   },
