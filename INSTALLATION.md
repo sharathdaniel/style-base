@@ -145,7 +145,7 @@ These are specific to the StyleBase reference repository:
     INSTALLATION.md           This setup guide
     yarn.lock                 Dependency lock file
     .vscode/launch.json       Angular debugger config
-    .vscode/tasks.json        Angular dev/test tasks
+    .vscode/tasks.json        Angular dev server task
     .github/                  CI/CD workflows for this repository
 
 ---
